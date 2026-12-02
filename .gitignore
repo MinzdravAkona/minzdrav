@@ -1,0 +1,37 @@
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Виртуальные окружения
+.venv/
+venv/
+ENV/
+
+# Django / Wagtail
+*.log
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+
+# Docker
+docker-compose.override.yml
+
+# Редакторы и ОС
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

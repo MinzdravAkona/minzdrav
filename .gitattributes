@@ -1,0 +1,24 @@
+# Единый перевод строк в репозитории, чтобы Windows не ломал
+# shell-скрипты и конфиги внутри контейнеров Linux.
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.conf text eol=lf
+*.md   text eol=lf
+Dockerfile text eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.pdf  binary
