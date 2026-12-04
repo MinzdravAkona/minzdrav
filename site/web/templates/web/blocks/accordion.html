@@ -1,0 +1,8 @@
+<div class="block-accordion">
+    {% for item in value.items %}
+        <details>
+            <summary>{{ item.title }}</summary>
+            <p>{{ item.content }}</p>
+        </details>
+    {% endfor %}
+</div>

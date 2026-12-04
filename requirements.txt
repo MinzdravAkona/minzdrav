@@ -1,0 +1,4 @@
+Django==5.2.20
+Wagtail==7.4.4
+psycopg[binary]==3.3.9
+gunicorn==27.0.1
