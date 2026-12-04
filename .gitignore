@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Рабочие материалы и черновики (не для репозитория)
+task/
+_diag/
+
 # Python
 __pycache__/
 *.py[cod]
