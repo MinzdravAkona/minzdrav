@@ -1,0 +1,38 @@
+/* Небольшие правки поверх присланной вёрстки: элементы, которые
+   управляются из CMS (картинки соцсетей, иконки контактов, изображения блоков). */
+
+.soc img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.soc--custom {
+    overflow: hidden;
+}
+
+.contacts .ic {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.contacts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.hero__bg {
+    display: block;
+}
+
+.section--vacancies .job__title a {
+    color: inherit;
+}
+
+.jobs__more {
+    display: inline-block;
+}

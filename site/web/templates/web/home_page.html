@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+<section class="hero">
+    {% if page.hero_image %}
+        {% image page.hero_image width-1440 as hero_img %}
+        <img class="hero__bg" src="{{ hero_img.url }}" alt="" width="{{ hero_img.width }}" height="{{ hero_img.height }}" fetchpriority="high" aria-hidden="true">
+    {% endif %}
+    <div class="hero__inner">
+        <h1 class="hero__title">{{ page.hero_title|linebreaksbr }}</h1>
+        {% if page.hero_subtitle %}<p class="hero__sub">{{ page.hero_subtitle|linebreaksbr }}</p>{% endif %}
+        {% if page.hotline_phone or page.hotline_schedule %}
+            <p class="hero__hot">
+                {% if page.hotline_phone %}
+                    {{ page.hotline_label }}
+                    <a href="tel:{{ page.hotline_phone_link|default:page.hotline_phone }}">{{ page.hotline_phone }}</a>
+                    {% if page.hotline_schedule %}<br>{% endif %}
+                {% endif %}
+                {{ page.hotline_schedule }}
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+{% if page.banners %}
+<section class="banners" aria-label="Анонсы">
+    <div class="banners__track" data-slider>
+        {% for banner in page.banners %}
+            <article class="banner">
+                {% if banner.value.link %}
+                    <a href="{{ banner.value.link }}">
+                        {% image banner.value.image width-1200 alt=banner.value.alt|default:"" %}
+                    </a>
+                {% else %}
+                    {% image banner.value.image width-1200 alt=banner.value.alt|default:"" %}
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+    <div class="banners__dots" data-slider-dots aria-label="Навигация по анонсам"></div>
+</section>
+{% endif %}
+
+{% include_block page.body %}
+
+{% if vacancies %}
+<section class="section section--vacancies" id="vacancies">
+    <h2 class="h2">{{ page.vacancies_heading|default:"Вакансии" }}</h2>
+
+    <ul class="jobs">
+        {% for vacancy in vacancies %}
+            <li class="job">
+                <h3 class="job__title">
+                    <a href="{{ vacancy.external_url|default:'#' }}"
+                       {% if vacancy.external_url %}target="_blank" rel="noopener"{% endif %}>{{ vacancy.title }}</a>
+                </h3>
+                {% if vacancy.salary %}<p class="job__salary">{{ vacancy.salary }}</p>{% endif %}
+                <p class="job__date">Опубликовано {{ vacancy.published_at|date:"d.m.Y" }}</p>
+                {% if vacancy.organization %}<p class="job__org">{{ vacancy.organization }}</p>{% endif %}
+                {% if vacancy.address %}
+                    <p class="job__addr">
+                        <img class="ic ic-pin" src="{% static 'assets/img/icons/pin.png' %}" alt="" width="38" height="38" loading="lazy">
+                        <span>{{ vacancy.address }}</span>
+                    </p>
+                {% endif %}
+                {% if vacancy.schedule %}<p class="job__row"><span class="job__row-label">График работы:</span> {{ vacancy.schedule }}</p>{% endif %}
+                {% if vacancy.experience %}<p class="job__row"><span class="job__row-label">Опыт работы:</span> {{ vacancy.experience }}</p>{% endif %}
+                {% if vacancy.education %}<p class="job__row"><span class="job__row-label">Образование:</span> {{ vacancy.education }}</p>{% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if page.vacancies_page %}
+        <a class="btn jobs__more" href="{{ page.vacancies_page.url }}">{{ page.vacancies_button_text|default:"Больше вакансий" }}</a>
+    {% endif %}
+</section>
+{% endif %}
+{% endblock %}

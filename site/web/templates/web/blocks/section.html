@@ -1,0 +1,65 @@
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% if value.variant == "about" %}
+<section class="section" id="about">
+    <div class="section__head">
+        <h2 class="h2">{{ value.heading }}</h2>
+        {% if value.side_label %}<p class="side-label">{{ value.side_label }}</p>{% endif %}
+    </div>
+    {% if value.lead or value.note %}
+        <div class="note">
+            <p>{% if value.lead %}<strong>{{ value.lead }}</strong> {% endif %}{{ value.note }}</p>
+        </div>
+    {% endif %}
+    <div class="split split--about">
+        <figure class="split__media">
+            {% if value.image %}{% image value.image width-900 alt=value.image_alt|default:"" %}{% endif %}
+        </figure>
+        <div class="split__text">{{ value.text }}</div>
+    </div>
+</section>
+
+{% elif value.variant == "support" %}
+<section class="section" id="support">
+    <h2 class="h2 h2--soft">{{ value.heading }}</h2>
+    <div class="split split--support">
+        <div class="split__text">{{ value.text }}</div>
+        <figure class="split__media">
+            {% if value.image %}{% image value.image width-900 alt=value.image_alt|default:"" %}{% endif %}
+        </figure>
+    </div>
+</section>
+
+{% elif value.variant == "trust" %}
+<section class="section">
+    <h2 class="h2 h2--soft h2--right">{{ value.heading }}</h2>
+    <div class="split split--trust">
+        <figure class="split__media">
+            {% if value.image %}{% image value.image width-800 alt=value.image_alt|default:"" %}{% endif %}
+        </figure>
+        <div class="split__text split__text--right">{{ value.text }}</div>
+    </div>
+</section>
+
+{% elif value.variant == "development" %}
+<section class="section">
+    <h2 class="h2 h2--soft">{{ value.heading }}</h2>
+    <div class="note note--arrow">
+        {{ value.text }}
+        <img class="note__arrow" src="{% static 'assets/img/icons/arrow.png' %}" alt="" width="75" height="75" loading="lazy">
+    </div>
+</section>
+
+{% elif value.variant == "traditions" %}
+<section class="section">
+    <h2 class="h2 h2--soft h2--right">{{ value.heading }}</h2>
+    <div class="traditions">
+        <figure class="traditions__media">
+            {% if value.image %}{% image value.image width-1100 alt=value.image_alt|default:"" %}{% endif %}
+        </figure>
+        {% if value.button_url %}
+            <a class="btn" href="{{ value.button_url }}">{{ value.button_text|default:"Перейти в раздел" }}</a>
+        {% endif %}
+        <div class="traditions__text">{{ value.text }}</div>
+    </div>
+</section>
+{% endif %}

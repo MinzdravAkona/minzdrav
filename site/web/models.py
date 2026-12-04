@@ -1,8 +1,11 @@
 from django.db import models
+from django.utils import timezone
 
-from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import StreamField
 from wagtail.models import Page
+from wagtail.snippets.models import register_snippet
 
 from . import blocks
 
@@ -34,3 +37,167 @@ class FlexPage(Page):
     class Meta:
         verbose_name = "Гибкая страница"
         verbose_name_plural = "Гибкие страницы"
+
+
+class HomePage(Page):
+    """Главная страница: баннер, слайдер анонсов и блоки до раздела «Вакансии»."""
+
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фон баннера",
+    )
+    hero_title = models.CharField("Заголовок", max_length=120, default="Заряжаем кадры")
+    hero_subtitle = models.CharField(
+        "Подзаголовок",
+        max_length=220,
+        blank=True,
+        help_text="Перенос строки — Enter.",
+    )
+
+    hotline_label = models.CharField("Подпись горячей линии", max_length=60, default="Горячая линия:", blank=True)
+    hotline_phone = models.CharField("Телефон (как показывать)", max_length=40, blank=True)
+    hotline_phone_link = models.CharField(
+        "Телефон для ссылки tel:",
+        max_length=40,
+        blank=True,
+        help_text="Только цифры и плюс, например +74110094578",
+    )
+    hotline_schedule = models.CharField("График работы", max_length=100, blank=True)
+
+    banners = StreamField(
+        [("banner", blocks.BannerBlock())],
+        blank=True,
+        verbose_name="Слайдер баннеров",
+        help_text="Узкие баннеры под шапкой: картинка и ссылка.",
+    )
+    body = StreamField(
+        [("section", blocks.SectionBlock())],
+        blank=True,
+        verbose_name="Блоки страницы",
+        help_text="Блоки от «Об организации» до «Традиции».",
+    )
+    vacancies_page = models.ForeignKey(
+        "wagtailcore.Page",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Страница со списком вакансий",
+    )
+    vacancies_heading = models.CharField("Заголовок раздела вакансий", max_length=80, default="Вакансии", blank=True)
+    vacancies_button_text = models.CharField("Текст кнопки «все вакансии»", max_length=80, default="Больше вакансий", blank=True)
+
+    content_panels = Page.content_panels + [
+        MultiFieldPanel(
+            [
+                FieldPanel("hero_image"),
+                FieldPanel("hero_title"),
+                FieldPanel("hero_subtitle"),
+            ],
+            heading="Баннер под шапкой",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("hotline_label"),
+                FieldPanel("hotline_phone"),
+                FieldPanel("hotline_phone_link"),
+                FieldPanel("hotline_schedule"),
+            ],
+            heading="Горячая линия",
+        ),
+        FieldPanel("banners"),
+        FieldPanel("body"),
+        MultiFieldPanel(
+            [
+                FieldPanel("vacancies_heading"),
+                FieldPanel("vacancies_page"),
+                FieldPanel("vacancies_button_text"),
+            ],
+            heading="Раздел «Вакансии»",
+        ),
+    ]
+
+    template = "web/home_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["vacancies"] = Vacancy.objects.filter(is_active=True)[:3]
+        return context
+
+    class Meta:
+        verbose_name = "Главная страница"
+        verbose_name_plural = "Главные страницы"
+
+
+@register_setting
+class SiteSettings(BaseSiteSetting):
+    """Сквозные настройки: соцсети в шапке, контакты и карта в подвале."""
+
+    footer_heading = models.CharField("Заголовок подвала", max_length=80, default="Как добраться?", blank=True)
+    socials = StreamField(
+        [("social", blocks.SocialBlock())],
+        blank=True,
+        verbose_name="Соцсети в шапке",
+    )
+    footer_contacts = StreamField(
+        [("contact", blocks.ContactItemBlock())],
+        blank=True,
+        verbose_name="Контакты в подвале",
+    )
+    map_embed_url = models.URLField(
+        "Карта (src из виджета Яндекс.Карт)",
+        max_length=1000,
+        blank=True,
+        help_text="Вставьте значение src=\"...\" из кода виджета Яндекс.Карт.",
+    )
+
+    panels = [
+        FieldPanel("footer_heading"),
+        FieldPanel("socials"),
+        FieldPanel("footer_contacts"),
+        FieldPanel("map_embed_url"),
+    ]
+
+    class Meta:
+        verbose_name = "Настройки сайта"
+
+
+@register_snippet
+class Vacancy(models.Model):
+    """Вакансия: отдельная запись, клик на сайте ведёт по внешней ссылке."""
+
+    title = models.CharField("Должность", max_length=200)
+    salary = models.CharField("Зарплата", max_length=100, blank=True)
+    published_at = models.DateField("Дата публикации", default=timezone.localdate)
+    organization = models.CharField("Организация", max_length=200, blank=True)
+    address = models.CharField("Адрес", max_length=300, blank=True)
+    schedule = models.CharField("График работы", max_length=100, blank=True)
+    experience = models.CharField("Опыт работы", max_length=100, blank=True)
+    education = models.CharField("Образование", max_length=100, blank=True)
+    external_url = models.URLField("Внешняя ссылка", max_length=500, blank=True)
+    is_active = models.BooleanField("Показывать на сайте", default=True)
+
+    panels = [
+        FieldPanel("title"),
+        FieldPanel("salary"),
+        FieldPanel("published_at"),
+        FieldPanel("organization"),
+        FieldPanel("address"),
+        FieldPanel("schedule"),
+        FieldPanel("experience"),
+        FieldPanel("education"),
+        FieldPanel("external_url"),
+        FieldPanel("is_active"),
+    ]
+
+    class Meta:
+        verbose_name = "Вакансия"
+        verbose_name_plural = "Вакансии"
+        ordering = ["-published_at", "-id"]
+
+    def __str__(self):
+        return self.title
