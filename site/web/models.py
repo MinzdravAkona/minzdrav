@@ -1,5 +1,8 @@
+from django.core.paginator import Paginator
 from django.db import models
+from django.db.models import Q
 from django.utils import timezone
+from urllib.parse import urlencode
 
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
@@ -170,10 +173,24 @@ class SiteSettings(BaseSiteSetting):
 class Vacancy(models.Model):
     """Вакансия: отдельная запись, клик на сайте ведёт по внешней ссылке."""
 
+    class EmploymentType(models.TextChoices):
+        FULL = "full", "Полная занятость"
+        PART = "part", "Частичная занятость"
+        TEMPORARY = "temporary", "Временная работа"
+        REMOTE = "remote", "Удалённая работа"
+
     title = models.CharField("Должность", max_length=200)
     salary = models.CharField("Зарплата", max_length=100, blank=True)
     published_at = models.DateField("Дата публикации", default=timezone.localdate)
     organization = models.CharField("Организация", max_length=200, blank=True)
+    city = models.CharField("Город", max_length=120, blank=True)
+    specialty = models.CharField("Специальность", max_length=160, blank=True)
+    employment_type = models.CharField(
+        "Тип занятости",
+        max_length=20,
+        choices=EmploymentType.choices,
+        blank=True,
+    )
     address = models.CharField("Адрес", max_length=300, blank=True)
     schedule = models.CharField("График работы", max_length=100, blank=True)
     experience = models.CharField("Опыт работы", max_length=100, blank=True)
@@ -186,6 +203,14 @@ class Vacancy(models.Model):
         FieldPanel("salary"),
         FieldPanel("published_at"),
         FieldPanel("organization"),
+        MultiFieldPanel(
+            [
+                FieldPanel("city"),
+                FieldPanel("specialty"),
+                FieldPanel("employment_type"),
+            ],
+            heading="Фильтры",
+        ),
         FieldPanel("address"),
         FieldPanel("schedule"),
         FieldPanel("experience"),
@@ -201,3 +226,75 @@ class Vacancy(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class VacancyIndexPage(Page):
+    """Страница со списком вакансий: фильтры по городу, специальности,
+    типу занятости и ключевым словам."""
+
+    intro = models.CharField("Краткое описание", max_length=300, blank=True)
+    per_page = models.PositiveSmallIntegerField("Вакансий на страницу", default=10)
+
+    content_panels = Page.content_panels + [
+        FieldPanel("intro"),
+        FieldPanel("per_page"),
+    ]
+
+    template = "web/vacancy_index_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+
+        city = (request.GET.get("city") or "").strip()
+        specialty = (request.GET.get("specialty") or "").strip()
+        employment = (request.GET.get("employment") or "").strip()
+        query = (request.GET.get("q") or "").strip()
+
+        vacancies = Vacancy.objects.filter(is_active=True)
+        if city:
+            vacancies = vacancies.filter(city=city)
+        if specialty:
+            vacancies = vacancies.filter(specialty=specialty)
+        if employment:
+            vacancies = vacancies.filter(employment_type=employment)
+        if query:
+            vacancies = vacancies.filter(
+                Q(title__icontains=query)
+                | Q(organization__icontains=query)
+                | Q(specialty__icontains=query)
+                | Q(address__icontains=query)
+                | Q(city__icontains=query)
+            )
+
+        paginator = Paginator(vacancies, self.per_page or 10)
+        page_obj = paginator.get_page(request.GET.get("page"))
+
+        all_active = Vacancy.objects.filter(is_active=True)
+        filters = {key: value for key, value in request.GET.items() if key != "page" and value}
+
+        context.update(
+            {
+                "page_obj": page_obj,
+                "vacancies": page_obj,
+                "total": paginator.count,
+                "cities": all_active.exclude(city="").values_list("city", flat=True).distinct().order_by("city"),
+                "specialties": all_active.exclude(specialty="")
+                .values_list("specialty", flat=True)
+                .distinct()
+                .order_by("specialty"),
+                "employment_choices": Vacancy.EmploymentType.choices,
+                "selected": {
+                    "city": city,
+                    "specialty": specialty,
+                    "employment": employment,
+                    "q": query,
+                },
+                "querystring": urlencode(filters),
+                "has_filters": any([city, specialty, employment, query]),
+            }
+        )
+        return context
+
+    class Meta:
+        verbose_name = "Страница вакансий"
+        verbose_name_plural = "Страницы вакансий"

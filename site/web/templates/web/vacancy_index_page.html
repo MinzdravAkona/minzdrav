@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="section section--vacancies">
+    <h2 class="h2">{{ page.title }}</h2>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+
+    <form class="vacancy-filters" method="get" action="{{ page.url }}">
+        <label class="vacancy-filters__field">
+            <span>Город</span>
+            <select name="city">
+                <option value="">Все города</option>
+                {% for city in cities %}
+                    <option value="{{ city }}" {% if selected.city == city %}selected{% endif %}>{{ city }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="vacancy-filters__field">
+            <span>Специальность</span>
+            <select name="specialty">
+                <option value="">Все специальности</option>
+                {% for specialty in specialties %}
+                    <option value="{{ specialty }}" {% if selected.specialty == specialty %}selected{% endif %}>{{ specialty }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="vacancy-filters__field">
+            <span>Тип занятости</span>
+            <select name="employment">
+                <option value="">Любой</option>
+                {% for value, title in employment_choices %}
+                    <option value="{{ value }}" {% if selected.employment == value %}selected{% endif %}>{{ title }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="vacancy-filters__field vacancy-filters__field--wide">
+            <span>Ключевые слова</span>
+            <input type="search" name="q" value="{{ selected.q }}" placeholder="Должность, организация, адрес">
+        </label>
+
+        <div class="vacancy-filters__actions">
+            <button class="btn" type="submit">Показать</button>
+            {% if has_filters %}<a class="vacancy-filters__reset" href="{{ page.url }}">Сбросить фильтры</a>{% endif %}
+        </div>
+    </form>
+
+    <p class="vacancies-count">
+        {% if total %}{{ total }} {% if total == 1 %}вакансия{% elif total < 5 %}вакансии{% else %}вакансий{% endif %}{% else %}Вакансий не найдено{% endif %}
+        {% if has_filters %}по выбранным условиям{% endif %}
+    </p>
+
+    {% if vacancies %}
+        <ul class="jobs">
+            {% for vacancy in vacancies %}
+                {% include "web/includes/vacancy_card.html" %}
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="note">
+            <p>По выбранным условиям вакансий нет. Попробуйте изменить фильтры или сбросить их.</p>
+        </div>
+    {% endif %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Постраничная навигация">
+            {% if page_obj.has_previous %}
+                <a href="{% if querystring %}?{{ querystring }}&page={{ page_obj.previous_page_number }}{% else %}?page={{ page_obj.previous_page_number }}{% endif %}">← Назад</a>
+            {% endif %}
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="{% if querystring %}?{{ querystring }}&page={{ page_obj.next_page_number }}{% else %}?page={{ page_obj.next_page_number }}{% endif %}">Вперёд →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</section>
+{% endblock %}

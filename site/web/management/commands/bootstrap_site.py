@@ -13,7 +13,7 @@ from django.core.management.base import BaseCommand
 from wagtail.images import get_image_model
 from wagtail.models import Page, Site
 
-from web.models import FlexPage, HomePage, SiteSettings, Vacancy
+from web.models import FlexPage, HomePage, SiteSettings, Vacancy, VacancyIndexPage
 
 MAP_URL = (
     "https://yandex.ru/map-widget/v1/org/"
@@ -210,6 +210,24 @@ class Command(BaseCommand):
             legacy.delete()
             self.stdout.write(self.style.SUCCESS("удалена старая страница-заглушка"))
 
+        vacancies_page = VacancyIndexPage.objects.child_of(home).filter(slug="vacancies").first()
+        if vacancies_page is None:
+            vacancies_page = home.add_child(
+                instance=VacancyIndexPage(
+                    title="Вакансии",
+                    slug="vacancies",
+                    intro="Актуальные вакансии медицинских организаций Свердловской области.",
+                    per_page=10,
+                )
+            )
+            vacancies_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница вакансий"))
+
+        if home.vacancies_page_id != vacancies_page.id:
+            home.vacancies_page = vacancies_page
+            home.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("раздел вакансий на главной связан со страницей"))
+
         site = Site.objects.filter(is_default_site=True).first()
         if site is None:
             Site.objects.create(
@@ -270,25 +288,58 @@ class Command(BaseCommand):
             settings_obj.save()
             self.stdout.write(self.style.SUCCESS("заполнены настройки сайта"))
 
-        if not Vacancy.objects.exists():
-            Vacancy.objects.create(
-                title="Врач-педиатр участковый",
-                salary="108 000 - 120 000 ₽",
-                organization="Детская городская больница № 9",
-                address="Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей",
-                schedule="Полный рабочий день",
-                experience="От 2 лет",
-                education="Высшее",
-                external_url="https://medical-rabota66.ru/",
-            )
-            Vacancy.objects.create(
-                title="Медицинская сестра",
-                salary="62 000 - 74 000 ₽",
-                organization="Городская поликлиника № 14",
-                address="Свердловская обл., г. Екатеринбург, ул. Сулимова, 31",
-                schedule="Сменный график",
-                experience="Без опыта",
-                education="Среднее профессиональное",
-                external_url="https://medical-rabota66.ru/",
-            )
-            self.stdout.write(self.style.SUCCESS("добавлены демонстрационные вакансии"))
+        demo_vacancies = [
+            {
+                "title": "Врач-педиатр участковый",
+                "salary": "108 000 - 120 000 ₽",
+                "organization": "Детская городская больница № 9",
+                "city": "Екатеринбург",
+                "specialty": "Педиатрия",
+                "employment_type": Vacancy.EmploymentType.FULL,
+                "address": "Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей",
+                "schedule": "Полный рабочий день",
+                "experience": "От 2 лет",
+                "education": "Высшее",
+                "external_url": "https://medical-rabota66.ru/",
+            },
+            {
+                "title": "Медицинская сестра",
+                "salary": "62 000 - 74 000 ₽",
+                "organization": "Городская поликлиника № 14",
+                "city": "Екатеринбург",
+                "specialty": "Сестринское дело",
+                "employment_type": Vacancy.EmploymentType.FULL,
+                "address": "Свердловская обл., г. Екатеринбург, ул. Сулимова, 31",
+                "schedule": "Сменный график",
+                "experience": "Без опыта",
+                "education": "Среднее профессиональное",
+                "external_url": "https://medical-rabota66.ru/",
+            },
+            {
+                "title": "Фельдшер скорой помощи",
+                "salary": "78 000 - 92 000 ₽",
+                "organization": "Станция скорой медицинской помощи",
+                "city": "Нижний Тагил",
+                "specialty": "Скорая медицинская помощь",
+                "employment_type": Vacancy.EmploymentType.PART,
+                "address": "Свердловская обл., г. Нижний Тагил, ул. Ленина, 40",
+                "schedule": "Сутки через двое",
+                "experience": "От 1 года",
+                "education": "Среднее профессиональное",
+                "external_url": "https://medical-rabota66.ru/",
+            },
+        ]
+        for data in demo_vacancies:
+            vacancy = Vacancy.objects.filter(title=data["title"]).first()
+            if vacancy is None:
+                Vacancy.objects.create(**data)
+                continue
+            # Дополняем только пустые поля, ручные правки не перезаписываем.
+            changed = []
+            for field in ("city", "specialty", "employment_type"):
+                if not getattr(vacancy, field) and data.get(field):
+                    setattr(vacancy, field, data[field])
+                    changed.append(field)
+            if changed:
+                vacancy.save(update_fields=changed)
+        self.stdout.write(self.style.SUCCESS("вакансии готовы"))

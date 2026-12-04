@@ -1,5 +1,6 @@
 /* Небольшие правки поверх присланной вёрстки: элементы, которые
-   управляются из CMS (картинки соцсетей, иконки контактов, изображения блоков). */
+   управляются из CMS (картинки соцсетей, иконки контактов, изображения блоков),
+   а также страница вакансий с фильтрами (макета для неё пока нет). */
 
 .soc img {
     width: 100%;
@@ -35,4 +36,110 @@
 
 .jobs__more {
     display: inline-block;
+}
+
+/* --- Страница вакансий: фильтры и пагинация --- */
+
+.vacancy-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin: 22px 0 18px;
+    padding: 20px;
+    border: 1px solid var(--line, #e3e7ef);
+    border-radius: 16px;
+    background: var(--soft, #f6f8fc);
+}
+
+.vacancy-filters__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted, #5b6478);
+}
+
+.vacancy-filters__field--wide {
+    flex: 1 1 240px;
+}
+
+.vacancy-filters__field select,
+.vacancy-filters__field input[type="search"] {
+    min-width: 180px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d8dee9;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    color: #14213d;
+}
+
+.vacancy-filters__field--wide input[type="search"] {
+    width: 100%;
+}
+
+.vacancy-filters__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.vacancy-filters__actions .btn {
+    margin-top: 0;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.vacancy-filters__reset {
+    font-size: 14px;
+    color: var(--muted, #5b6478);
+}
+
+.vacancies-count {
+    margin: 0 0 20px;
+    color: var(--muted, #5b6478);
+    font-size: 15px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 26px;
+    font-size: 15px;
+}
+
+.pagination span {
+    color: var(--muted, #5b6478);
+}
+
+.job__row + .job__row {
+    margin-top: 2px;
+}
+
+@media (max-width: 699px) {
+    .vacancy-filters {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .vacancy-filters__field,
+    .vacancy-filters__field--wide {
+        flex: 1 1 100%;
+    }
+
+    .vacancy-filters__field select,
+    .vacancy-filters__field input[type="search"] {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .vacancy-filters__actions {
+        width: 100%;
+        justify-content: space-between;
+    }
 }
