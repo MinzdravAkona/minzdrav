@@ -160,7 +160,7 @@ button, input { font: inherit; color: inherit; }
 
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .brand img {
-  height: clamp(23px, 1.99vw + 15.34px, 44px);   /* +10% к макету */
+  height: clamp(26px, 2.286vw + 17.08px, 50px);  /* +25% к макету (40 -> 50) */
   width: auto;
   display: block;
 }
