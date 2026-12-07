@@ -37,7 +37,7 @@
 
     // На широком экране меню не должно оставаться «открытым»
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 700) setMenu(false);
+      if (window.innerWidth >= 769) setMenu(false);
     });
   }
 
@@ -54,7 +54,7 @@
     }
 
     searchForm.addEventListener('click', function (e) {
-      if (window.innerWidth >= 700) {
+      if (window.innerWidth >= 769) {
         // на десктопе поле всегда на виду: клик по нему (в том числе по иконке)
         // ставит курсор в поле, а пустой запрос не отправляем
         if (!searchInput.value.trim()) e.preventDefault();
@@ -82,7 +82,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 700) closeSearch();
+      if (window.innerWidth >= 769) closeSearch();
     });
   }
 

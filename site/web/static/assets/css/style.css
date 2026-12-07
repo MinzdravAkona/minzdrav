@@ -167,8 +167,8 @@ button, input { font: inherit; color: inherit; }
 
 /* Бургер отдельной строкой — как в мобильном макете */
 .top__burger {
-  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
-  min-height: 21px;
+  padding-inline: clamp(20px, 5.21vw - 0.3px, 40px);
+  min-height: 42px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -249,6 +249,7 @@ button, input { font: inherit; color: inherit; }
 .search__btn {
   display: grid;
   place-items: center;
+  flex: 0 0 auto;      /* не сжимается в узком поле */
   width: 20px;
   height: 20px;
   margin-left: auto;
@@ -265,9 +266,9 @@ button, input { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
-  width: 26px;
-  height: 21px;
+  gap: 6px;
+  width: 36px;
+  height: 24px;
   padding: 0;
   border: 0;
   background: none;
@@ -276,15 +277,16 @@ button, input { font: inherit; color: inherit; }
 }
 .burger span {
   display: block;
-  width: 17px; height: 2px;
+  width: 36px; height: 4px;
+  border-radius: 2px;
   margin-inline: auto;
   background: var(--accent-2);
   transition: transform .25s var(--ease), opacity .2s var(--ease);
 }
 /* Крестик: сдвиг равен расстоянию между центрами линий (2px линия + 2px зазор) */
-.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4px) rotate(-45deg); }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* Телефон: меню — выезжающая справа панель под голубой полосой с бургером */
 .navs {
@@ -661,13 +663,43 @@ body.is-locked { overflow: hidden; }
 .footer__nav .nav-row { width: 100%; }
 
 /* Телефон: баннер во всю ширину, как в макете */
-@media (max-width: 699px) {
+@media (max-width: 768px) {
   .banners { padding-inline: 0; }
   .banners__track, .banner { border-radius: 8px; }
 
   /* на телефоне в макете все заголовки и тексты выровнены влево */
   .h2--right,
   .split__text--right { text-align: left; }
+
+  /* пока есть бургер — меню в подвале не показываем */
+  .footer__nav { display: none; }
+
+  /* поиск на телефоне/планшете как в мобильном макете: пилюля 53x21, лупа 15 по центру */
+  .search {
+    width: 53.61px;         /* из макета: 53,61 x 21,44 */
+    height: 21.44px;
+    padding: 0;
+    gap: 0;                 /* свёрнутое поле не участвует — лупа ровно по центру */
+    justify-content: center;
+  }
+  .search input { display: none; }
+  .search.is-open { gap: 6px; }
+  .search.is-open input { display: block; }
+  .search__btn { width: 20.4px; height: 20.4px; margin-left: 0; }   /* лупа 20,4 из макета */
+
+  /* планшет (где уже есть бургер): поиск как в макете 105,57 x 42,23 */
+  @media (min-width: 560px) {   /* планшетный овал 106x42 включается раньше, чтобы на 560-768 он уже был */
+    .search {
+      width: 106px;
+      height: 42px;
+      border-radius: 23px;
+    }
+    .search__btn { width: 34px; height: 34px; }
+    .search::after { border-radius: 25px; }
+    .soc { width: 32px; height: 32px; }
+    .top__bar { min-height: 50px; }   /* чтобы овал 42 не прилипал к краям */
+  }
+  .search.is-open { justify-content: flex-start; }
 
   /* обрезаем уехавшую панель меню, чтобы не было горизонтального скролла */
   .top { overflow-x: clip; }
@@ -691,9 +723,9 @@ body.is-locked { overflow: hidden; }
 }
 
 /* =========================================================
-   ≥ 700px — две колонки
+   ≥ 768px — две колонки
    ========================================================= */
-@media (min-width: 700px) {
+@media (min-width: 769px) {
   /* на широких экранах меню — снова обычные полосы */
   .navs {
     position: static;
@@ -712,17 +744,22 @@ body.is-locked { overflow: hidden; }
 
   /* Полосы меню по макету: пункты центрированы, Grtsk Peta Semibold 15/35, шаг 30.
      На промежуточных ширинах кегль плавно уменьшается, чтобы строка не рвалась. */
+  /* на узких ширинах полосам нужно больше места, чем контенту,
+     иначе пункты не помещаются в одну строку */
+  .nav-strip {
+    padding-inline: max(16px, calc((100% - var(--container)) / 2));
+  }
   .nav-row {
     justify-content: center;
     flex-wrap: wrap;
-    gap: clamp(14px, 2.1vw - 0.2px, 30px);
+    gap: clamp(12px, 2.679vw - 8.57px, 30px);
     min-height: 65px;   /* высота полосы как в макете */
     padding-block: 0;
     align-items: center;
     line-height: 35px;
   }
   .nav-row a {
-    font-size: clamp(11.5px, 0.83vw + 3.4px, 15px);
+    font-size: clamp(10px, 0.744vw + 4.29px, 15px);
     font-weight: 600;
     line-height: 35px;
     white-space: nowrap;
