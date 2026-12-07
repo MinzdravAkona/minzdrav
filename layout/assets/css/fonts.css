@@ -1,0 +1,50 @@
+/* Фирменные шрифты из макета: MTS Wide (заголовки) и Grtsk Peta (текст).
+   Сгенерировано tools/build_brand_fonts.py, сжато в woff2. */
+
+@font-face {
+  font-family: "MTS Wide";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/mts-wide-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "MTS Wide";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/mts-wide-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Grtsk Peta";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/grtsk-peta-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Grtsk Peta";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/grtsk-peta-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Grtsk Peta";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/grtsk-peta-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Grtsk Peta";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/grtsk-peta-700.woff2") format("woff2");
+}
