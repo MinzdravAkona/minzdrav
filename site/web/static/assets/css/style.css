@@ -361,7 +361,7 @@ body.is-locked { overflow: hidden; }
 }
 
 .hero__title {
-  max-width: clamp(215px, 55vw, 793px);
+  max-width: min(100%, 793px);
   font-family: var(--font-display);
   font-size: var(--fs-hero);
   line-height: 1.25;

@@ -99,7 +99,7 @@
                         {% if block.value.link %}
                             <a href="{{ block.value.link }}">{{ block.value.text }}</a>
                         {% else %}
-                            <span>{{ block.value.text }}</span>
+                            <span>{{ block.value.text|linebreaksbr }}</span>
                         {% endif %}
                     </li>
                 {% endfor %}

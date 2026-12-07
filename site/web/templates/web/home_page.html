@@ -10,16 +10,6 @@
     <div class="hero__inner">
         <h1 class="hero__title">{{ page.hero_title|linebreaksbr }}</h1>
         {% if page.hero_subtitle %}<p class="hero__sub">{{ page.hero_subtitle|linebreaksbr }}</p>{% endif %}
-        {% if page.hotline_phone or page.hotline_schedule %}
-            <p class="hero__hot">
-                {% if page.hotline_phone %}
-                    {{ page.hotline_label }}
-                    <a href="tel:{{ page.hotline_phone_link|default:page.hotline_phone }}">{{ page.hotline_phone }}</a>
-                    {% if page.hotline_schedule %}<br>{% endif %}
-                {% endif %}
-                {{ page.hotline_schedule }}
-            </p>
-        {% endif %}
     </div>
 </section>
 

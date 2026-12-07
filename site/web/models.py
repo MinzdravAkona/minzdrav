@@ -53,23 +53,13 @@ class HomePage(Page):
         related_name="+",
         verbose_name="Фон баннера",
     )
-    hero_title = models.CharField("Заголовок", max_length=120, default="Заряжаем кадры")
+    hero_title = models.CharField("Заголовок", max_length=120, default="Заряжаем кадры\nв медицине")
     hero_subtitle = models.CharField(
         "Подзаголовок",
         max_length=220,
         blank=True,
         help_text="Перенос строки — Enter.",
     )
-
-    hotline_label = models.CharField("Подпись горячей линии", max_length=60, default="Горячая линия:", blank=True)
-    hotline_phone = models.CharField("Телефон (как показывать)", max_length=40, blank=True)
-    hotline_phone_link = models.CharField(
-        "Телефон для ссылки tel:",
-        max_length=40,
-        blank=True,
-        help_text="Только цифры и плюс, например +74110094578",
-    )
-    hotline_schedule = models.CharField("График работы", max_length=100, blank=True)
 
     banners = StreamField(
         [("banner", blocks.BannerBlock())],
@@ -102,15 +92,6 @@ class HomePage(Page):
                 FieldPanel("hero_subtitle"),
             ],
             heading="Баннер под шапкой",
-        ),
-        MultiFieldPanel(
-            [
-                FieldPanel("hotline_label"),
-                FieldPanel("hotline_phone"),
-                FieldPanel("hotline_phone_link"),
-                FieldPanel("hotline_schedule"),
-            ],
-            heading="Горячая линия",
         ),
         FieldPanel("banners"),
         FieldPanel("body"),

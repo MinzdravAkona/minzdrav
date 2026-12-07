@@ -66,12 +66,8 @@ class Command(BaseCommand):
                     title="Главная",
                     slug="home",
                     hero_image=ensure_image("hero-bg", "assets/img/hero-bg.webp"),
-                    hero_title="Заряжаем кадры",
+                    hero_title="Заряжаем кадры\nв медицине",
                     hero_subtitle="Региональный кадровый центр\nздравоохранения Свердловской области",
-                    hotline_label="Горячая линия:",
-                    hotline_phone="+7 (411) 009-45-78",
-                    hotline_phone_link="+74110094578",
-                    hotline_schedule="Пн-Пт с 9:00 до 18:00",
                     banners=[
                         {
                             "type": "banner",
@@ -255,7 +251,7 @@ class Command(BaseCommand):
                     "type": "contact",
                     "value": {
                         "icon": ensure_image_id("icon-pin", "assets/img/icons/pin.png"),
-                        "text": "Свердловская обл., г. Екатеринбург, ул. Карла Либкнехта, 8Б",
+                        "text": "Свердловская обл., г. Екатеринбург,\nул. Карла Либкнехта, 8Б",
                         "link": "",
                     },
                 },
@@ -263,7 +259,7 @@ class Command(BaseCommand):
                     "type": "contact",
                     "value": {
                         "icon": ensure_image_id("icon-phone", "assets/img/icons/phone.png"),
-                        "text": "+7 (343) 287-57-36 (доб. 5040)",
+                        "text": "+7 (343) 287-57-36",
                         "link": "tel:+73432875736",
                     },
                 },
@@ -271,15 +267,15 @@ class Command(BaseCommand):
                     "type": "contact",
                     "value": {
                         "icon": ensure_image_id("icon-mail", "assets/img/icons/mail.png"),
-                        "text": "umsep@mail.ru",
-                        "link": "mailto:umsep@mail.ru",
+                        "text": "umsep-public@mis66.ru",
+                        "link": "mailto:umsep-public@mis66.ru",
                     },
                 },
                 {
                     "type": "contact",
                     "value": {
                         "icon": ensure_image_id("icon-clock", "assets/img/icons/clock.png"),
-                        "text": "Пн-Пт с 9:00 до 18:00",
+                        "text": "Пн-Пт с 9:00 до 17:30",
                         "link": "",
                     },
                 },
