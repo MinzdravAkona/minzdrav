@@ -134,9 +134,9 @@ button, input { font: inherit; color: inherit; }
   cursor: pointer;
   transition: background-color .2s var(--ease);
 }
-/* состояния из UI-кита: default #C8EAFF -> hover #72FF9F -> active #ACB3FF */
-.btn:hover  { background: #72FF9F; }
-.btn:active { background: #ACB3FF; }
+/* default #C8EAFF -> hover #0432AC (по правке заказчика) -> active #ACB3FF */
+.btn:hover  { background: #0432AC; color: #fff; }
+.btn:active { background: #ACB3FF; color: var(--body); }
 
 /* =========================================================
    ШАПКА
