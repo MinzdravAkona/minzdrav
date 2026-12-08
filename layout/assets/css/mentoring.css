@@ -179,7 +179,7 @@
 /* состояния из кита: default #C8EAFF -> hover #0432AC -> active #ACB3FF,
    иконка при наведении инвертируется (светлый силуэт + синий рисунок) */
 .mcard:hover  { background: #0432AC; }
-.mcard:hover .mcard__t { color: #fff; }
+.mcard:hover .mcard__t { color: var(--tint); }   /* в макете текст #C8EAFF, не белый */
 /* при наведении иконка меняется на светлую версию из макета */
 .mcard:hover .mcard__ic-i { opacity: 0; }
 .mcard:hover .mcard__ic-i--hover { opacity: 1; }
