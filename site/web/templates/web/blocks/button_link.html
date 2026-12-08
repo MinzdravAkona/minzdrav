@@ -1,0 +1,4 @@
+{% if value.page %}<a class="btn" href="{{ value.page.url }}">{{ value.text }}</a>
+{% elif value.url %}<a class="btn" href="{{ value.url }}">{{ value.text }}</a>
+{% else %}<span class="btn btn-disabled">{{ value.text }}</span>
+{% endif %}

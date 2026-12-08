@@ -279,3 +279,50 @@ class VacancyIndexPage(Page):
     class Meta:
         verbose_name = "Страница вакансий"
         verbose_name_plural = "Страницы вакансий"
+
+
+class MentoringPage(Page):
+    """Страница «Наставничество»: всё содержимое собирается из блоков."""
+
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Изображение под заголовком",
+    )
+    hero_alt = models.CharField("Подпись изображения (alt)", max_length=200, blank=True)
+    links = StreamField(
+        [("link", blocks.ButtonLinkBlock())],
+        blank=True,
+        verbose_name="Кнопки-ссылки",
+    )
+    body = StreamField(
+        [
+            ("hotline", blocks.HotlineBlock()),
+            ("list_section", blocks.ListSectionBlock()),
+            ("text_section", blocks.TextSectionBlock()),
+            ("cards_section", blocks.CardsSectionBlock()),
+        ],
+        blank=True,
+        verbose_name="Содержимое",
+    )
+
+    content_panels = Page.content_panels + [
+        MultiFieldPanel(
+            [
+                FieldPanel("hero_image"),
+                FieldPanel("hero_alt"),
+            ],
+            heading="Изображение под заголовком",
+        ),
+        FieldPanel("links"),
+        FieldPanel("body"),
+    ]
+
+    template = "web/mentoring_page.html"
+
+    class Meta:
+        verbose_name = "Страница «Наставничество»"
+        verbose_name_plural = "Страницы «Наставничество»"

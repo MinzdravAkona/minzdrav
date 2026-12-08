@@ -1,0 +1,326 @@
+/* =========================================================
+   Страница «Наставничество»
+   Кегли посчитаны по макетам: мобильный 390 (1:1) и десктоп 1440.
+   Токены, шапка и подвал — из style.css.
+   ========================================================= */
+
+/* ---------- Шапка страницы ---------- */
+.mpage {
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+  padding-top: clamp(14px, 2.4vw - 2px, 34px);
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-base);
+  font-size: clamp(10px, 0.286vw + 8.89px, 14px);
+  font-weight: 500;      /* в макете Grtsk Peta Medium */
+  color: var(--body);
+}
+.crumbs a { color: inherit; }
+.crumbs a:hover { color: var(--accent-2); }
+.crumbs__sep {
+  /* в макете элемент 29,29 x 29,29, сам треугольник внутри — 20x23 */
+  height: clamp(18px, 1.457vw + 8.3px, 29.3px);
+  width: auto;
+  padding: clamp(2px, 0.095vw + 1.63px, 3px);
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: block;
+}
+
+/* H1: 15 на телефоне -> 46 на десктопе */
+.mpage__title {
+  margin-top: clamp(10px, 0.952vw + 6.3px, 20px);
+  font-family: var(--font-display);
+  font-size: clamp(15px, 3.143vw + 2.74px, 48px);
+  line-height: 1.02;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.mpage__hero { margin-top: clamp(22px, 6.7vw - 4px, 56px); }
+.mpage__hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 350 / 156;
+  object-fit: cover;
+  /* на планшете и телефоне кадр сдвинут на группу людей — как в макетах */
+  object-position: 87% 50%;
+  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+}
+
+.mpage__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.4vw + 5px, 20px);
+  margin-top: clamp(30px, 2.3vw + 21px, 48px);
+}
+/* кнопки: 13.5 на телефоне -> 25 на десктопе */
+.mpage__links .btn {
+  padding: clamp(9px, 0.95vw + 5px, 19px) clamp(22px, 2.1vw + 14px, 44px);
+  font-size: clamp(13.5px, 1.095vw + 9.23px, 25px);
+  line-height: 1.4583;
+  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+}
+
+/* ---------- Общие секции ---------- */
+.msection {
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+  margin-top: clamp(26px, 4.0vw + 10px, 74px);
+}
+
+/* H2 секций крупнее H1: 26 на телефоне -> 52 на десктопе */
+.mh2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2vw + 18.2px, 47px);
+  line-height: 1.02;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* подзаголовки: 10.5 -> 18 */
+.mh3 {
+  font-family: var(--font-base);
+  font-size: clamp(10.5px, 1.286vw + 5.48px, 24px);
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);   /* в макете все подзаголовки #0E005D */
+  margin-bottom: clamp(8px, 1vw + 5px, 20px);
+}
+
+/* ---------- Горячая линия ---------- */
+.mhot { display: grid; gap: clamp(12px, 1.6vw + 6px, 30px); }
+
+.mnote {
+  padding: clamp(14px, 0.5vw + 12px, 20px) clamp(16px, 2.85vw + 5px, 50px);
+  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+  background: var(--tint);
+  color: var(--body);
+  font-family: var(--font-base);
+  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  line-height: 1.4583;
+  font-weight: 500;
+}
+.mnote__contacts {
+  margin-top: clamp(10px, 1.4vw + 5px, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  font-weight: 700;
+}
+.mnote__contacts a { color: inherit; }
+.mnote__contacts a:hover { color: var(--accent-2); }
+
+/* ---------- Строки-карточки ---------- */
+.mlist { display: flex; flex-direction: column; gap: clamp(10px, 3.2vw - 2px, 47px); }
+
+.mrow {
+  display: grid;
+  gap: clamp(8px, 1vw + 4px, 20px);
+  padding: clamp(12px, 1.714vw + 5.31px, 30px) clamp(14px, 2.2vw + 5px, 40px) clamp(12px, 0.762vw + 9px, 20px);
+  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  line-height: 1.2;      /* карточка в макете 108 px: 25 + 2x29 + 25 */
+}
+.mrow__t {
+  font-size: clamp(15px, 0.857vw + 11.66px, 24px);
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.mrow__d { color: var(--body); font-weight: 500; }
+
+/* ---------- Текстовые блоки ---------- */
+.mtext {
+  font-family: var(--font-base);
+  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  font-weight: 500;      /* в макете Medium */
+  line-height: 1.4583;
+  color: var(--body);
+}
+.mtext p { max-width: 1050px; }
+.mtext p + p { margin-top: 0; }
+.mtext__lead {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);     /* #0E005D как в макете */
+  margin-bottom: 1.05em;   /* лид -> первый абзац, в макете 34 px по чернилам */
+}
+.mtext--last { margin-bottom: clamp(26px, 3.4vw + 13px, 65px); }
+
+/* ---------- Ключевые нововведения ---------- */
+.minnov__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(10px, 1.1vw + 6px, 22px);
+}
+.mcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 0.19vw + 7.3px, 10px);
+  padding: clamp(14px, 1.1vw + 10px, 28px) clamp(10px, 1vw + 6px, 20px);
+  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+  background: var(--tint);
+  text-align: center;
+  transition: background-color .2s var(--ease);
+}
+/* состояния из кита: default #C8EAFF -> hover #0432AC -> active #ACB3FF,
+   иконка при наведении инвертируется (светлый силуэт + синий рисунок) */
+.mcard:hover  { background: #0432AC; }
+.mcard:hover .mcard__t { color: #fff; }
+.mcard:hover .mcard__ic { --ic-bg: #C8EAFF; --ic-fg: #0432AC; }
+.mcard:active { background: #ACB3FF; }
+.mcard:active .mcard__t { color: var(--ink); }
+.mcard:active .mcard__ic { --ic-bg: #0432AC; --ic-fg: #fff; }
+.mcard__ic {
+  width: clamp(26px, 2vw + 19.2px, 48px);
+  height: auto;
+  color: var(--accent);
+}
+.mcard__t {
+  font-family: var(--font-base);
+  font-size: clamp(11px, 0.762vw + 8px, 19px);
+  line-height: 1.25;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* =========================================================
+   ≥ 768px — планшет
+   ========================================================= */
+@media (min-width: 768px) {
+  .mhot { gap: clamp(16px, 2vw + 8px, 30px); }
+  .mrow { grid-template-columns: 33.7% 1fr; column-gap: clamp(20px, 2.9vw - 1.7px, 40px); align-items: start; }
+  .mcard { gap: clamp(10px, 0.8vw + 6px, 20px); }
+}
+
+/* =========================================================
+   ≥ 1200px — десктоп
+   ========================================================= */
+@media (min-width: 1200px) {
+  .mpage { padding-top: 34px; }
+  /* интервалы с макета 1440 */
+  .mpage__links { column-gap: 36px; row-gap: 48px; }
+  .msection { margin-top: 72px; }
+  .mpage__hero img { aspect-ratio: 1200 / 239; object-position: center; }
+  .mhot {
+    grid-template-columns: 30.6% 1fr;
+    align-items: start;
+    gap: 40px;
+  }
+  .mh3 { margin-bottom: 51px; }
+  .msection.mtext { margin-top: 62px; }   /* карточки -> «Институт наставничества» */
+  .msection.mtext:not(.mtext--last) { margin-bottom: 81px; }  /* текст -> «Возможности» */
+  .mlist { gap: 47px; }
+  .minnov__grid { grid-template-columns: repeat(4, 1fr); }
+  .mcard { min-height: 155px; }
+}
+
+/* =========================================================
+   ≤ 767px — телефон: кнопки и карточки по центру, как в макете
+   ========================================================= */
+@media (max-width: 767px) {
+  .mrow { text-align: center; }
+  .mh3 { margin-top: clamp(4px, 1.5vw, 8px); }
+  .mhot { margin-top: clamp(40px, 12vw, 60px); }
+}
+
+/* Телефон: кнопки по центру, как в мобильном макете.
+   С 601 px (планшет, там же бургер) — по левому краю в два ряда, как в макете планшета. */
+@media (max-width: 600px) {
+  .mpage__links {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 2.2vw, 12px);
+  }
+  .mpage__links .btn { width: auto; max-width: 100%; }
+}
+
+/* =========================================================
+   Планшет (601–1199): бургер в шапке, блоки в два столбца,
+   кегли по макету планшета (H2 32, подзаголовки 20)
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .mh2 { font-size: 32px; }
+  .mh3 { font-size: 20px; }
+
+  /* «Горячая линия» — заголовок слева, плашка справа */
+  .mhot .mh2 { white-space: nowrap; }   /* «Горячая линия» в одну строку */
+  .mhot .mh2 br { display: none; }
+  .mhot { display: block; }
+  /* карточки-строки в два столбца */
+  .mlist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  /* карточка на планшете — заголовок сверху, текст под ним, по центру */
+  .mlist .mrow {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 20px 24px;
+  }
+  .mlist .mrow__t { margin-bottom: 10px; font-size: 15px; line-height: 1.3; }
+  /* порядок карточек в планшете: КЛИНИЧЕСКОЕ | ЮРИДИЧЕСКАЯ, КАРЬЕРНЫЙ | ПСИХОЛОГИЧЕСКАЯ */
+  .mlist .mrow:nth-child(6) { order: 4; }
+  .mlist .mrow:nth-child(4) { order: 5; }
+  .mlist .mrow:nth-child(5) { order: 6; }
+  .mlist .mrow__d { font-size: 15px; line-height: 1.35; }
+  .mtext__lead { font-size: 20px; }
+  .mtext { font-size: 15px; }
+  /* интервалы блока «Горячая линия» по планшетному макету */
+  .msection.mhot { margin-top: 50px; }
+  .mhot .mh2 { margin-bottom: 40px; }
+  /* остальные интервалы по планшетному макету (768) */
+  .mh3 { margin-bottom: 38px; }
+  .mh3--ink { margin-top: 48px; }
+  .msection.mtext { margin-top: 48px; }
+  .mlist { gap: 26px; }
+  .minnov__grid { grid-template-columns: 1fr 1fr; }
+
+  /* отступ от плашки до «На «горячую линию»…» */
+  .mh3--ink { margin-top: 48px; }
+}
+
+/* =========================================================
+   Телефон (до 600): кегли и интервалы по мобильному макету 390
+   ========================================================= */
+@media (max-width: 600px) {
+  /* треугольник крошек — 21,63 px как в Figma */
+  .crumbs__sep { height: 21.63px; padding: 3px; }
+
+  /* «Горячая линия» — одна строка, 15 bold */
+  .mhot .mh2 { font-size: 15px; white-space: nowrap; margin-bottom: 33px; }
+  .mhot .mh2 br { display: none; }
+
+  /* подзаголовки 14 bold */
+  .mh3 { font-size: 14px; margin-bottom: 32px; }
+  .mh3--ink { margin-top: 54px; }
+  .mtext__lead { font-size: 14px; }
+  .msection.mtext { margin-top: 54px; }
+
+  /* карточки «ключевых нововведений» в один столбец */
+  .minnov__grid { grid-template-columns: 1fr; }
+  .mcard { min-height: 0; padding: 16px 20px; }
+
+  /* карточки-строки как в макете: отступы 22 и зазор 27 */
+  .mrow { padding: 22px 18px; }
+  .mlist { gap: 27px; }
+
+  /* длинные кнопки не должны вылезать за экран */
+  .mpage__links .btn { max-width: 100%; white-space: normal; }
+  html, body { overflow-x: hidden; }
+}

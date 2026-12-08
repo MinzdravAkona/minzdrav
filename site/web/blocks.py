@@ -145,3 +145,110 @@ class ContactItemBlock(blocks.StructBlock):
     class Meta:
         icon = "list-ul"
         label = "Контакт"
+
+
+# --- Блоки страницы «Наставничество» ---
+
+
+class ButtonLinkBlock(blocks.StructBlock):
+    text = blocks.CharBlock(label="Текст кнопки")
+    page = blocks.PageChooserBlock(required=False, label="Внутренняя страница")
+    url = blocks.CharBlock(required=False, label="Внешняя ссылка")
+
+    class Meta:
+        template = "web/blocks/button_link.html"
+        icon = "link"
+        label = "Кнопка"
+
+
+class HotlineBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(
+        label="Заголовок",
+        default="Горячая линия",
+        help_text="Перенос строки — Enter.",
+    )
+    text = blocks.RichTextBlock(label="Описание", features=["bold", "italic", "link"])
+    phone = blocks.CharBlock(required=False, label="Телефон (как показывать)")
+    phone_tel = blocks.CharBlock(
+        required=False,
+        label="Телефон для ссылки",
+        help_text="Только цифры и плюс, например +73432875736",
+    )
+    email = blocks.CharBlock(required=False, label="Электронная почта")
+
+    class Meta:
+        template = "web/blocks/hotline.html"
+        icon = "phone"
+        label = "Горячая линия"
+
+
+class ListSectionBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(label="Заголовок")
+    heading_weight = blocks.ChoiceBlock(
+        choices=[("normal", "Обычный"), ("ink", "Акцентный")],
+        default="normal",
+        label="Вид заголовка",
+    )
+    top_gap = blocks.BooleanBlock(
+        required=False,
+        default=False,
+        label="Увеличенный отступ сверху",
+    )
+    items = blocks.ListBlock(
+        blocks.StructBlock(
+            [
+                ("title", blocks.CharBlock(label="Заголовок строки")),
+                ("description", blocks.TextBlock(label="Описание")),
+            ],
+            label="Строка",
+        ),
+        label="Строки",
+    )
+
+    class Meta:
+        template = "web/blocks/list_section.html"
+        icon = "list-ul"
+        label = "Список строк"
+
+
+class TextSectionBlock(blocks.StructBlock):
+    lead = blocks.TextBlock(required=False, label="Лид (полужирный, капсом)")
+    text = blocks.RichTextBlock(label="Текст", features=["bold", "italic", "link", "ol", "ul"])
+    is_last = blocks.BooleanBlock(
+        required=False,
+        default=False,
+        label="Завершающий блок (доп. отступ снизу)",
+    )
+
+    class Meta:
+        template = "web/blocks/text_section.html"
+        icon = "doc-full"
+        label = "Текстовый блок"
+
+
+class CardsSectionBlock(blocks.StructBlock):
+    ICON_CHOICES = [
+        ("clock", "Часы"),
+        ("list", "Список"),
+        ("card", "Карта"),
+        ("home", "Дом"),
+        ("image", "Своя картинка"),
+    ]
+
+    heading = blocks.CharBlock(label="Заголовок")
+    cards = blocks.ListBlock(
+        blocks.StructBlock(
+            [
+                ("title", blocks.CharBlock(label="Заголовок карточки")),
+                ("icon", blocks.ChoiceBlock(choices=ICON_CHOICES, default="clock", label="Иконка")),
+                ("image", ImageChooserBlock(required=False, label="Своя картинка (если выбрана)")),
+            ],
+            label="Карточка",
+        ),
+        label="Карточки",
+    )
+
+    class Meta:
+        template = "web/blocks/cards_section.html"
+        icon = "grip"
+        label = "Карточки с иконками"

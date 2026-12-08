@@ -134,9 +134,9 @@ button, input { font: inherit; color: inherit; }
   cursor: pointer;
   transition: background-color .2s var(--ease);
 }
-/* состояния из UI-кита: default #C8EAFF -> hover #72FF9F -> active #ACB3FF */
-.btn:hover  { background: #72FF9F; }
-.btn:active { background: #ACB3FF; }
+/* default #C8EAFF -> hover #0432AC (по правке заказчика) -> active #ACB3FF */
+.btn:hover  { background: #0432AC; color: #fff; }
+.btn:active { background: #ACB3FF; color: var(--body); }
 
 /* =========================================================
    ШАПКА
@@ -791,10 +791,22 @@ body.is-locked { overflow: hidden; }
   .search__btn { width: 38px; height: 38px; margin-left: 0; }
   .search::after { border-radius: 26px; }   /* 24 + 2 */
 
-  .split--about { grid-template-columns: 57.5% 33.9%; justify-content: space-between; }
-  .split--about .split__media { order: 1; }
+  .split--about { grid-template-columns: 57.5% 33.9%; justify-content: space-between; align-items: stretch; }
   .split--about .split__text { order: 2; }
-  .split--about .split__media img { aspect-ratio: 690 / 390; }
+  /* фото берёт высоту строки, которую задаёт текст: картинка абсолютная,
+     поэтому её собственные пропорции не могут растянуть блок */
+  .split--about .split__media {
+    order: 1;
+    position: relative;
+    min-height: 390px;
+  }
+  .split--about .split__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
 
   .split--support { grid-template-columns: 40.75% 49.2%; justify-content: space-between; }
   .split--support .split__text { order: 1; }

@@ -1,0 +1,4 @@
+<section class="msection mtext{% if value.is_last %} mtext--last{% endif %}">
+    {% if value.lead %}<p class="mtext__lead">{{ value.lead }}</p>{% endif %}
+    {{ value.text }}
+</section>

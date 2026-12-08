@@ -1,0 +1,17 @@
+{% load text_extras %}
+<section class="msection mhot">
+    <h2 class="mh2">{{ value.heading|linebreaksbr_space }}</h2>
+    <div class="mnote">
+        {{ value.text }}
+        {% if value.phone or value.email %}
+            <p class="mnote__contacts">
+                {% if value.phone %}
+                    <span>Тел.: <a href="{% if value.phone_tel %}tel:{{ value.phone_tel }}{% else %}tel:{{ value.phone }}{% endif %}">{{ value.phone }}</a></span>
+                {% endif %}
+                {% if value.email %}
+                    <span><a href="mailto:{{ value.email }}">{{ value.email }}</a></span>
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+</section>

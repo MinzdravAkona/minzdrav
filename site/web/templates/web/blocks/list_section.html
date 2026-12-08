@@ -1,0 +1,11 @@
+<section class="msection{% if value.top_gap %} msection--gap{% endif %}">
+    <h3 class="mh3{% if value.heading_weight == 'ink' %} mh3--ink{% endif %}">{{ value.heading }}</h3>
+    <ul class="mlist">
+        {% for item in value.items %}
+            <li class="mrow">
+                <span class="mrow__t">{{ item.title }}</span>
+                <span class="mrow__d">{{ item.description }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
