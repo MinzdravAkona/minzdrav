@@ -338,3 +338,24 @@
   .mpage__links .btn { max-width: 100%; white-space: normal; }
   html, body { overflow-x: hidden; }
 }
+
+/* =========================================================
+   Десктоп (от 1200): фиксированные кегли макета 1440.
+   Контейнер на этих ширинах уже не растёт, поэтому clamp
+   снижал размеры — прибиваем значения из макета.
+   ========================================================= */
+@media (min-width: 1200px) {
+  .mpage__title { font-size: 48px; }
+  .mh2          { font-size: 47px; }
+  .mh3          { font-size: 24px; }
+  .mtext,
+  .mnote,
+  .mrow         { font-size: 24px; }
+  .mrow__t      { font-size: 24px; }
+  .mtext__lead  { font-size: 24px; }
+  .mpage__links .btn { font-size: 25px; }
+
+  /* карточки «Ключевые нововведения» */
+  .mcard__t  { font-size: 20px; }
+  .mcard__ic { width: 70px; height: 70px; }
+}
