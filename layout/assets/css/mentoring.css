@@ -180,18 +180,31 @@
    иконка при наведении инвертируется (светлый силуэт + синий рисунок) */
 .mcard:hover  { background: #0432AC; }
 .mcard:hover .mcard__t { color: #fff; }
-.mcard:hover .mcard__ic { --ic-bg: #C8EAFF; --ic-fg: #0432AC; }
+/* при наведении иконка меняется на светлую версию из макета */
+.mcard:hover .mcard__ic-i { opacity: 0; }
+.mcard:hover .mcard__ic-i--hover { opacity: 1; }
 .mcard:active { background: #ACB3FF; }
 .mcard:active .mcard__t { color: var(--ink); }
-.mcard:active .mcard__ic { --ic-bg: #0432AC; --ic-fg: #fff; }
+.mcard:active .mcard__ic-i { opacity: 1; }
+.mcard:active .mcard__ic-i--hover { opacity: 0; }
 .mcard__ic {
-  width: clamp(26px, 2vw + 19.2px, 48px);
-  height: auto;
-  color: var(--accent);
+  position: relative;
+  width: clamp(44px, 2.48vw + 34.3px, 70px);
+  height: clamp(44px, 2.48vw + 34.3px, 70px);
+  flex: 0 0 auto;
 }
+.mcard__ic-i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.2s var(--ease);
+}
+.mcard__ic-i--hover { opacity: 0; }
 .mcard__t {
   font-family: var(--font-base);
-  font-size: clamp(11px, 0.762vw + 8px, 19px);
+  font-size: clamp(15px, 0.48vw + 13.1px, 20px);
   line-height: 1.25;
   font-weight: 700;
   text-transform: uppercase;
@@ -226,7 +239,7 @@
   .msection.mtext:not(.mtext--last) { margin-bottom: 81px; }  /* текст -> «Возможности» */
   .mlist { gap: 47px; }
   .minnov__grid { grid-template-columns: repeat(4, 1fr); }
-  .mcard { min-height: 155px; }
+  .mcard { min-height: 155px; padding: 14px 10px; gap: 6px; }
 }
 
 /* =========================================================
