@@ -374,6 +374,7 @@
   .mpage__links .btn { font-size: 25px; }
 
   /* карточки «Ключевые нововведения» */
-  .mcard__t  { font-size: 20px; }
+  .mcard__t  { font-size: 18px; }   /* чуть меньше, чтобы текст не прилипал к краям */
   .mcard__ic { width: 70px; height: 70px; }
+  .mcard     { padding-inline: 14px; }
 }
