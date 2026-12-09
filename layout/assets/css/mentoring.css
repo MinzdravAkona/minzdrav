@@ -318,22 +318,24 @@
   .crumbs__sep { height: 21.63px; padding: 3px; }
 
   /* «Горячая линия» — одна строка, 15 bold */
+  .msection.mhot { margin-top: 12px; }   /* отступ от кнопок по макету */
   .mhot .mh2 { font-size: 15px; white-space: nowrap; margin-bottom: 33px; }
   .mhot .mh2 br { display: none; }
 
-  /* подзаголовки 14 bold */
-  .mh3 { font-size: 14px; margin-bottom: 32px; }
-  .mh3--ink { margin-top: 54px; }
+  /* подзаголовки 14 bold, интервалы по макету 390 */
+  .mh3 { font-size: 14px; margin-bottom: 40px; }
+  .mh3--ink { margin-top: 62px; }
   .mtext__lead { font-size: 14px; }
-  .msection.mtext { margin-top: 54px; }
+  .msection.mtext { margin-top: 62px; }
 
   /* карточки «ключевых нововведений» в один столбец */
   .minnov__grid { grid-template-columns: 1fr; }
   .mcard { min-height: 0; padding: 16px 20px; }
 
-  /* карточки-строки как в макете: отступы 22 и зазор 27 */
+  /* карточки-строки как в макете: отступы 22 и зазор 32 */
   .mrow { padding: 22px 18px; }
-  .mlist { gap: 27px; }
+  .mlist { gap: 32px; }
+  .mpage__links { margin-top: 20px; }
 
   /* кнопки: длинная надпись должна влезать в одну строку на любом телефоне */
   .mpage__links .btn {
