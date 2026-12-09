@@ -82,11 +82,28 @@
   transition: background-color 0.2s var(--ease);
 }
 
+/* иконка: две версии (обычная и для наведения), наложение друг на друга */
 .pcard__ic {
+  position: relative;
   width: clamp(44px, 1.52vw + 38.1px, 60px);
-  height: auto;
+  height: clamp(44px, 1.52vw + 38.1px, 60px);
   display: block;
+  flex: 0 0 auto;
 }
+
+.pcard__ic-i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.2s var(--ease);
+}
+
+.pcard__ic-i--hover { opacity: 0; }
+
+.pcard:hover .pcard__ic-i { opacity: 0; }
+.pcard:hover .pcard__ic-i--hover { opacity: 1; }
 
 .pcard__t {
   font-family: var(--font-base);
