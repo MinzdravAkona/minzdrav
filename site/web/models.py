@@ -336,3 +336,46 @@ class MentoringPage(Page):
     class Meta:
         verbose_name = "Страница «Наставничество»"
         verbose_name_plural = "Страницы «Наставничество»"
+
+
+class ProfessionalPage(Page):
+    """Страница «Профессиональное развитие»: сетка разделов и кнопка заявки."""
+
+    cards = StreamField(
+        [("card", blocks.ProfessionalCardBlock())],
+        blank=True,
+        verbose_name="Разделы",
+    )
+    cta_text = models.CharField(
+        "Текст кнопки заявки",
+        max_length=80,
+        default="Подать заявку",
+        blank=True,
+    )
+    cta_page = models.ForeignKey(
+        "wagtailcore.Page",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Страница заявки",
+    )
+    cta_url = models.CharField("Внешняя ссылка заявки", max_length=300, blank=True)
+
+    content_panels = Page.content_panels + [
+        FieldPanel("cards"),
+        MultiFieldPanel(
+            [
+                FieldPanel("cta_text"),
+                FieldPanel("cta_page"),
+                FieldPanel("cta_url"),
+            ],
+            heading="Кнопка «Подать заявку»",
+        ),
+    ]
+
+    template = "web/professional_page.html"
+
+    class Meta:
+        verbose_name = "Страница «Профессиональное развитие»"
+        verbose_name_plural = "Страницы «Профессиональное развитие»"

@@ -13,7 +13,15 @@ from django.core.management.base import BaseCommand
 from wagtail.images import get_image_model
 from wagtail.models import Page, Site
 
-from web.models import FlexPage, HomePage, MentoringPage, SiteSettings, Vacancy, VacancyIndexPage
+from web.models import (
+    FlexPage,
+    HomePage,
+    MentoringPage,
+    ProfessionalPage,
+    SiteSettings,
+    Vacancy,
+    VacancyIndexPage,
+)
 
 MAP_URL = (
     "https://yandex.ru/map-widget/v1/org/"
@@ -409,6 +417,44 @@ class Command(BaseCommand):
                 mentoring_page.hero_mobile_image = mobile_image
                 mentoring_page.save_revision().publish()
                 self.stdout.write(self.style.SUCCESS("добавлено мобильное изображение «Наставничества»"))
+
+        professional_page = ProfessionalPage.objects.child_of(home).filter(slug="professional").first()
+        if professional_page is None:
+            professional_page = home.add_child(
+                instance=ProfessionalPage(
+                    title="Профессиональное развитие",
+                    slug="professional",
+                    cta_text="Подать заявку",
+                    cta_url="#",
+                    cards=[
+                        {"type": "card", "value": {"title": "Календарь мероприятий", "icon": "calendar", "url": "#"}},
+                        {"type": "card", "value": {"title": "Аттестация", "icon": "check", "url": "#"}},
+                        {"type": "card", "value": {"title": "Вебинары", "icon": "video", "url": "#"}},
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Программы повышения квалификации",
+                                "icon": "cap",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Программы профессиональной подготовки",
+                                "icon": "book",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {"title": "Часто задаваемые вопросы", "icon": "question", "url": "#"},
+                        },
+                    ],
+                )
+            )
+            professional_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Профессиональное развитие»"))
 
         site = Site.objects.filter(is_default_site=True).first()
         if site is None:

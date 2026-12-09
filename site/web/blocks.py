@@ -252,3 +252,26 @@ class CardsSectionBlock(blocks.StructBlock):
         template = "web/blocks/cards_section.html"
         icon = "grip"
         label = "Карточки с иконками"
+
+
+class ProfessionalCardBlock(blocks.StructBlock):
+    """Карточка-раздел на странице «Профессиональное развитие»."""
+
+    ICONS = [
+        ("calendar", "Календарь"),
+        ("check", "Галочка"),
+        ("video", "Видео"),
+        ("cap", "Диплом"),
+        ("book", "Книга"),
+        ("question", "Вопрос"),
+    ]
+
+    title = blocks.CharBlock(label="Название раздела")
+    icon = blocks.ChoiceBlock(choices=ICONS, default="calendar", label="Иконка")
+    page = blocks.PageChooserBlock(required=False, label="Внутренняя страница")
+    url = blocks.CharBlock(required=False, label="Внешняя ссылка")
+
+    class Meta:
+        template = "web/blocks/professional_card.html"
+        icon = "placeholder"
+        label = "Карточка раздела"

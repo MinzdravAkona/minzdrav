@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'assets/css/profr.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="container ppage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for ancestor in page.get_ancestors %}
+            {% if ancestor.depth > 1 %}
+                <a href="{{ ancestor.url }}">{{ ancestor.title }}</a>
+                <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+            {% endif %}
+        {% endfor %}
+    </nav>
+    <h1 class="ppage__title">{{ page.title }}</h1>
+</section>
+
+{% if page.cards %}
+    <section class="container pgrid-wrap">
+        <ul class="pgrid">
+            {% for card in page.cards %}
+                {% include_block card %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+{% if page.cta_text %}
+    <section class="container pcta">
+        <a class="pcta__btn" href="{% if page.cta_page %}{{ page.cta_page.url }}{% elif page.cta_url %}{{ page.cta_url }}{% else %}#{% endif %}">{{ page.cta_text }}</a>
+    </section>
+{% endif %}
+{% endblock %}

@@ -57,7 +57,7 @@
         <nav class="nav-strip" aria-label="Основное меню">
             <ul class="nav-row">
                 <li><a href="/news/">Новости</a></li>
-                <li><a href="/development/">Профессиональное развитие</a></li>
+                <li><a href="/professional/"{% if request.path == "/professional/" %} class="is-current" aria-current="page"{% endif %}>Профессиональное развитие</a></li>
                 <li><a href="/teams/">Развитие команд</a></li>
                 <li><a href="/reserve/">Кадровый резерв</a></li>
                 <li><a href="/mentoring/"{% if request.path == "/mentoring/" %} class="is-current" aria-current="page"{% endif %}>Наставничество</a></li>
@@ -120,7 +120,7 @@
     <nav class="footer__nav" aria-label="Меню в подвале">
         <ul class="nav-row">
             <li><a href="/news/">Новости</a></li>
-            <li><a href="/development/">Профессиональное развитие</a></li>
+            <li><a href="/professional/">Профессиональное развитие</a></li>
             <li><a href="/teams/">Развитие команд</a></li>
             <li><a href="/reserve/">Кадровый резерв</a></li>
             <li><a href="/mentoring/">Наставничество</a></li>

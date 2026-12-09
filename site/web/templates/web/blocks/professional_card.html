@@ -1,0 +1,7 @@
+{% load static %}<li><a class="pcard" href="{% if value.page %}{{ value.page.url }}{% elif value.url %}{{ value.url }}{% else %}#{% endif %}">
+    <span class="pcard__ic">
+        <img class="pcard__ic-i" src="{% static 'assets/img/profr/' %}{{ value.icon }}-default.svg" alt="" width="70" height="70" loading="lazy">
+        <img class="pcard__ic-i pcard__ic-i--hover" src="{% static 'assets/img/profr/' %}{{ value.icon }}-hover.svg" alt="" width="70" height="70" loading="lazy">
+    </span>
+    <span class="pcard__t">{{ value.title }}</span>
+</a></li>
