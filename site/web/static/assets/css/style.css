@@ -135,7 +135,7 @@ button, input { font: inherit; color: inherit; }
   transition: background-color .2s var(--ease);
 }
 /* default #C8EAFF -> hover #0432AC (по правке заказчика) -> active #ACB3FF */
-.btn:hover  { background: #0432AC; color: #fff; }
+.btn:hover  { background: #0432AC; color: var(--tint); }   /* в макете #C8EAFF */
 .btn:active { background: #ACB3FF; color: var(--body); }
 
 /* =========================================================
@@ -850,4 +850,30 @@ body.is-locked { overflow: hidden; }
     animation-duration: .001ms !important;
     transition-duration: .001ms !important;
   }
+}
+
+/* На телефоне второстепенное меню уходит в бургер — полосу скрываем,
+   иначе она растягивает страницу шире экрана */
+@media (max-width: 767px) {
+  .nav-strip { display: none; }
+}
+
+/* =========================================================
+   Фон главной страницы — векторный, статичный.
+   Лежит под всем содержимым, верх прикреплён к верху страницы.
+   Только для index.html (класс page-home).
+   ========================================================= */
+.page-home {
+  background-image: url(../img/bg/vector-desktop.svg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page-home { background-image: url(../img/bg/vector-tablet.svg); }
+}
+
+@media (max-width: 767px) {
+  .page-home { background-image: url(../img/bg/vector-mobile.svg); }
 }

@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{% static 'web/css/overrides.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body{% block body_class %}{% endblock %}>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 
 <header class="top">
