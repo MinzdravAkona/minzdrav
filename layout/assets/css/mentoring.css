@@ -105,7 +105,7 @@
   background: var(--tint);
   color: var(--body);
   font-family: var(--font-base);
-  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
   line-height: 1.4583;
   font-weight: 500;
 }
