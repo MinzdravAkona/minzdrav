@@ -335,8 +335,13 @@
   .mrow { padding: 22px 18px; }
   .mlist { gap: 27px; }
 
-  /* длинные кнопки не должны вылезать за экран */
-  .mpage__links .btn { max-width: 100%; white-space: normal; }
+  /* кнопки: длинная надпись должна влезать в одну строку на любом телефоне */
+  .mpage__links .btn {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: clamp(9px, 3.35vw, 13.2px);
+    padding-inline: clamp(12px, 3.6vw, 20px);
+  }
   html, body { overflow-x: hidden; }
 }
 
