@@ -42,21 +42,17 @@
   color: var(--ink);
 }
 
-.mpage__hero { margin-top: clamp(22px, 6.7vw - 4px, 56px); }
-/* мобильное фото — своя картинка из макета */
-.mpage__hero img.mpage__hero-mob { display: none; }
-@media (max-width: 767px) {
-  .mpage__hero img.mpage__hero-desk { display: none; }
-  .mpage__hero img.mpage__hero-mob { display: block; }
+.mpage__hero {
+  margin-top: clamp(22px, 6.7vw - 4px, 56px);
+  aspect-ratio: 350 / 155;                       /* мобильное фото из макета */
+  background: url(../img/mentoring/hero-mobile.webp) center / cover no-repeat;
+  border-radius: var(--r);
 }
-
-.mpage__hero img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 350 / 155;   /* мобильное фото из макета — своё, 350x155 */
-  object-fit: cover;
-  object-position: center;
-  border-radius: clamp(12px, 0.9vw + 8px, 25px);
+@media (min-width: 768px) {
+  .mpage__hero {
+    aspect-ratio: 1200 / 239;
+    background-image: url(../img/mentoring/hero.webp);
+  }
 }
 
 .mpage__links {
@@ -235,8 +231,7 @@
   /* интервалы с макета 1440 */
   .mpage__links { column-gap: 36px; row-gap: 48px; }
   .msection { margin-top: 72px; }
-  .mpage__hero img { aspect-ratio: 1200 / 239; object-position: center; }
-  .mhot {
+    .mhot {
     grid-template-columns: 30.6% 1fr;
     align-items: start;
     gap: 40px;

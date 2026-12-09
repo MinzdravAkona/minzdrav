@@ -851,3 +851,9 @@ body.is-locked { overflow: hidden; }
     transition-duration: .001ms !important;
   }
 }
+
+/* На телефоне второстепенное меню уходит в бургер — полосу скрываем,
+   иначе она растягивает страницу шире экрана */
+@media (max-width: 767px) {
+  .nav-strip { display: none; }
+}
