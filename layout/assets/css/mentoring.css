@@ -43,13 +43,19 @@
 }
 
 .mpage__hero { margin-top: clamp(22px, 6.7vw - 4px, 56px); }
+/* мобильное фото — своя картинка из макета */
+.mpage__hero img.mpage__hero-mob { display: none; }
+@media (max-width: 767px) {
+  .mpage__hero img.mpage__hero-desk { display: none; }
+  .mpage__hero img.mpage__hero-mob { display: block; }
+}
+
 .mpage__hero img {
   display: block;
   width: 100%;
-  aspect-ratio: 350 / 186;   /* пропорции фото из мобильного макета */
+  aspect-ratio: 350 / 155;   /* мобильное фото из макета — своё, 350x155 */
   object-fit: cover;
-  /* кадр как в макетах: коридор слева, группа людей справа */
-  object-position: 75% 50%;
+  object-position: center;
   border-radius: clamp(12px, 0.9vw + 8px, 25px);
 }
 
