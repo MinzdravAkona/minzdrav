@@ -1,0 +1,18 @@
+# Единые переносы строк: в репозитории всегда LF,
+# чтобы на Windows файлы не выглядели изменёнными.
+* text=auto eol=lf
+
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+
+# бинарные файлы — без преобразований
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.svg  text eol=lf
+*.woff2 binary
+*.ico  binary
