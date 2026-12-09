@@ -329,6 +329,7 @@
   .mh3--ink { margin-top: 40px; }
   .mtext--last { margin-top: 40px; }
   .msection.mtext { margin-top: 0; }
+  .msection.mtext--last { margin-top: 40px; }   /* отступ от последней плашки до текста */
   .mnote { margin-top: 0; }
   .mhot { gap: 0; }   /* убираем сеточный зазор, чтобы отступы были равные */
 
