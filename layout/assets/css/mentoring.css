@@ -323,7 +323,8 @@
   .mhot .mh2 br { display: none; }
 
   /* подзаголовки 14 bold, интервалы по макету 390 */
-  .mh3 { font-size: 14px; margin-bottom: 40px; }
+  /* заголовок «На «горячую линию»…» должен влезать в одну строку на узких экранах */
+  .mh3 { font-size: clamp(10px, 3.5vw, 14px); margin-bottom: 40px; }
   .mh3--ink { margin-top: 62px; }
   .mtext__lead { font-size: 14px; }
   .msection.mtext { margin-top: 62px; }
