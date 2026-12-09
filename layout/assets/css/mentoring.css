@@ -46,10 +46,10 @@
 .mpage__hero img {
   display: block;
   width: 100%;
-  aspect-ratio: 350 / 156;
+  aspect-ratio: 350 / 186;   /* пропорции фото из мобильного макета */
   object-fit: cover;
-  /* на планшете и телефоне кадр сдвинут на группу людей — как в макетах */
-  object-position: 87% 50%;
+  /* кадр как в макетах: коридор слева, группа людей справа */
+  object-position: 75% 50%;
   border-radius: clamp(12px, 0.9vw + 8px, 25px);
 }
 
