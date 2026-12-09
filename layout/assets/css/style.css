@@ -135,7 +135,7 @@ button, input { font: inherit; color: inherit; }
   transition: background-color .2s var(--ease);
 }
 /* default #C8EAFF -> hover #0432AC (по правке заказчика) -> active #ACB3FF */
-.btn:hover  { background: #0432AC; color: #fff; }
+.btn:hover  { background: #0432AC; color: var(--tint); }   /* в макете #C8EAFF */
 .btn:active { background: #ACB3FF; color: var(--body); }
 
 /* =========================================================

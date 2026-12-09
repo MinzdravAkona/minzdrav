@@ -157,7 +157,7 @@
 
 .pcta__btn:hover {
   background: #0432AC;
-  color: #fff;
+  color: var(--tint);   /* в макете #C8EAFF */
 }
 
 .pcta__btn:active {
