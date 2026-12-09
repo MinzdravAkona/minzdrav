@@ -30,6 +30,28 @@
     display: block;
 }
 
+/* Герой «Наставничества»: как в макете — CSS-фон, но картинка берётся из CMS.
+   Две фигуры, показываем нужную по ширине экрана. */
+.mpage__hero {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.mpage__hero--mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .mpage__hero--desktop {
+        display: none;
+    }
+
+    .mpage__hero--mobile {
+        display: block;
+    }
+}
+
 .section--vacancies .job__title a {
     color: inherit;
 }

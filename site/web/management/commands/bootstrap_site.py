@@ -403,6 +403,13 @@ class Command(BaseCommand):
             mentoring_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Наставничество»"))
 
+        if mentoring_page.hero_mobile_image_id is None:
+            mobile_image = ensure_image("mentoring-hero-mobile", "assets/img/mentoring/hero-mobile.webp")
+            if mobile_image is not None:
+                mentoring_page.hero_mobile_image = mobile_image
+                mentoring_page.save_revision().publish()
+                self.stdout.write(self.style.SUCCESS("добавлено мобильное изображение «Наставничества»"))
+
         site = Site.objects.filter(is_default_site=True).first()
         if site is None:
             Site.objects.create(

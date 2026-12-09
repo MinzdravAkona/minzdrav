@@ -19,9 +19,12 @@
     <h1 class="mpage__title">{{ page.title }}</h1>
 
     {% if page.hero_image %}
-        <figure class="mpage__hero">
-            {% image page.hero_image width-1200 alt=page.hero_alt %}
-        </figure>
+        <figure class="mpage__hero mpage__hero--desktop" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{{ page.hero_image.file.url }}')"></figure>
+        <figure class="mpage__hero mpage__hero--mobile" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{% if page.hero_mobile_image %}{{ page.hero_mobile_image.file.url }}{% else %}{{ page.hero_image.file.url }}{% endif %}')"></figure>
     {% endif %}
 
     {% if page.links %}

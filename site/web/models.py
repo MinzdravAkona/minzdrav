@@ -292,6 +292,15 @@ class MentoringPage(Page):
         related_name="+",
         verbose_name="Изображение под заголовком",
     )
+    hero_mobile_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Изображение для телефона (необязательно)",
+        help_text="Если не задано, на мобильных используется основное изображение.",
+    )
     hero_alt = models.CharField("Подпись изображения (alt)", max_length=200, blank=True)
     links = StreamField(
         [("link", blocks.ButtonLinkBlock())],
@@ -313,6 +322,7 @@ class MentoringPage(Page):
         MultiFieldPanel(
             [
                 FieldPanel("hero_image"),
+                FieldPanel("hero_mobile_image"),
                 FieldPanel("hero_alt"),
             ],
             heading="Изображение под заголовком",
