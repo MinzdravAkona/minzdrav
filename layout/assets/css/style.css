@@ -857,3 +857,23 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 767px) {
   .nav-strip { display: none; }
 }
+
+/* =========================================================
+   Фон главной страницы — векторный, статичный.
+   Лежит под всем содержимым, верх прикреплён к верху страницы.
+   Только для index.html (класс page-home).
+   ========================================================= */
+.page-home {
+  background-image: url(../img/bg/vector-desktop.svg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .page-home { background-image: url(../img/bg/vector-tablet.svg); }
+}
+
+@media (max-width: 767px) {
+  .page-home { background-image: url(../img/bg/vector-mobile.svg); }
+}
