@@ -120,7 +120,7 @@
 }
 
 .pcard:hover .pcard__t {
-  color: #fff;
+  color: var(--tint);   /* в макете #C8EAFF, не белый */
 }
 
 .pcard:active {
