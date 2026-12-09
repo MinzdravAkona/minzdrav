@@ -328,8 +328,13 @@
   .mtext__lead { font-size: 14px; }
   .msection.mtext { margin-top: 62px; }
 
-  /* карточки «ключевых нововведений» в один столбец */
+  /* карточки «ключевых нововведений» в один столбец,
+     порядок как в макете: сроки → оплата → требования → село */
   .minnov__grid { grid-template-columns: 1fr; }
+  .minnov__grid .mcard:nth-child(1) { order: 1; }
+  .minnov__grid .mcard:nth-child(3) { order: 2; }   /* оплата — второй */
+  .minnov__grid .mcard:nth-child(2) { order: 3; }   /* требования — третий */
+  .minnov__grid .mcard:nth-child(4) { order: 4; }
   .mcard { min-height: 0; padding: 16px 20px; }
 
   /* карточки-строки как в макете: отступы 22 и зазор 32 */
