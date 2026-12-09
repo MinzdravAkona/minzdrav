@@ -175,6 +175,10 @@
     align-items: stretch; /* карточки в ряду одной высоты — зазоры ровные */
   }
 
+  /* карточки лежат в li — растягиваем их, чтобы в ряду были одной высоты */
+  .pgrid > li { display: flex; }
+  .pgrid .pcard { flex: 1 1 auto; }
+
   .pcard {
     padding: 24px;
     gap: 16px;
