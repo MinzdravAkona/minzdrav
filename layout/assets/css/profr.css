@@ -53,12 +53,12 @@
   line-height: 1.02;
   text-transform: uppercase;
   color: var(--ink);
-  margin-top: clamp(6px, 0.5vw + 2.8px, 10px);   /* по макету страницы */
+  margin-top: clamp(10px, 0.952vw + 6.3px, 20px);   /* как на «Наставничестве» — H1 не прыгает */
 }
 
 /* --- сетка карточек --- */
 .pgrid-wrap {
-  margin-top: clamp(30px, 3.7vw + 0px, 53px);
+  margin-top: clamp(20px, 2.75vw + 0px, 43px);
 }
 
 .pgrid {
