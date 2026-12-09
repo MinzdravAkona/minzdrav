@@ -23,10 +23,11 @@ from web.models import (
     VacancyIndexPage,
 )
 
-MAP_URL = (
-    "https://yandex.ru/map-widget/v1/org/"
+MAP_CENTER = "60.612853,56.836953"
+MAP_ZOOM = 17
+MAP_LINK = (
+    "https://yandex.ru/maps/org/"
     "uralskiy_institut_upravleniya_zdravookhraneniyem_imeni_a_b_blokhina/73360750255/"
-    "?ll=60.612853%2C56.836953&z=17"
 )
 
 
@@ -387,8 +388,8 @@ class Command(BaseCommand):
                                 "cards": [
                                     {"title": "Обязательность и сроки", "icon": "clock"},
                                     {"title": "Требования к наставнику", "icon": "list"},
-                                    {"title": "Оплата и стимулирование", "icon": "card"},
-                                    {"title": "Упрощение для сельской местности", "icon": "home"},
+                                    {"title": "Оплата и стимулирование", "icon": "wallet"},
+                                    {"title": "Упрощение для сельской местности", "icon": "house"},
                                 ],
                             },
                         },
@@ -512,9 +513,21 @@ class Command(BaseCommand):
                     },
                 },
             ]
-            settings_obj.map_embed_url = MAP_URL
+            settings_obj.map_center = MAP_CENTER
+            settings_obj.map_zoom = MAP_ZOOM
+            settings_obj.map_marker = MAP_CENTER
+            settings_obj.map_link = MAP_LINK
             settings_obj.save()
             self.stdout.write(self.style.SUCCESS("заполнены настройки сайта"))
+
+        # Существующие настройки: доводим карту до новых полей (виджет -> статическая карта).
+        if settings_obj is not None and not settings_obj.map_center:
+            settings_obj.map_center = MAP_CENTER
+            settings_obj.map_zoom = MAP_ZOOM
+            settings_obj.map_marker = MAP_CENTER
+            settings_obj.map_link = MAP_LINK
+            settings_obj.save(update_fields=["map_center", "map_zoom", "map_marker", "map_link"])
+            self.stdout.write(self.style.SUCCESS("настроена статическая карта в подвале"))
 
         demo_vacancies = [
             {

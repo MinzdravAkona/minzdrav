@@ -26,6 +26,16 @@
     gap: 10px;
 }
 
+/* Карта: статичная картинка вместо виджета (в нём показывалась реклама). */
+.map-wrap {
+    position: relative;
+}
+
+.map-wrap .map {
+    width: 100%;
+    height: auto;
+}
+
 .hero__bg {
     display: block;
 }

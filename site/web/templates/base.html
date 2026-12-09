@@ -105,14 +105,17 @@
                 {% endfor %}
             </ul>
 
-            {% if site_settings.map_embed_url %}
-                <iframe
-                    class="map"
-                    src="{{ site_settings.map_embed_url }}"
-                    width="508" height="301"
-                    allowfullscreen
-                    loading="lazy"
-                    title="Карта: {{ site_settings.footer_contacts.0.value.text|default:'Как добраться' }}"></iframe>
+            {% if site_settings.map_center %}
+                <div class="map-wrap">
+                    {% if site_settings.map_link %}<a href="{{ site_settings.map_link }}" target="_blank" rel="noopener">{% endif %}
+                    <img
+                        class="map"
+                        src="https://static-maps.yandex.ru/1.x/?ll={{ site_settings.map_center }}&z={{ site_settings.map_zoom }}&size=508,301&l=map&pt={{ site_settings.map_marker|default:site_settings.map_center }},pm2rdm&lang=ru_RU"
+                        width="508" height="301"
+                        loading="lazy"
+                        alt="Карта: {{ site_settings.footer_contacts.0.value.text|default:'Как добраться' }}">
+                    {% if site_settings.map_link %}</a>{% endif %}
+                </div>
             {% endif %}
         </div>
     </div>

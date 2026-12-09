@@ -132,18 +132,39 @@ class SiteSettings(BaseSiteSetting):
         blank=True,
         verbose_name="Контакты в подвале",
     )
-    map_embed_url = models.URLField(
-        "Карта (src из виджета Яндекс.Карт)",
-        max_length=1000,
+    map_center = models.CharField(
+        "Карта: центр (долгота,широта)",
+        max_length=60,
         blank=True,
-        help_text="Вставьте значение src=\"...\" из кода виджета Яндекс.Карт.",
+        default="60.612853,56.836953",
+        help_text="Формат: долгота,широта — как в адресной строке Яндекс.Карт.",
+    )
+    map_zoom = models.PositiveSmallIntegerField("Карта: масштаб", default=17)
+    map_marker = models.CharField(
+        "Карта: метка (долгота,широта)",
+        max_length=60,
+        blank=True,
+        help_text="Если пусто, метка ставится в центр карты.",
+    )
+    map_link = models.URLField(
+        "Карта: ссылка «Открыть в Яндекс.Картах»",
+        max_length=500,
+        blank=True,
     )
 
     panels = [
         FieldPanel("footer_heading"),
         FieldPanel("socials"),
         FieldPanel("footer_contacts"),
-        FieldPanel("map_embed_url"),
+        MultiFieldPanel(
+            [
+                FieldPanel("map_center"),
+                FieldPanel("map_zoom"),
+                FieldPanel("map_marker"),
+                FieldPanel("map_link"),
+            ],
+            heading="Карта в подвале",
+        ),
     ]
 
     class Meta:

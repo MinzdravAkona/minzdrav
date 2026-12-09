@@ -230,9 +230,8 @@ class CardsSectionBlock(blocks.StructBlock):
     ICON_CHOICES = [
         ("clock", "Часы"),
         ("list", "Список"),
-        ("card", "Карта"),
-        ("home", "Дом"),
-        ("image", "Своя картинка"),
+        ("wallet", "Кошелёк"),
+        ("house", "Дом"),
     ]
 
     heading = blocks.CharBlock(label="Заголовок")
