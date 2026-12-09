@@ -129,7 +129,7 @@
   border-radius: clamp(12px, 0.9vw + 8px, 25px);
   background: var(--tint);
   font-family: var(--font-base);
-  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
   line-height: 1.2;      /* карточка в макете 108 px: 25 + 2x29 + 25 */
 }
 .mrow__t {
@@ -144,7 +144,7 @@
 /* ---------- Текстовые блоки ---------- */
 .mtext {
   font-family: var(--font-base);
-  font-size: clamp(10px, 1.333vw + 4.8px, 24px);
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
   font-weight: 500;      /* в макете Medium */
   line-height: 1.4583;
   color: var(--body);
