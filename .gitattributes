@@ -22,3 +22,10 @@ Dockerfile text eol=lf
 *.woff2 binary
 *.ttf  binary
 *.pdf  binary
+
+# Сгенерированные ассеты вёрстки: внешние инструменты дизайнера пишут их
+# в git напрямую, минуя фильтры EOL. Если нормализовать их, после каждой
+# генерации файлы «вечно изменены» на машинах с LF — поэтому не трогаем.
+layout/assets/css/fonts.css            -text
+layout/assets/img/brand/logo-short.svg -text
+layout/assets/img/brand/logo.svg       -text

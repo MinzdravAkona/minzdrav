@@ -16,3 +16,10 @@
 *.svg  text eol=lf
 *.woff2 binary
 *.ico  binary
+
+# Сгенерированные файлы: их пересоздают внешние инструменты, которые пишут
+# в git напрямую, минуя фильтры. Без -text такие файлы после каждой
+# генерации выглядят изменёнными у всех, у кого настроен LF.
+/assets/css/fonts.css            -text
+/assets/img/brand/logo-short.svg -text
+/assets/img/brand/logo.svg       -text
