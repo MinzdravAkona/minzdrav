@@ -877,3 +877,18 @@ body.is-locked { overflow: hidden; }
 @media (max-width: 767px) {
   .page-home { background-image: url(../img/bg/vector-mobile.svg); }
 }
+
+/* =========================================================
+   Выравнивание главной под макет 1440×4729:
+   подгоняем отступы секций, чтобы фон совпал с блоками
+   ========================================================= */
+@media (min-width: 1200px) {
+  /* высота фото в «Об организации» как в макете — иначе нижние блоки съезжают */
+  .split--about .split__media { height: 391px; }
+  main > section:nth-child(3) { margin-top: calc(var(--sp) + 52px); }
+  main > section:nth-child(4) { margin-top: calc(var(--sp) - 81px); }
+  main > section:nth-child(5) { margin-top: calc(var(--sp) - 52px); }
+  main > section:nth-child(6) { margin-top: calc(var(--sp) - 17px); }
+  main > section:nth-child(7) { margin-top: calc(var(--sp) - 16px); }
+  main > section:nth-child(8) { margin-top: calc(var(--sp) - 16px); }
+}
