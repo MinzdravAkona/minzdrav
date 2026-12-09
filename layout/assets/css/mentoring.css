@@ -318,16 +318,19 @@
   .crumbs__sep { height: 21.63px; padding: 3px; }
 
   /* «Горячая линия» — одна строка, 15 bold */
-  .msection.mhot { margin-top: 12px; }   /* отступ от кнопок по макету */
-  .mhot .mh2 { font-size: 15px; white-space: nowrap; margin-bottom: 33px; }
+  .msection.mhot { margin-top: 0; }
+  .mhot .mh2 { font-size: 15px; white-space: nowrap; margin-top: 40px; margin-bottom: 40px; }
   .mhot .mh2 br { display: none; }
 
-  /* подзаголовки 14 bold, интервалы по макету 390 */
-  /* заголовок «На «горячую линию»…» должен влезать в одну строку на узких экранах */
-  .mh3 { font-size: clamp(10px, 3.5vw, 14px); margin-bottom: 40px; }
-  .mh3--ink { margin-top: 62px; }
-  .mtext__lead { font-size: 14px; }
-  .msection.mtext { margin-top: 62px; }
+  /* все остальные заголовки — 14 bold, отступы сверху и снизу одинаковые */
+  .msection { margin-top: 0; margin-bottom: 0; }
+  .mh3,
+  .mtext__lead { font-size: 14px; margin-top: 40px; margin-bottom: 40px; }
+  .mh3--ink { margin-top: 40px; }
+  .mtext--last { margin-top: 40px; }
+  .msection.mtext { margin-top: 0; }
+  .mnote { margin-top: 0; }
+  .mhot { gap: 0; }   /* убираем сеточный зазор, чтобы отступы были равные */
 
   /* карточки «ключевых нововведений» в один столбец,
      порядок как в макете: сроки → оплата → требования → село */
