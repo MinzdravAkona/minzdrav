@@ -53,12 +53,12 @@
   line-height: 1.02;
   text-transform: uppercase;
   color: var(--ink);
-  margin-top: clamp(10px, 0.952vw + 6.3px, 20px);   /* как на «Наставничестве» */
+  margin-top: clamp(6px, 0.5vw + 2.8px, 10px);   /* по макету страницы */
 }
 
 /* --- сетка карточек --- */
 .pgrid-wrap {
-  margin-top: clamp(40px, 6.2vw + 16px, 88px);
+  margin-top: clamp(30px, 3.7vw + 0px, 53px);
 }
 
 .pgrid {
@@ -133,7 +133,7 @@
 
 /* --- большая кнопка «Подать заявку» --- */
 .pcta {
-  margin-top: clamp(40px, 4.6vw + 22px, 66px);
+  margin-top: clamp(40px, 5.05vw + 22.9px, 72px);
 }
 
 .pcta__btn {
@@ -220,6 +220,9 @@
     line-height: 1.35;
   }
 
+  /* отступ до большой кнопки по мобильному макету */
+  .pcta { margin-top: 60px; }
+
   .pcta__btn {
     min-height: 78px;
     font-size: 24px;
@@ -230,3 +233,6 @@
 @media (min-width: 1200px) {
   .ppage { padding-top: 34px; }
 }
+
+/* отступ до подвала по макету страницы */
+footer.footer { margin-top: 65px; }
