@@ -169,7 +169,7 @@
 
 .cstep {
   display: flex;
-  align-items: flex-start;
+  align-items: center;             /* текст по центру цифры */
   gap: clamp(16px, 3.3vw, 48px);   /* из макета: текст шага с x=224 */
 }
 
