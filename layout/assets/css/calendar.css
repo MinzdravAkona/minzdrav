@@ -107,12 +107,13 @@
 .cactions {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(8px, 0.8vw + 4px, 14px);
+  gap: clamp(8px, 1.2vw + 4px, 32px);   /* из макета: 32 между кнопками */
   margin-top: clamp(12px, 1.4vw + 6px, 22px);
 }
 
 .cbtn {
   display: inline-flex;
+  flex: 1 1 auto;                        /* кнопки тянутся на всю ширину превью */
   align-items: center;
   justify-content: center;
   padding: clamp(10px, 1.15vw + 5px, 22px) clamp(16px, 2vw + 10px, 34px);
