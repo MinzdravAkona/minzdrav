@@ -131,7 +131,8 @@
 
     var play = document.createElement('span');
     play.className = 'wcard__play';
-    play.innerHTML = '<img class="wcard__play-i" src="assets/img/webinars/play.webp" alt="" width="39" height="44">';
+    play.innerHTML = '<img class="wcard__play-i" src="assets/img/webinars/play-white.webp" alt="" width="39" height="44">' +
+      '<img class="wcard__play-h" src="assets/img/webinars/play.webp" alt="" width="39" height="44">';
 
     thumb.appendChild(img);
     thumb.appendChild(play);

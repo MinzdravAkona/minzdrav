@@ -140,32 +140,37 @@
 .wcard:hover .wcard__thumb::after,
 .wcard.is-hover .wcard__thumb::after { opacity: 1; }
 
-/* кнопка Play: один и тот же треугольник, белый -> голубой */
+/* кнопка Play: две картинки одного размера 39x44 — белая и голубая */
 .wcard__play {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   width: clamp(26px, 2.2vw + 12px, 39px);
+  aspect-ratio: 39 / 44;
   display: block;
   pointer-events: none;
   z-index: 2;
 }
 
-.wcard__play-i {
+.wcard__play-i,
+.wcard__play-h {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: auto;
+  height: 100%;
   object-fit: contain;
-  filter: grayscale(1) brightness(0) invert(1);   /* белый */
-  transition: filter 0.25s var(--ease);
+  transition: opacity 0.25s var(--ease);
 }
 
+.wcard__play-h { opacity: 0; }
+
 .wcard:hover .wcard__play-i,
-.wcard.is-hover .wcard__play-i {
-  filter: none;                                    /* голубой, как в макете */
-}
+.wcard.is-hover .wcard__play-i { opacity: 0; }
+
+.wcard:hover .wcard__play-h,
+.wcard.is-hover .wcard__play-h { opacity: 1; }
 
 .wcard__meta {
   display: flex;
