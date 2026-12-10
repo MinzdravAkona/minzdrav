@@ -149,15 +149,18 @@
   font-weight: 700;
   font-size: clamp(13px, 0.48vw + 11.1px, 18px);
   line-height: 1.3;
-  color: var(--ink);
+  color: var(--body);            /* чёрный, как пункты меню */
+  transition: color 0.2s var(--ease);
 }
+
+.wcard:hover .wcard__t { color: var(--ink); }   /* ховер как у пунктов меню в шапке */
 
 .wcard__s {
   display: block;
   margin-top: 2px;
   font-family: var(--font-base);
   font-size: clamp(11px, 0.48vw + 9.1px, 16px);
-  color: #7a7f8c;
+  color: var(--body);            /* чёрный */
 }
 
 /* ---------- поиск и фильтры ---------- */
