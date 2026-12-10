@@ -115,6 +115,7 @@
                              data-center="{{ site_settings.map_center }}"
                              data-zoom="{{ site_settings.map_zoom }}"
                              data-marker="{{ site_settings.map_marker|default:site_settings.map_center }}"
+                             data-static-src="https://static-maps.yandex.ru/1.x/?ll={{ site_settings.map_center }}&z={{ site_settings.map_zoom }}&size=508,301&l=map&pt={{ site_settings.map_marker|default:site_settings.map_center }},pm2rdm&lang=ru_RU"
                              {% if site_settings.map_link %}data-link="{{ site_settings.map_link }}"{% endif %}></div>
                     {% else %}
                         {% if site_settings.map_link %}<a href="{{ site_settings.map_link }}" target="_blank" rel="noopener">{% endif %}

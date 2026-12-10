@@ -1,6 +1,7 @@
 /* Интерактивная карта Яндекса в подвале.
    Настройки приходят из CMS через data-атрибуты контейнера.
-   Внешние скрипты и реклама виджета не используются — только JS API. */
+   Если JS API не загрузился (нет сети, неверный ключ, ограничение по referer),
+   автоматически подставляется статическая карта — без рекламы и внешних виджетов. */
 (function () {
     function parseCoords(value) {
         return String(value || "")
@@ -10,9 +11,26 @@
             });
     }
 
+    function useStaticFallback(el) {
+        if (!el || !el.dataset.staticSrc || el.dataset.fallbackDone) {
+            return;
+        }
+        el.dataset.fallbackDone = "1";
+        var img = document.createElement("img");
+        img.className = "map";
+        img.src = el.dataset.staticSrc;
+        img.width = 508;
+        img.height = 301;
+        img.alt = el.getAttribute("aria-label") || "Карта";
+        img.loading = "lazy";
+        if (el.parentNode) {
+            el.parentNode.replaceChild(img, el);
+        }
+    }
+
     function init() {
         var el = document.getElementById("yandex-map");
-        if (!el || !window.ymaps) {
+        if (!el) {
             return;
         }
 
@@ -23,7 +41,20 @@
         var marker = parseCoords(el.dataset.marker || el.dataset.center);
         var zoom = parseInt(el.dataset.zoom, 10) || 17;
 
+        if (!window.ymaps) {
+            useStaticFallback(el);
+            return;
+        }
+
+        var ready = false;
+        window.setTimeout(function () {
+            if (!ready) {
+                useStaticFallback(el);
+            }
+        }, 8000);
+
         window.ymaps.ready(function () {
+            ready = true;
             var map = new window.ymaps.Map(el, {
                 center: [center[1], center[0]],
                 zoom: zoom,
@@ -31,6 +62,10 @@
             }, {
                 suppressMapOpenBlock: true,
                 yandexMapDisablePoiInteractivity: true
+            });
+
+            map.events.add("error", function () {
+                useStaticFallback(el);
             });
 
             map.geoObjects.add(new window.ymaps.Placemark([marker[1], marker[0]], {}, {
