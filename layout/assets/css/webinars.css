@@ -179,8 +179,7 @@
 
 .wcard__t {
   display: block;
-  min-height: 2.6em;              /* две строки — спикер всегда на одной линии у всех карточек ряда */
-  margin-top: clamp(4px, 0.4vw + 2px, 8px);
+  margin-top: clamp(8px, 0.6vw + 4.4px, 12px);   /* тот же отступ, что и до спикера */
   font-family: var(--font-base);
   font-weight: 700;
   font-size: clamp(13px, 0.48vw + 11.1px, 18px);
@@ -193,7 +192,7 @@
 
 .wcard__s {
   display: block;
-  margin-top: 2px;
+  margin-top: clamp(8px, 0.6vw + 4.4px, 12px);   /* равный промежуток с названием */
   font-family: var(--font-base);
   font-size: clamp(11px, 0.48vw + 9.1px, 16px);
   color: var(--body);
@@ -536,3 +535,10 @@ body.is-locked { overflow: hidden; }
 
 /* 4 карточки в слайде (бургер/планшет): сетка 2×2 */
 .wgrid--quad { grid-template-columns: 1fr 1fr; }
+
+/* телефон: кнопка «Календарь мероприятий» по центру */
+@media (max-width: 600px) {
+  .warea { text-align: center; }
+  .warea__btn { margin-inline: auto; }
+  .wnote { text-align: left; }
+}
