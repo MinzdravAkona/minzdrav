@@ -181,9 +181,9 @@
     }
 
     // листание: старая страница уезжает, новая приезжает с другой стороны
-    var shift = 28;
-    var OUT = 180;
-    var IN = 260;
+    var shift = 44;
+    var OUT = 190;
+    var IN = 300;
 
     grid.style.transition = 'opacity ' + OUT + 'ms ease, transform ' + OUT + 'ms ease';
     grid.style.opacity = '0';
@@ -194,11 +194,20 @@
       grid.style.transition = 'none';
       grid.style.transform = 'translateX(' + (dir > 0 ? shift : -shift) + 'px)';
 
+      // карточки въезжают по очереди
+      grid.classList.remove('is-entering');
+      void grid.offsetWidth;
+      grid.classList.add('is-entering');
+
       requestAnimationFrame(function () {
         grid.style.transition = 'opacity ' + IN + 'ms ease, transform ' + IN + 'ms cubic-bezier(0.2, 0.7, 0.3, 1)';
         grid.style.opacity = '1';
         grid.style.transform = 'translateX(0)';
       });
+
+      setTimeout(function () {
+        grid.classList.remove('is-entering');
+      }, IN + 200);
     }, OUT);
   }
 
