@@ -35,14 +35,23 @@
   color: var(--ink);
 }
 
+/* из Figma: MTS Wide 700, 48/59, uppercase, #0E005D 70% */
 .ch3 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(17px, 1.5vw + 11px, 32px);
-  line-height: 1.1;
+  font-size: clamp(18px, 2vw + 18.2px, 48px);
+  line-height: 1.23;
   text-transform: uppercase;
-  color: var(--ink);
+  color: rgba(14, 0, 93, 0.7);
+  margin-top: clamp(16px, 3.2vw + 14px, 60px);   /* из макета: 74 между заголовками */
 }
+
+/* отступ до карточек под подзаголовком */
+.ch3 + .cgrid,
+.ch3 + .cslider { margin-top: clamp(20px, 6vw + 4px, 96px) !important; }
+
+/* у слайдера сетка внутри без своего отступа */
+.cslider .cgrid { margin-top: 0 !important; }
 
 .cblock { margin-top: clamp(30px, 4vw + 16px, 74px); }
 
