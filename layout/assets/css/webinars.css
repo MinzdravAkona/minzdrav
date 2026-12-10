@@ -320,17 +320,24 @@
   color: var(--body);
 }
 
-.wpager a { display: inline-flex; }
-
+/* стрелки листания — картинки из макета */
 .wpager__btn {
-  width: 0;
-  height: 0;
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(18px, 1.4vw + 13px, 27px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-.wpager__btn--prev { border-right: 12px solid #b9d7f2; }
-.wpager__btn--next { border-left: 12px solid var(--accent-2); }
+.wpager__btn img { width: 100%; height: auto; display: block; }
+
+.wpager__btn:hover:not(:disabled) { transform: scale(1.12); }
+.wpager__btn:active:not(:disabled) { transform: scale(0.95); }
+.wpager__btn:disabled { opacity: 0.35; cursor: default; }
 
 /* отступ до подвала */
 footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
@@ -386,3 +393,6 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 @media (min-width: 1200px) {
   .wfilter + .wgrid { margin-top: 66px; }
 }
+
+/* появление карточек при листании */
+#archive-grid { transition: opacity 150ms ease; }

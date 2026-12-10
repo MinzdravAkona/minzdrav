@@ -72,3 +72,135 @@
     });
   });
 })();
+
+/* =========================================================
+   Листание архива вебинаров (14 страниц по 3 записи)
+   ========================================================= */
+(function () {
+  var grid = document.getElementById('archive-grid');
+  if (!grid) return;
+
+  var prevBtn = document.querySelector('.wpager__btn--prev');
+  var nextBtn = document.querySelector('.wpager__btn--next');
+  var counter = document.querySelector('.wpager__now');
+  if (!prevBtn || !nextBtn || !counter) return;
+
+  var TOTAL = 14;
+  var PER_PAGE = 3;
+
+  var TITLES = [
+    'Название длинное достаточно',
+    'Наставничество в медицинской организации',
+    'Как подготовить кадровый резерв',
+    'Профессиональное развитие среднего персонала',
+    'Аттестация: отвечаем на частые вопросы',
+    'Работа с молодыми специалистами',
+    'Развитие команд в медицинских учреждениях',
+    'Практика наставничества: разбор кейсов'
+  ];
+  var TIMES = ['58:20', '41:10', '1:12:05', '27:44'];
+
+  // готовим 14 страниц по 3 записи
+  var items = [];
+  for (var i = 0; i < TOTAL * PER_PAGE; i++) {
+    items.push({
+      time: TIMES[i % TIMES.length],
+      date: '20.11.2026',
+      title: TITLES[i % TITLES.length],
+      speaker: 'Спикер'
+    });
+  }
+
+  var page = 1;
+
+  function card(item) {
+    var li = document.createElement('li');
+
+    var link = document.createElement('a');
+    link.className = 'wcard';
+    link.href = '#';
+
+    var thumb = document.createElement('span');
+    thumb.className = 'wcard__thumb';
+
+    var img = document.createElement('img');
+    img.src = 'assets/img/webinars/thumb.webp';
+    img.alt = '';
+    img.width = 345;
+    img.height = 218;
+    img.loading = 'lazy';
+
+    var play = document.createElement('span');
+    play.className = 'wcard__play';
+    play.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 12.5v23l19-11.5z" fill="#fff"/></svg>';
+
+    thumb.appendChild(img);
+    thumb.appendChild(play);
+
+    var meta = document.createElement('span');
+    meta.className = 'wcard__meta';
+    var t = document.createElement('span');
+    t.textContent = item.time;
+    var d = document.createElement('span');
+    d.textContent = item.date;
+    meta.appendChild(t);
+    meta.appendChild(d);
+
+    var title = document.createElement('span');
+    title.className = 'wcard__t';
+    title.textContent = item.title;
+
+    var speaker = document.createElement('span');
+    speaker.className = 'wcard__s';
+    speaker.textContent = item.speaker;
+
+    link.appendChild(thumb);
+    link.appendChild(meta);
+    link.appendChild(title);
+    link.appendChild(speaker);
+    li.appendChild(link);
+    return li;
+  }
+
+  function render(animate) {
+    var start = (page - 1) * PER_PAGE;
+
+    function paint() {
+      grid.textContent = '';
+      for (var k = start; k < start + PER_PAGE; k++) {
+        if (items[k]) grid.appendChild(card(items[k]));
+      }
+      counter.textContent = page + '/' + TOTAL;
+      prevBtn.disabled = page === 1;
+      nextBtn.disabled = page === TOTAL;
+    }
+
+    if (!animate) {
+      paint();
+      return;
+    }
+
+    grid.style.transition = 'opacity 150ms ease';
+    grid.style.opacity = '0';
+    setTimeout(function () {
+      paint();
+      grid.style.opacity = '1';
+    }, 150);
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (page > 1) {
+      page -= 1;
+      render(true);
+    }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (page < TOTAL) {
+      page += 1;
+      render(true);
+    }
+  });
+
+  render(false);
+})();
