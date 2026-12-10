@@ -117,7 +117,8 @@
   background: #dfe9f5;
 }
 
-.wcard__thumb img {
+/* только само превью — иконка Play лежит глубже и не должна наследовать пропорции */
+.wcard__thumb > img {
   display: block;
   width: 100%;
   aspect-ratio: 345 / 218;
@@ -136,7 +137,8 @@
   z-index: 1;
 }
 
-.wcard:hover .wcard__thumb::after { opacity: 1; }
+.wcard:hover .wcard__thumb::after,
+.wcard.is-hover .wcard__thumb::after { opacity: 1; }
 
 /* кнопка Play: один и тот же треугольник, белый -> голубой */
 .wcard__play {
@@ -154,11 +156,14 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
   filter: grayscale(1) brightness(0) invert(1);   /* белый */
   transition: filter 0.25s var(--ease);
 }
 
-.wcard:hover .wcard__play-i {
+.wcard:hover .wcard__play-i,
+.wcard.is-hover .wcard__play-i {
   filter: none;                                    /* голубой, как в макете */
 }
 
