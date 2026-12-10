@@ -317,3 +317,28 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   pointer-events: none;
   display: block;
 }
+
+/* эффекты как у поиска в шапке: градиентная рамка при наведении, снятие при фокусе */
+.wsearch-wrap { cursor: text; }
+
+.wsearch-wrap::after {
+  content: ";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  padding: 2px;
+  background: linear-gradient(135deg, #0432AC 0%, #06C9F5 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  pointer-events: none;
+}
+
+.wsearch-wrap:hover::after { opacity: 1; }
+.wsearch-wrap:focus-within::after { opacity: 0; }
+
+.wsearch::placeholder { color: #737373; }
+.wsearch-wrap:focus-within .wsearch::placeholder { color: #000; }
