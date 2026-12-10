@@ -179,6 +179,8 @@
   border: 0;
   border-radius: 999px;
   background: var(--search);
+  outline: none;                /* как в шапке: без системной рамки фокуса */
+  appearance: none;
   font-family: var(--font-base);
   font-size: clamp(12px, 0.5vw + 10px, 17px);
   color: var(--body);
