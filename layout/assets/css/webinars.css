@@ -269,13 +269,14 @@
 
 .wselect__caret {
   margin-left: auto;
-  width: 0;
-  height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-top: 9px solid var(--accent);
+  width: clamp(14px, 1.2vw + 10px, 23px);   /* как в макете: 23×21 */
+  height: auto;
+  display: block;
   flex: 0 0 auto;
+  transition: transform 0.2s var(--ease);
 }
+
+.wselect[open] .wselect__caret { transform: rotate(180deg); }
 
 .wselect[open] {
   border-radius: var(--r);
