@@ -266,3 +266,50 @@
 
   apply(false);
 })();
+
+/* =========================================================
+   Модальное окно с видео (открывается по клику на превью)
+   ========================================================= */
+(function () {
+  var modal = document.getElementById('video-modal');
+  if (!modal) return;
+
+  var video = modal.querySelector('.wmodal__video');
+  var closeBtn = modal.querySelector('.wmodal__close');
+  var lastFocused = null;
+
+  function open() {
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    if (video) {
+      try { video.currentTime = 0; } catch (e) {}
+      var playPromise = video.play();
+      if (playPromise && playPromise.catch) playPromise.catch(function () {});
+    }
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('is-locked');
+    if (video) video.pause();
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  // клик по любой карточке с превью открывает окно
+  document.addEventListener('click', function (event) {
+    var card = event.target.closest('a.wcard');
+    if (!card) return;
+    event.preventDefault();
+    open();
+  });
+
+  modal.addEventListener('click', function (event) {
+    if (event.target.closest('[data-close]')) close();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !modal.hidden) close();
+  });
+})();
