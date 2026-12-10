@@ -1,9 +1,10 @@
-from django.core.paginator import Paginator
+﻿from django.core.paginator import Paginator
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 from urllib.parse import urlencode
 
+from wagtail import blocks as wagtail_blocks
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import StreamField
@@ -585,3 +586,327 @@ class WebinarsPage(Page):
     class Meta:
         verbose_name = "Страница «Вебинары»"
         verbose_name_plural = "Страницы «Вебинары»"
+
+MONTHS_GENITIVE = [
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря",
+]
+MONTHS_NOMINATIVE = [
+    "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+    "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь",
+]
+
+
+@register_snippet
+class CalendarEvent(models.Model):
+    """Мероприятие в календаре: конференция, семинар, вебинар и т. д."""
+
+    class EventType(models.TextChoices):
+        CONFERENCE = "conference", "Конференция"
+        SEMINAR = "seminar", "Семинар"
+        WEBINAR = "webinar", "Вебинар"
+        ROUNDTABLE = "roundtable", "Круглый стол"
+        GAME = "game", "Игра"
+
+    class Format(models.TextChoices):
+        OFFLINE = "offline", "Очно"
+        ONLINE = "online", "Онлайн"
+        MIXED = "mixed", "Очно + онлайн"
+
+    class Audience(models.TextChoices):
+        DOCTORS = "doctors", "Врачи"
+        NURSES = "nurses", "Медицинские сёстры"
+        RESIDENTS = "residents", "Ординаторы"
+        STUDENTS = "students", "Студенты"
+
+    title = models.CharField("Название", max_length=250)
+    date_start = models.DateTimeField("Начало")
+    date_end = models.DateTimeField("Окончание", null=True, blank=True)
+    place = models.CharField("Место", max_length=200, blank=True)
+    format = models.CharField(
+        "Формат",
+        max_length=20,
+        choices=Format.choices,
+        default=Format.MIXED,
+    )
+    event_type = models.CharField(
+        "Тип",
+        max_length=20,
+        choices=EventType.choices,
+        default=EventType.CONFERENCE,
+    )
+    audience = models.CharField(
+        "Для кого",
+        max_length=20,
+        choices=Audience.choices,
+        default=Audience.DOCTORS,
+    )
+    image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Изображение",
+        help_text="Показывается в блоке «Ближайшее мероприятие».",
+    )
+    registration_url = models.URLField("Ссылка на регистрацию", max_length=500, blank=True)
+    details_url = models.URLField("Ссылка «Подробнее»", max_length=500, blank=True)
+    materials_url = models.URLField("Ссылка на материалы", max_length=500, blank=True)
+    recording_url = models.URLField("Ссылка на запись", max_length=500, blank=True)
+
+    panels = [
+        FieldPanel("title"),
+        MultiFieldPanel(
+            [
+                FieldPanel("date_start"),
+                FieldPanel("date_end"),
+            ],
+            heading="Дата и время",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("event_type"),
+                FieldPanel("format"),
+                FieldPanel("audience"),
+                FieldPanel("place"),
+            ],
+            heading="Параметры",
+        ),
+        FieldPanel("image"),
+        MultiFieldPanel(
+            [
+                FieldPanel("registration_url"),
+                FieldPanel("details_url"),
+                FieldPanel("materials_url"),
+                FieldPanel("recording_url"),
+            ],
+            heading="Ссылки",
+        ),
+    ]
+
+    class Meta:
+        verbose_name = "Мероприятие"
+        verbose_name_plural = "Мероприятия"
+        ordering = ["date_start", "id"]
+
+    def __str__(self):
+        return f"{self.title} ({self.date_start:%d.%m.%Y})"
+
+    @property
+    def is_past(self) -> bool:
+        return self.date_start < timezone.now()
+
+    @property
+    def month_label(self) -> str:
+        start = timezone.localtime(self.date_start)
+        return f"{MONTHS_NOMINATIVE[start.month - 1]} {start.year}"
+
+    @property
+    def year_label(self) -> str:
+        return str(timezone.localtime(self.date_start).year)
+
+    @property
+    def date_label(self) -> str:
+        start = timezone.localtime(self.date_start)
+        text = f"{start.day} {MONTHS_GENITIVE[start.month - 1]} {start.year}, {start:%H:%M}"
+        if not self.date_end:
+            return text
+        end = timezone.localtime(self.date_end)
+        if end.date() == start.date():
+            return f"{text}–{end:%H:%M}"
+        return f"{text} — {end.day} {MONTHS_GENITIVE[end.month - 1]} {end.year}, {end:%H:%M}"
+
+
+class CalendarPage(Page):
+    """Страница «Календарь мероприятий»."""
+
+    note = models.CharField(
+        "Подзаголовок под названием",
+        max_length=200,
+        default="Конференции, семинары, вебинары и курсы",
+        blank=True,
+    )
+    nearest_heading = models.CharField(
+        "Заголовок «Ближайшее мероприятие»",
+        max_length=120,
+        default="Ближайшее мероприятие",
+        blank=True,
+    )
+    filters_heading = models.CharField(
+        "Заголовок «Фильтры»",
+        max_length=120,
+        default="Фильтры",
+        blank=True,
+    )
+    search_heading = models.CharField(
+        "Подзаголовок поиска",
+        max_length=120,
+        default="Поиск",
+        blank=True,
+    )
+    list_heading = models.CharField(
+        "Заголовок «Список мероприятий»",
+        max_length=120,
+        default="Список мероприятий",
+        blank=True,
+    )
+    more_text = models.CharField(
+        "Текст кнопки «Показать ещё»",
+        max_length=80,
+        default="Показать ещё",
+        blank=True,
+    )
+    past_heading = models.CharField(
+        "Заголовок «Прошедшие мероприятия»",
+        max_length=120,
+        default="Прошедшие мероприятия",
+        blank=True,
+    )
+    registration_label = models.CharField(
+        "Кнопка «Зарегистрироваться»",
+        max_length=80,
+        default="Зарегистрироваться",
+        blank=True,
+    )
+    details_label = models.CharField(
+        "Кнопка «Подробнее»",
+        max_length=80,
+        default="Подробнее",
+        blank=True,
+    )
+    materials_label = models.CharField(
+        "Кнопка «Материалы»",
+        max_length=80,
+        default="Материалы",
+        blank=True,
+    )
+    recording_label = models.CharField(
+        "Кнопка «Запись»",
+        max_length=80,
+        default="Запись",
+        blank=True,
+    )
+    how_heading = models.CharField(
+        "Заголовок «Как попасть»",
+        max_length=160,
+        default="Как попасть на мероприятие?",
+        blank=True,
+    )
+    steps = StreamField(
+        [("step", wagtail_blocks.CharBlock(label="Шаг"))],
+        blank=True,
+        verbose_name="Шаги",
+    )
+    how_button_text = models.CharField(
+        "Кнопка под шагами",
+        max_length=80,
+        default="Частые вопросы",
+        blank=True,
+    )
+    how_button_url = models.CharField("Ссылка кнопки под шагами", max_length=300, blank=True)
+    contacts_heading = models.CharField(
+        "Заголовок «Контакты»",
+        max_length=120,
+        default="Контакты",
+        blank=True,
+    )
+    contacts_label = models.CharField(
+        "Подпись контактов",
+        max_length=200,
+        default="Отдел образовательной деятельности",
+        blank=True,
+    )
+    contacts_value = models.TextField(
+        "Контакты",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
+    contacts_button_text = models.CharField(
+        "Кнопка «Написать организаторам»",
+        max_length=80,
+        default="Написать организаторам",
+        blank=True,
+    )
+    contacts_button_url = models.CharField("Ссылка кнопки контактов", max_length=300, blank=True)
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("nearest_heading"),
+                FieldPanel("filters_heading"),
+                FieldPanel("search_heading"),
+                FieldPanel("list_heading"),
+                FieldPanel("more_text"),
+                FieldPanel("past_heading"),
+            ],
+            heading="Заголовки разделов",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("registration_label"),
+                FieldPanel("details_label"),
+                FieldPanel("materials_label"),
+                FieldPanel("recording_label"),
+            ],
+            heading="Тексты кнопок",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("how_heading"),
+                FieldPanel("steps"),
+                FieldPanel("how_button_text"),
+                FieldPanel("how_button_url"),
+            ],
+            heading="Блок «Как попасть»",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("contacts_heading"),
+                FieldPanel("contacts_label"),
+                FieldPanel("contacts_value"),
+                FieldPanel("contacts_button_text"),
+                FieldPanel("contacts_button_url"),
+            ],
+            heading="Блок «Контакты»",
+        ),
+    ]
+
+    template = "web/calendar_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        events = list(CalendarEvent.objects.all())
+        upcoming = [event for event in events if not event.is_past]
+        past = [event for event in events if event.is_past]
+
+        upcoming_groups = []
+        for event in upcoming:
+            if not upcoming_groups or upcoming_groups[-1]["label"] != event.month_label:
+                upcoming_groups.append({"label": event.month_label, "events": []})
+            upcoming_groups[-1]["events"].append(event)
+
+        past_groups = []
+        for event in sorted(past, key=lambda item: item.date_start, reverse=True):
+            if not past_groups or past_groups[-1]["label"] != event.year_label:
+                past_groups.append({"label": event.year_label, "events": []})
+            past_groups[-1]["events"].append(event)
+
+        context["nearest"] = upcoming[0] if upcoming else None
+        context["upcoming_groups"] = upcoming_groups
+        context["past_groups"] = past_groups
+        context["event_types"] = CalendarEvent.EventType.choices
+        context["event_formats"] = CalendarEvent.Format.choices
+        context["event_audiences"] = CalendarEvent.Audience.choices
+
+        trail = [ancestor for ancestor in self.get_ancestors() if ancestor.depth > 1]
+        professional = Page.objects.filter(slug="professional").first()
+        if professional is not None and professional not in trail:
+            trail.append(professional)
+        context["breadcrumbs"] = trail
+        return context
+
+    class Meta:
+        verbose_name = "Страница «Календарь мероприятий»"
+        verbose_name_plural = "Страницы «Календарь мероприятий»"

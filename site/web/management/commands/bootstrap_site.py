@@ -4,12 +4,13 @@
 Картинки из присланной вёрстки импортируются в медиатеку, чтобы страница
 сразу выглядела как макет, а редактор мог заменить их в админке.
 """
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from django.conf import settings
 from django.core.files import File
 from django.core.management.base import BaseCommand
+from django.utils import timezone
 
 from wagtail.images import get_image_model
 from wagtail.models import Page, Site
@@ -22,6 +23,8 @@ from web.models import (
     SiteSettings,
     Vacancy,
     VacancyIndexPage,
+    CalendarEvent,
+    CalendarPage,
     Webinar,
     WebinarsPage,
 )
@@ -516,6 +519,73 @@ class Command(BaseCommand):
                         video_name = webinar.video_file.name
                 webinar.save()
             self.stdout.write(self.style.SUCCESS("добавлены демонстрационные вебинары"))
+        # ---------- Календарь мероприятий ----------
+        calendar_page = CalendarPage.objects.child_of(home).filter(slug="calendar").first()
+        if calendar_page is None:
+            calendar_page = home.add_child(
+                instance=CalendarPage(
+                    title="Календарь мероприятий",
+                    slug="calendar",
+                    note="Конференции, семинары, вебинары и курсы",
+                    how_button_url="#",
+                    contacts_value="+7 (343) 287-57-36 (доб. 5040)\numsep@mail.ru\nПн–Пт с 9:00 до 18:00",
+                    contacts_button_url="#",
+                    steps=[
+                        {"type": "step", "value": "Выберите мероприятие"},
+                        {"type": "step", "value": "Нажмите «Зарегистрироваться» и заполните форму"},
+                        {"type": "step", "value": "Получите подтверждение на электронную почту"},
+                        {"type": "step", "value": "Получите ссылку или адрес за 5 дней до начала"},
+                        {"type": "step", "value": "После участия получите сертификат / удостоверение"},
+                    ],
+                )
+            )
+            calendar_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Календарь мероприятий»"))
+
+        # кнопка «Календарь мероприятий» на странице «Вебинары» ведёт в календарь
+        if webinars_page is not None and calendar_page is not None:
+            if not webinars_page.calendar_page_id and (webinars_page.calendar_url or "#") in ("", "#"):
+                webinars_page.calendar_url = "/calendar/"
+                webinars_page.save_revision().publish()
+                self.stdout.write(self.style.SUCCESS("кнопка календаря на «Вебинарах» связана"))
+
+        if not CalendarEvent.objects.exists():
+            nearest_image = ensure_image("calendar-nearest", "assets/img/photo-doc.webp")
+            demo_url = "https://medical-rabota66.ru/"
+            tz = timezone.get_current_timezone()
+
+            events = [
+                ("Итоговая конференция «Кадры здравоохранения Свердловской области»", datetime(2026, 12, 12, 10, 0), datetime(2026, 12, 12, 15, 0), "ул. Карла Либкнехта, 8", "mixed", "conference", "doctors"),
+                ("Вебинар: наставничество в медицинской организации", datetime(2026, 12, 20, 14, 0), datetime(2026, 12, 20, 16, 0), "", "online", "webinar", "doctors"),
+                ("Семинар: как сформировать кадровый резерв", datetime(2027, 1, 15, 10, 0), datetime(2027, 1, 15, 13, 0), "ул. Карла Либкнехта, 8", "offline", "seminar", "doctors"),
+                ("Круглый стол: профессиональное развитие среднего персонала", datetime(2027, 1, 28, 9, 0), datetime(2027, 1, 28, 18, 0), "ул. Карла Либкнехта, 8", "mixed", "roundtable", "nurses"),
+                ("Игра: командообразование в медицинской организации", datetime(2027, 2, 10, 11, 0), datetime(2027, 2, 10, 12, 30), "ул. Карла Либкнехта, 8", "offline", "game", "students"),
+                ("Вебинар: аттестация — отвечаем на частые вопросы", datetime(2026, 11, 20, 15, 0), datetime(2026, 11, 20, 16, 30), "", "online", "webinar", "nurses"),
+                ("Конференция «Развитие команд в медицинских учреждениях»", datetime(2026, 6, 15, 10, 0), datetime(2026, 6, 15, 17, 0), "ул. Карла Либкнехта, 8", "offline", "conference", "doctors"),
+                ("Семинар: практика наставничества", datetime(2025, 12, 5, 14, 0), datetime(2025, 12, 5, 17, 0), "", "online", "seminar", "doctors"),
+                ("Круглый стол: кадровая политика региона", datetime(2025, 3, 10, 11, 0), datetime(2025, 3, 10, 14, 0), "ул. Карла Либкнехта, 8", "mixed", "roundtable", "doctors"),
+            ]
+
+            for index, (title, start, end, place, fmt, etype, audience) in enumerate(events):
+                event = CalendarEvent(
+                    title=title,
+                    date_start=timezone.make_aware(start, tz),
+                    date_end=timezone.make_aware(end, tz),
+                    place=place,
+                    format=fmt,
+                    event_type=etype,
+                    audience=audience,
+                )
+                if index == 0 and nearest_image:
+                    event.image = nearest_image
+                if index < 5:
+                    event.registration_url = demo_url
+                    event.details_url = demo_url
+                else:
+                    event.materials_url = demo_url
+                    event.recording_url = demo_url
+                event.save()
+            self.stdout.write(self.style.SUCCESS("добавлены демонстрационные мероприятия"))
         # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
         if professional_page is not None:
             cards = []
@@ -523,8 +593,9 @@ class Command(BaseCommand):
             for card in professional_page.cards:
                 value = card.value
                 url = value.get("url") or ""
-                if value.get("title") == "Вебинары" and url in ("", "#") and not value.get("page"):
-                    url = "/webinars/"
+                target = {"Вебинары": "/webinars/", "Календарь мероприятий": "/calendar/"}
+                if value.get("title") in target and url in ("", "#") and not value.get("page"):
+                    url = target[value["title"]]
                     changed = True
                 cards.append(
                     {

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static assets wagtailcore_tags wagtailimages_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% asset 'assets/css/webinars.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/calendar.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="cpage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for crumb in breadcrumbs %}
+            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+            <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+        {% endfor %}
+    </nav>
+    <h1 class="wpage__title">{{ page.title }}</h1>
+    {% if page.note %}<p class="cnote">{{ page.note }}</p>{% endif %}
+</section>
+
+{% if nearest %}
+    <section class="cblock" data-nearest>
+        <h2 class="ch2">{{ page.nearest_heading }}</h2>
+        <div class="cnext">
+            <div class="cnext__media">
+                {% if nearest.image %}
+                    {% image nearest.image width-900 as nearest_image %}
+                    <img src="{{ nearest_image.url }}" alt="" width="900" height="600" loading="lazy">
+                {% endif %}
+            </div>
+            <article class="ccard">
+                <h3 class="ccard__t">{{ nearest.title }}</h3>
+                <p class="ccard__meta">Формат: {{ nearest.get_format_display }}<br>{% if nearest.place %}Место: {{ nearest.place }}{% endif %}</p>
+                <p class="ccard__date">{{ nearest.date_label }}</p>
+            </article>
+        </div>
+        <div class="cactions">
+            {% if nearest.registration_url %}
+                <a class="cbtn" href="{{ nearest.registration_url }}" target="_blank" rel="noopener">{{ page.registration_label }}</a>
+            {% endif %}
+            {% if nearest.details_url %}
+                <a class="cbtn" href="{{ nearest.details_url }}" target="_blank" rel="noopener">{{ page.details_label }}</a>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+<section class="cblock">
+    <h2 class="ch2">{{ page.filters_heading }}</h2>
+    <h3 class="wh3">{{ page.search_heading }}</h3>
+
+    <div class="wfilter">
+        <div class="wfilter__search">
+            <span class="wsearch-wrap">
+                <input class="wsearch" type="search" placeholder="Название или тип" aria-label="Поиск по мероприятиям" data-search>
+                <svg class="wsearch__icon" viewBox="0 0 38 38" aria-hidden="true" fill="none"><circle cx="17" cy="16" r="10" stroke="currentColor" stroke-width="4"/><path d="M24.4 23.4 29.6 28.6" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>
+            </span>
+        </div>
+        <div class="wselects">
+            <details class="wselect">
+                <summary class="wselect__head">Тип <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                <ul class="wselect__list">
+                    <li><a href="#" data-filter="type" data-value="">Все типы</a></li>
+                    {% for value, label in event_types %}
+                        <li><a href="#" data-filter="type" data-value="{{ value }}">{{ label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            <details class="wselect">
+                <summary class="wselect__head">Формат <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                <ul class="wselect__list">
+                    <li><a href="#" data-filter="format" data-value="">Все форматы</a></li>
+                    {% for value, label in event_formats %}
+                        <li><a href="#" data-filter="format" data-value="{{ value }}">{{ label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+            <details class="wselect">
+                <summary class="wselect__head">Для кого <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                <ul class="wselect__list">
+                    <li><a href="#" data-filter="audience" data-value="">Для всех</a></li>
+                    {% for value, label in event_audiences %}
+                        <li><a href="#" data-filter="audience" data-value="{{ value }}">{{ label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="cblock">
+    <h2 class="ch2">{{ page.list_heading }}</h2>
+
+    {% for group in upcoming_groups %}
+        <h3 class="ch3" style="margin-top: clamp(14px, 1.6vw + 6px, 26px)" data-group-heading>{{ group.label }}</h3>
+        <ul class="cgrid" data-group>
+            {% for event in group.events %}
+                <li class="citem"
+                    data-type="{{ event.event_type }}"
+                    data-format="{{ event.format }}"
+                    data-audience="{{ event.audience }}"
+                    data-title="{{ event.title|lower }} {{ event.get_event_type_display|lower }}">
+                    <article class="ccard">
+                        <h4 class="ccard__t">{{ event.title }}</h4>
+                        <p class="ccard__meta">Формат: {{ event.get_format_display }}<br>{% if event.place %}Место: {{ event.place }}{% endif %}</p>
+                        <p class="ccard__date">{{ event.date_label }}</p>
+                    </article>
+                    <div class="cactions">
+                        {% if event.registration_url %}
+                            <a class="cbtn" href="{{ event.registration_url }}" target="_blank" rel="noopener">{{ page.registration_label }}</a>
+                        {% endif %}
+                        {% if event.details_url %}
+                            <a class="cbtn" href="{{ event.details_url }}" target="_blank" rel="noopener">{{ page.details_label }}</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+
+    {% if upcoming_groups %}
+        <div class="ccenter" style="margin-top: clamp(18px, 2vw + 8px, 32px)" data-more-wrap>
+            <button class="cbtn" type="button" data-more>{{ page.more_text }}</button>
+        </div>
+    {% endif %}
+</section>
+
+{% if past_groups %}
+    <section class="cblock">
+        <h2 class="ch2">{{ page.past_heading }}</h2>
+
+        {% for group in past_groups %}
+            <h3 class="ch3" style="margin-top: clamp(14px, 1.6vw + 6px, 26px)" data-archive-heading>Архив {{ group.label }}</h3>
+            <ul class="cgrid" data-archive-group>
+                {% for event in group.events %}
+                    <li class="citem citem--archive"
+                        data-type="{{ event.event_type }}"
+                        data-format="{{ event.format }}"
+                        data-audience="{{ event.audience }}"
+                        data-title="{{ event.title|lower }} {{ event.get_event_type_display|lower }}">
+                        <article class="ccard">
+                            <h4 class="ccard__t">{{ event.title }}</h4>
+                            <p class="ccard__date">{{ event.date_label }}</p>
+                            <div class="cactions">
+                                {% if event.materials_url %}
+                                    <a class="cbtn cbtn--oncard" href="{{ event.materials_url }}" target="_blank" rel="noopener">{{ page.materials_label }}</a>
+                                {% endif %}
+                                {% if event.recording_url %}
+                                    <a class="cbtn cbtn--oncard" href="{{ event.recording_url }}" target="_blank" rel="noopener">{{ page.recording_label }}</a>
+                                {% endif %}
+                            </div>
+                        </article>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="wpager" data-pager>
+                <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
+                    <img src="{% static 'assets/img/webinars/arrow-prev.webp' %}" alt="" width="27" height="31">
+                </button>
+                <span class="wpager__now">1/1</span>
+                <button class="wpager__btn wpager__btn--next" type="button" aria-label="Следующая страница">
+                    <img src="{% static 'assets/img/webinars/arrow-next.webp' %}" alt="" width="27" height="31">
+                </button>
+            </div>
+        {% endfor %}
+    </section>
+{% endif %}
+
+<section class="cblock">
+    <h2 class="ch2">{{ page.how_heading }}</h2>
+    <ol class="csteps">
+        {% for step in page.steps %}
+            <li class="cstep"><span class="cstep__n">{{ forloop.counter|stringformat:"02d" }}</span><span class="cstep__t">{{ step }}</span></li>
+        {% endfor %}
+    </ol>
+    {% if page.how_button_text %}
+        <div class="csteps__foot">
+            <a class="cbtn" href="{% if page.how_button_url %}{{ page.how_button_url }}{% else %}#{% endif %}">{{ page.how_button_text }}</a>
+        </div>
+    {% endif %}
+</section>
+
+<section class="cblock">
+    <h2 class="ch2">{{ page.contacts_heading }}</h2>
+    <div class="ccontacts">
+        <div>
+            {% if page.contacts_label %}<p class="ccontacts__label">{{ page.contacts_label }}</p>{% endif %}
+            {% if page.contacts_value %}<p class="ccontacts__val">{{ page.contacts_value|linebreaksbr }}</p>{% endif %}
+        </div>
+        {% if page.contacts_button_text %}
+            <a class="cbtn" href="{% if page.contacts_button_url %}{{ page.contacts_button_url }}{% else %}#{% endif %}">{{ page.contacts_button_text }}</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% asset 'web/js/calendar-page.js' %}" defer></script>
+{% endblock %}
