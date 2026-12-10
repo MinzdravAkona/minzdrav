@@ -400,3 +400,181 @@ class ProfessionalPage(Page):
     class Meta:
         verbose_name = "Страница «Профессиональное развитие»"
         verbose_name_plural = "Страницы «Профессиональное развитие»"
+
+
+@register_snippet
+class Webinar(models.Model):
+    """Запись вебинара: карточка в «Новых записях» и в архиве."""
+
+    title = models.CharField("Название", max_length=250)
+    speaker = models.CharField("Спикер", max_length=200, blank=True)
+    date = models.DateField("Дата", default=timezone.localdate)
+    duration = models.CharField(
+        "Длительность",
+        max_length=20,
+        blank=True,
+        help_text="Например: 58:20 или 1:12:05",
+    )
+    topic = models.CharField("Тема", max_length=120, blank=True)
+    audience = models.CharField("Для кого", max_length=120, blank=True)
+    thumbnail = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Превью",
+    )
+    video_file = models.FileField(
+        "Видеофайл",
+        upload_to="webinars/videos/",
+        blank=True,
+        help_text="Загрузите mp4, если видео хранится на сайте.",
+    )
+    video_url = models.URLField(
+        "Ссылка на видео",
+        max_length=500,
+        blank=True,
+        help_text="Если видео размещено на внешнем сервисе.",
+    )
+    is_new = models.BooleanField("Показать в «Новых записях»", default=False)
+
+    panels = [
+        FieldPanel("title"),
+        FieldPanel("speaker"),
+        FieldPanel("date"),
+        FieldPanel("duration"),
+        MultiFieldPanel(
+            [
+                FieldPanel("topic"),
+                FieldPanel("audience"),
+            ],
+            heading="Фильтры",
+        ),
+        FieldPanel("thumbnail"),
+        MultiFieldPanel(
+            [
+                FieldPanel("video_file"),
+                FieldPanel("video_url"),
+            ],
+            heading="Видео",
+        ),
+        FieldPanel("is_new"),
+    ]
+
+    class Meta:
+        verbose_name = "Вебинар"
+        verbose_name_plural = "Вебинары"
+        ordering = ["-date", "-id"]
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def duration_seconds(self) -> int:
+        """Переводит '1:12:05' или '58:20' в секунды для сортировки."""
+        parts = [part for part in str(self.duration or "").replace(".", ":").split(":") if part.strip()]
+        try:
+            numbers = [int(part) for part in parts]
+        except ValueError:
+            return 0
+        seconds = 0
+        for number in numbers:
+            seconds = seconds * 60 + number
+        return seconds
+
+    def video_src(self) -> str:
+        if self.video_file:
+            return self.video_file.url
+        return self.video_url
+
+
+class WebinarsPage(Page):
+    """Страница «Вебинары»: новые записи и архив с фильтрами."""
+
+    note = models.TextField(
+        "Текст над кнопкой",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
+    calendar_text = models.CharField(
+        "Текст кнопки",
+        max_length=80,
+        default="Календарь мероприятий",
+        blank=True,
+    )
+    calendar_page = models.ForeignKey(
+        "wagtailcore.Page",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Страница календаря",
+    )
+    calendar_url = models.CharField("Внешняя ссылка кнопки", max_length=300, blank=True)
+
+    new_heading = models.CharField(
+        "Заголовок «Новые записи»",
+        max_length=120,
+        default="Новые записи",
+        blank=True,
+    )
+    archive_heading = models.CharField(
+        "Заголовок архива",
+        max_length=120,
+        default="Архив вебинаров",
+        blank=True,
+    )
+    search_heading = models.CharField(
+        "Подзаголовок поиска",
+        max_length=120,
+        default="Поиск",
+        blank=True,
+    )
+    new_count = models.PositiveSmallIntegerField("Записей в «Новых»", default=3)
+
+    content_panels = Page.content_panels + [
+        MultiFieldPanel(
+            [
+                FieldPanel("note"),
+                FieldPanel("calendar_text"),
+                FieldPanel("calendar_page"),
+                FieldPanel("calendar_url"),
+            ],
+            heading="Инфо-блок под заголовком",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("new_heading"),
+                FieldPanel("new_count"),
+                FieldPanel("archive_heading"),
+                FieldPanel("search_heading"),
+            ],
+            heading="Заголовки разделов",
+        ),
+    ]
+
+    template = "web/webinars_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        webinars = list(Webinar.objects.all())
+        fresh = [w for w in webinars if w.is_new]
+        if not fresh:
+            fresh = webinars[: self.new_count or 3]
+        context["new_webinars"] = fresh[: self.new_count or 3]
+        context["webinars"] = webinars
+        context["topics"] = sorted({w.topic for w in webinars if w.topic})
+        context["audiences"] = sorted({w.audience for w in webinars if w.audience})
+        context["years"] = sorted({w.date.year for w in webinars}, reverse=True)
+
+        trail = [ancestor for ancestor in self.get_ancestors() if ancestor.depth > 1]
+        professional = Page.objects.filter(slug="professional").first()
+        if professional is not None and professional not in trail:
+            trail.append(professional)
+        context["breadcrumbs"] = trail
+        return context
+
+    class Meta:
+        verbose_name = "Страница «Вебинары»"
+        verbose_name_plural = "Страницы «Вебинары»"

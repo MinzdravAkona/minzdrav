@@ -1,0 +1,23 @@
+{% load wagtailimages_tags %}
+<li class="wcard"
+    data-topic="{{ webinar.topic }}"
+    data-year="{{ webinar.date|date:'Y' }}"
+    data-audience="{{ webinar.audience }}"
+    data-title="{{ webinar.title|lower }}"
+    data-speaker="{{ webinar.speaker|lower }}"
+    data-duration="{{ webinar.duration_seconds }}"
+    data-date="{{ webinar.date|date:'Y-m-d' }}"
+    data-video="{{ webinar.video_src }}">
+    <a class="wcard" href="#">
+        <span class="wcard__thumb">
+            {% if webinar.thumbnail %}
+                {% image webinar.thumbnail width-345 as thumb %}
+                <img src="{{ thumb.url }}" alt="" width="345" height="218" loading="lazy">
+            {% endif %}
+            <span class="wcard__play" aria-hidden="true"><svg viewBox="0 0 39 44"><path d="M8 8 31 22 8 36Z" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg></span>
+        </span>
+        <span class="wcard__meta"><span>{{ webinar.duration }}</span><span>{{ webinar.date|date:"d.m.Y" }}</span></span>
+        <span class="wcard__t">{{ webinar.title }}</span>
+        <span class="wcard__s">{{ webinar.speaker }}</span>
+    </a>
+</li>

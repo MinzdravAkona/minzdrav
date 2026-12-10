@@ -1,0 +1,544 @@
+/* =========================================================
+   Страница «Вебинары»
+   Шапка, подвал, крошки и положение H1 — как на других страницах
+   ========================================================= */
+
+.wpage,
+.warea,
+.wsection {
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+}
+
+.wpage { padding-top: clamp(14px, 2.4vw - 2px, 34px); }
+
+@media (min-width: 1200px) {
+  .wpage { padding-top: 34px; }
+}
+
+/* ---------- крошки: два уровня ---------- */
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--font-base);
+  font-size: clamp(10px, 0.286vw + 8.89px, 14px);
+  font-weight: 500;
+  color: var(--body);
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s var(--ease);
+}
+
+.crumbs a:hover { color: var(--accent); }
+
+.crumbs__sep {
+  height: clamp(18px, 1.457vw + 8.3px, 29.3px);
+  width: auto;
+  padding: clamp(2px, 0.095vw + 1.63px, 3px);
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: block;
+}
+
+/* ---------- заголовок страницы ---------- */
+.wpage__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(15px, 3.143vw + 2.74px, 48px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: clamp(10px, 0.952vw + 6.3px, 20px);
+}
+
+/* ---------- инфо-блок + кнопка ---------- */
+.warea { margin-top: clamp(24px, 3.2vw + 12px, 58px); }
+
+.wnote {
+  max-width: 650px;
+  padding: clamp(14px, 1.4vw + 8px, 26px) clamp(16px, 2vw + 10px, 34px);
+  border-radius: var(--r);
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
+  line-height: 1.35;
+  color: var(--body);
+}
+
+.warea__btn {
+  margin-top: clamp(18px, 2.5vw + 8px, 44px);
+  display: inline-flex;
+}
+
+/* ---------- секции ---------- */
+.wsection { margin-top: clamp(30px, 4vw + 16px, 74px); }
+
+.wh2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw + 18.2px, 47px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.wh3 {
+  margin-top: clamp(16px, 2vw + 8px, 34px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(14px, 0.95vw + 10.3px, 24px);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- сетка видеокарточек ---------- */
+.wgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 4.4vw + 1.6px, 62px);
+  margin-top: clamp(16px, 2vw + 8px, 34px);
+}
+
+.wcard {
+  display: block;
+  text-decoration: none;
+}
+
+.wcard__thumb {
+  position: relative;
+  display: block;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #dfe9f5;
+}
+
+/* только само превью — иконка Play лежит глубже и не должна наследовать пропорции */
+.wcard__thumb > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 345 / 218;
+  object-fit: cover;
+}
+
+/* затемнение превью при наведении — из макета: чёрный 50% */
+.wcard__thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wcard:hover .wcard__thumb::after,
+.wcard.is-hover .wcard__thumb::after { opacity: 1; }
+
+/* кнопка Play: один SVG-треугольник, цвет меняется через currentColor */
+.wcard__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(26px, 2.2vw + 12px, 39px);
+  aspect-ratio: 39 / 44;
+  display: block;
+  color: #fff;                                /* обычное состояние — белый */
+  pointer-events: none;
+  z-index: 2;
+  transition: color 0.25s var(--ease);
+}
+
+.wcard__play svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wcard:hover .wcard__play,
+.wcard.is-hover .wcard__play {
+  color: #06C9F5;                             /* голубой из макета */
+}
+
+.wcard__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(8px, 0.9vw + 4px, 16px);
+  font-family: var(--font-base);
+  font-size: clamp(11px, 0.48vw + 9.1px, 16px);
+  font-weight: 500;
+  color: var(--body);
+}
+
+.wcard__t {
+  display: block;
+  margin-top: clamp(8px, 0.6vw + 4.4px, 12px);   /* тот же отступ, что и до спикера */
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.48vw + 11.1px, 18px);
+  line-height: 1.3;
+  color: var(--body);
+  transition: color 0.2s var(--ease);
+}
+
+.wcard:hover .wcard__t { color: var(--ink); }
+
+.wcard__s {
+  display: block;
+  margin-top: clamp(8px, 0.6vw + 4.4px, 12px);   /* равный промежуток с названием */
+  font-family: var(--font-base);
+  font-size: clamp(11px, 0.48vw + 9.1px, 16px);
+  color: var(--body);
+}
+
+/* ---------- поиск и фильтры ---------- */
+.wfilter {
+  display: grid;
+  grid-template-columns: 574px 488px;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: clamp(12px, 1.4vw + 6px, 24px);
+}
+
+.wsearch-wrap {
+  position: relative;
+  display: block;
+  cursor: text;
+}
+
+.wsearch {
+  width: 100%;
+  height: 40px;                 /* как у поиска в шапке */
+  padding: 0 clamp(14px, 1.4vw + 8px, 26px);
+  padding-right: 62px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--search);
+  outline: none;                /* как в шапке: без системной рамки фокуса */
+  appearance: none;
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.5vw + 10px, 17px);
+  color: var(--body);
+}
+
+.wsearch::placeholder { color: #737373; }
+
+.wsearch-wrap:focus-within .wsearch::placeholder { color: #000; }
+
+.wsearch__icon {
+  position: absolute;
+  right: clamp(12px, 1.2vw + 6px, 22px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(20.4px, 2.6vw + 10.2px, 38px);
+  height: clamp(20.4px, 2.6vw + 10.2px, 38px);
+  color: var(--accent-2);
+  pointer-events: none;
+  display: block;
+}
+
+/* градиентная рамка при наведении — как у поиска в шапке */
+.wsearch-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  padding: 2px;
+  background: linear-gradient(135deg, #0432AC 0%, #06C9F5 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  pointer-events: none;
+}
+
+.wsearch-wrap:hover::after { opacity: 1; }
+.wsearch-wrap:focus-within::after { opacity: 0; }
+
+/* выпадающие фильтры */
+.wselects {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vw + 3px, 26px);
+}
+
+.wselect {
+  display: block;
+  border: 3px solid transparent;          /* из макета: Border 3px */
+  border-radius: 24px;                    /* из макета: Radius 24 */
+  /* из макета: Linear Gradient #0432AC -> #06C9F5 */
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, #0432AC 0%, #06C9F5 100%) border-box;
+  padding: 0 clamp(14px, 1.4vw + 8px, 20px);   /* из макета: Left/Right 20 */
+  overflow: hidden;
+  /* анимируем только фон: скругление меняется мгновенно, иначе плашка выгибается */
+  transition: background-color 0.2s var(--ease);
+}
+
+.wselect__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;                   /* 40 вместе с рамкой 3px — как в макете */
+  flex: 0 0 auto;
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.5vw + 10px, 17px);
+  color: #8b8f99;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.wselect__head::-webkit-details-marker { display: none; }
+.wselect__head::marker { content: ""; }
+
+.wselect__caret {
+  margin-left: auto;
+  width: clamp(14px, 1.2vw + 10px, 23px);   /* как в макете: 23×21 */
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* в макете стрелка в раскрытом состоянии тоже смотрит вниз — не переворачиваем */
+
+.wselect[open] {
+  border-radius: 24px;
+  background:
+    linear-gradient(var(--tint), var(--tint)) padding-box,
+    linear-gradient(90deg, #0432AC 0%, #06C9F5 100%) border-box;
+}
+
+.wselect[open] .wselect__head { color: var(--ink); }
+
+.wselect__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.7vw + 4px, 16px);
+  padding: clamp(4px, 0.5vw, 8px) 0 clamp(10px, 1vw, 16px);
+}
+
+.wselect__list a {
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(12px, 0.5vw + 10px, 17px);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s var(--ease);
+}
+
+.wselect__list a:hover { color: var(--accent); }
+
+/* ---------- пагинация ---------- */
+.wpager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw + 6px, 28px);
+  margin-top: clamp(24px, 3vw + 10px, 56px);
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.5vw + 10px, 17px);
+  color: var(--body);
+}
+
+/* стрелки листания — картинки из макета */
+.wpager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(18px, 1.4vw + 13px, 27px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.wpager__btn img { width: 100%; height: auto; display: block; }
+
+.wpager__btn:hover:not(:disabled) { transform: scale(1.12); }
+.wpager__btn:active:not(:disabled) { transform: scale(0.95); }
+.wpager__btn:disabled { opacity: 0.35; cursor: default; }
+
+/* отступ до подвала */
+footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
+
+/* =========================================================
+   Планшет
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .wsearch,
+  .wselect__head { height: 42px; }   /* как в шапке на планшете */
+
+  .wgrid { grid-template-columns: 1fr 1fr; }
+  .wfilter { grid-template-columns: 1fr; justify-content: normal; }
+  .wselects { margin-top: 16px; }
+}
+
+/* =========================================================
+   Телефон
+   ========================================================= */
+@media (max-width: 600px) {
+  .wgrid { grid-template-columns: 1fr; }
+  .wfilter { grid-template-columns: 1fr; justify-content: normal; }
+  .wnote { max-width: none; }
+  .crumbs__sep { height: 21.63px; padding: 3px; }
+}
+
+/* ---------- плавное раскрытие: нативная анимация (Chrome 131+) ---------- */
+.wselect {
+  interpolate-size: allow-keywords;
+}
+
+.wselect-anim-native .wselect::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 160ms var(--ease),
+    content-visibility 260ms allow-discrete;
+}
+
+.wselect-anim-native .wselect[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* ширина строки поиска — как в макете (574 из 1200) */
+@media (min-width: 1200px) {
+  .wsearch-wrap { max-width: 574px; }
+}
+
+/* интервал от фильтров до карточек архива (из макета — 66) */
+
+/* появление карточек при листании */
+
+
+/* ---------- слайдер архива ---------- */
+.wslider {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.wslider:active { cursor: grabbing; }
+
+.wslider__track {
+  display: flex;
+  /* долгий мягкий разгон-торможение: похоже на инерцию Swiper */
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* на телефоне чуть быстрее — там дистанция хода короче */
+@media (max-width: 600px) {
+  .wslider__track { transition-duration: 700ms; }
+}
+
+.wslider__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.wslider__slide .wgrid { margin-top: 0; }
+
+/* интервал от фильтров до слайдера */
+.wfilter + .wslider { margin-top: clamp(24px, 2.6vw + 12px, 48px); }
+
+@media (min-width: 1200px) {
+  .wfilter + .wslider { margin-top: 66px; }   /* из макета */
+}
+
+/* ---------- модальное окно с видео ---------- */
+.wmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 40px);
+  overflow: auto;
+}
+
+.wmodal[hidden] { display: none; }
+
+.wmodal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 0, 93, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.wmodal__box {
+  position: relative;
+  width: min(1040px, 100%);
+  max-height: 90vh;
+  padding: clamp(10px, 1.4vw, 18px);
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(14, 0, 93, 0.35);
+  animation: wmodalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: auto;
+}
+
+@keyframes wmodalIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.wmodal__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(90vh - 60px);
+  border-radius: calc(var(--r) - 8px);
+  background: #000;
+}
+
+.wmodal__close {
+  position: absolute;
+  top: clamp(8px, 1vw, 14px);
+  right: clamp(8px, 1vw, 14px);
+  z-index: 2;
+  width: clamp(32px, 2.4vw, 40px);
+  height: clamp(32px, 2.4vw, 40px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.wmodal__close svg { width: 55%; height: 55%; fill: none; }
+
+.wmodal__close:hover { background: var(--accent); color: var(--tint); }
+
+body.is-locked { overflow: hidden; }
+
+/* 4 карточки в слайде (бургер/планшет): сетка 2×2 */
+.wgrid--quad { grid-template-columns: 1fr 1fr; }
+
+/* телефон: кнопка «Календарь мероприятий» по центру */
+@media (max-width: 600px) {
+  .warea { text-align: center; }
+  .warea__btn { margin-inline: auto; }
+  .wnote { text-align: left; }
+}

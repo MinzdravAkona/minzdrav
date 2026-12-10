@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static assets wagtailcore_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% asset 'assets/css/webinars.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="wpage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for crumb in breadcrumbs %}
+            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+            <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+        {% endfor %}
+    </nav>
+    <h1 class="wpage__title">{{ page.title }}</h1>
+</section>
+
+<section class="warea">
+    {% if page.note %}<p class="wnote">{{ page.note|linebreaksbr }}</p>{% endif %}
+    {% if page.calendar_text %}
+        <a class="btn warea__btn"
+           href="{% if page.calendar_page %}{{ page.calendar_page.url }}{% elif page.calendar_url %}{{ page.calendar_url }}{% else %}#{% endif %}">{{ page.calendar_text }}</a>
+    {% endif %}
+</section>
+
+{% if new_webinars %}
+    <section class="wsection">
+        <h2 class="wh2">{{ page.new_heading }}</h2>
+        <ul class="wgrid">
+            {% for webinar in new_webinars %}
+                {% include "web/blocks/webinar_card.html" %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+<section class="wsection">
+    <h2 class="wh2">{{ page.archive_heading }}</h2>
+    <h3 class="wh3">{{ page.search_heading }}</h3>
+
+    <div class="wfilter">
+        <div class="wfilter__search">
+            <span class="wsearch-wrap">
+                <input class="wsearch" type="search" placeholder="Название, спикер или тема" aria-label="Поиск по вебинарам" data-search>
+                <svg class="wsearch__icon" viewBox="0 0 38 38" aria-hidden="true" fill="none"><circle cx="17" cy="16" r="10" stroke="currentColor" stroke-width="4"/><path d="M24.4 23.4 29.6 28.6" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>
+            </span>
+        </div>
+        <div class="wselects">
+            {% if topics %}
+                <details class="wselect">
+                    <summary class="wselect__head">Выберите тему <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                    <ul class="wselect__list">
+                        <li><a href="#" data-filter="topic" data-value="">Все темы</a></li>
+                        {% for topic in topics %}
+                            <li><a href="#" data-filter="topic" data-value="{{ topic }}">{{ topic }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+            {% if years %}
+                <details class="wselect">
+                    <summary class="wselect__head">Год <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                    <ul class="wselect__list">
+                        <li><a href="#" data-filter="year" data-value="">Все годы</a></li>
+                        {% for year in years %}
+                            <li><a href="#" data-filter="year" data-value="{{ year }}">{{ year }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+            {% if audiences %}
+                <details class="wselect">
+                    <summary class="wselect__head">Для кого <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                    <ul class="wselect__list">
+                        <li><a href="#" data-filter="audience" data-value="">Для всех</a></li>
+                        {% for audience in audiences %}
+                            <li><a href="#" data-filter="audience" data-value="{{ audience }}">{{ audience }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endif %}
+            <details class="wselect">
+                <summary class="wselect__head">Сортировка <img class="wselect__caret" src="{% static 'assets/img/webinars/caret.webp' %}" alt="" width="23" height="21"></summary>
+                <ul class="wselect__list">
+                    <li><a href="#" data-sort="new">Сначала новые</a></li>
+                    <li><a href="#" data-sort="old">Сначала старые</a></li>
+                    <li><a href="#" data-sort="title">По алфавиту</a></li>
+                    <li><a href="#" data-sort="duration">По длительности</a></li>
+                </ul>
+            </details>
+        </div>
+    </div>
+
+    <div class="wslider" id="archive-slider">
+        <div class="wslider__track">
+            <div class="wslider__slide">
+                <ul class="wgrid" data-cards>
+                    {% for webinar in webinars %}
+                        {% include "web/blocks/webinar_card.html" %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="wpager">
+        <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
+            <img src="{% static 'assets/img/webinars/arrow-prev.webp' %}" alt="" width="27" height="31">
+        </button>
+        <span class="wpager__now">1/1</span>
+        <button class="wpager__btn wpager__btn--next" type="button" aria-label="Следующая страница">
+            <img src="{% static 'assets/img/webinars/arrow-next.webp' %}" alt="" width="27" height="31">
+        </button>
+    </div>
+</section>
+
+<div class="wmodal" id="video-modal" hidden>
+    <div class="wmodal__backdrop" data-close></div>
+    <div class="wmodal__box" role="dialog" aria-modal="true" aria-label="Видео вебинара">
+        <button class="wmodal__close" type="button" data-close aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <video class="wmodal__video" controls playsinline preload="metadata">
+            <source src="" type="video/mp4">
+        </video>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% asset 'web/js/webinars-page.js' %}" defer></script>
+{% endblock %}

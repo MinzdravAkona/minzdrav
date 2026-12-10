@@ -1,9 +1,10 @@
-"""Создание главной страницы, настроек сайта и базового наполнения.
+﻿"""Создание главной страницы, настроек сайта и базового наполнения.
 
 Команда идемпотентна: повторный запуск ничего не дублирует.
 Картинки из присланной вёрстки импортируются в медиатеку, чтобы страница
 сразу выглядела как макет, а редактор мог заменить их в админке.
 """
+from datetime import date
 from pathlib import Path
 
 from django.conf import settings
@@ -21,6 +22,8 @@ from web.models import (
     SiteSettings,
     Vacancy,
     VacancyIndexPage,
+    Webinar,
+    WebinarsPage,
 )
 
 MAP_CENTER = "60.612853,56.836953"
@@ -456,6 +459,88 @@ class Command(BaseCommand):
             )
             professional_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Профессиональное развитие»"))
+        webinars_page = WebinarsPage.objects.child_of(home).filter(slug="webinars").first()
+        if webinars_page is None:
+            webinars_page = home.add_child(
+                instance=WebinarsPage(
+                    title="Вебинары",
+                    slug="webinars",
+                    note="Ищите предстоящие вебинары?\nРасписание и регистрация — в календаре.",
+                    calendar_text="Календарь мероприятий",
+                    calendar_url="#",
+                    new_heading="Новые записи",
+                    archive_heading="Архив вебинаров",
+                    search_heading="Поиск",
+                    new_count=3,
+                )
+            )
+            webinars_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Вебинары»"))
+
+        if not Webinar.objects.exists():
+            thumb = ensure_image("webinar-thumb", "assets/img/webinars/thumb.webp")
+            video_path = Path(settings.STATIC_ROOT) / "assets/video/webinar.mp4"
+            video_name = ""
+            demo_webinars = [
+                ("Наставничество в медицинской организации", "Спикер", date(2026, 11, 20), "58:20", "Наставничество", "Врачи", True),
+                ("Как подготовить кадровый резерв", "Спикер", date(2026, 11, 12), "41:10", "Профессиональное развитие", "Организаторы здравоохранения", True),
+                ("Аттестация: отвечаем на частые вопросы", "Спикер", date(2026, 10, 28), "1:12:05", "Образование", "Медицинские сёстры", True),
+                ("Работа с молодыми специалистами", "Спикер", date(2026, 9, 15), "27:44", "Наставничество", "Врачи", False),
+                ("Развитие команд в медицинских учреждениях", "Спикер", date(2025, 12, 3), "52:10", "Профессиональное развитие", "Организаторы здравоохранения", False),
+                ("Практика наставничества: разбор кейсов", "Спикер", date(2025, 11, 19), "1:04:40", "Наставничество", "Врачи", False),
+                ("Профессиональное развитие среднего персонала", "Спикер", date(2025, 6, 11), "48:05", "Образование", "Медицинские сёстры", False),
+                ("Поступление в медицинский вуз: что важно знать", "Спикер", date(2024, 5, 22), "39:30", "Образование", "Студенты", False),
+                ("Ординатура: выбор и подготовка", "Спикер", date(2024, 4, 10), "44:15", "Образование", "Ординаторы", False),
+                ("Кадровый резерв: как выстроить систему", "Спикер", date(2024, 2, 14), "1:01:00", "Профессиональное развитие", "Врачи", False),
+                ("Наставник и наставляемый: первые шаги", "Спикер", date(2023, 10, 5), "33:20", "Наставничество", "Медицинские сёстры", False),
+                ("Абитуриентам: куда идти учиться", "Спикер", date(2023, 3, 16), "29:50", "Образование", "Студенты", False),
+            ]
+            for title, speaker, day, duration, topic, audience, is_new in demo_webinars:
+                webinar = Webinar(
+                    title=title,
+                    speaker=speaker,
+                    date=day,
+                    duration=duration,
+                    topic=topic,
+                    audience=audience,
+                    is_new=is_new,
+                )
+                if thumb:
+                    webinar.thumbnail = thumb
+                if video_path.exists():
+                    if video_name:
+                        webinar.video_file.name = video_name
+                    else:
+                        with video_path.open("rb") as handle:
+                            webinar.video_file.save("webinar.mp4", File(handle), save=False)
+                        video_name = webinar.video_file.name
+                webinar.save()
+            self.stdout.write(self.style.SUCCESS("добавлены демонстрационные вебинары"))
+        # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
+        if professional_page is not None:
+            cards = []
+            changed = False
+            for card in professional_page.cards:
+                value = card.value
+                url = value.get("url") or ""
+                if value.get("title") == "Вебинары" and url in ("", "#") and not value.get("page"):
+                    url = "/webinars/"
+                    changed = True
+                cards.append(
+                    {
+                        "type": "card",
+                        "value": {
+                            "title": value.get("title"),
+                            "icon": value.get("icon"),
+                            "page": value["page"].id if value.get("page") else None,
+                            "url": url,
+                        },
+                    }
+                )
+            if changed:
+                professional_page.cards = cards
+                professional_page.save_revision().publish()
+                self.stdout.write(self.style.SUCCESS("карточка «Вебинары» связана со страницей"))
 
         site = Site.objects.filter(is_default_site=True).first()
         if site is None:
