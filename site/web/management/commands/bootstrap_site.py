@@ -1,4 +1,4 @@
-﻿"""Создание главной страницы, настроек сайта и базового наполнения.
+"""Создание главной страницы, настроек сайта и базового наполнения.
 
 Команда идемпотентна: повторный запуск ничего не дублирует.
 Картинки из присланной вёрстки импортируются в медиатеку, чтобы страница
@@ -605,14 +605,28 @@ class Command(BaseCommand):
             settings_obj.save()
             self.stdout.write(self.style.SUCCESS("заполнены настройки сайта"))
 
-        # Существующие настройки: доводим карту до новых полей (виджет -> статическая карта).
-        if settings_obj is not None and not settings_obj.map_center:
-            settings_obj.map_center = MAP_CENTER
-            settings_obj.map_zoom = MAP_ZOOM
-            settings_obj.map_marker = MAP_CENTER
-            settings_obj.map_link = MAP_LINK
-            settings_obj.save(update_fields=["map_center", "map_zoom", "map_marker", "map_link"])
-            self.stdout.write(self.style.SUCCESS("настроена статическая карта в подвале"))
+        # Существующие настройки: дозаполняем поля карты по отдельности —
+        # у части полей есть значения по умолчанию, поэтому проверка
+        # «всё пусто» не срабатывала.
+        if settings_obj is not None:
+            filled = []
+            if not settings_obj.map_center:
+                settings_obj.map_center = MAP_CENTER
+                filled.append("map_center")
+            if not settings_obj.map_zoom:
+                settings_obj.map_zoom = MAP_ZOOM
+                filled.append("map_zoom")
+            if not settings_obj.map_marker:
+                settings_obj.map_marker = settings_obj.map_center or MAP_CENTER
+                filled.append("map_marker")
+            if not settings_obj.map_link:
+                settings_obj.map_link = MAP_LINK
+                filled.append("map_link")
+            if filled:
+                settings_obj.save(update_fields=filled)
+                self.stdout.write(
+                    self.style.SUCCESS("дозаполнены настройки карты: " + ", ".join(filled))
+                )
 
         demo_vacancies = [
             {
