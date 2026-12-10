@@ -457,9 +457,11 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
 .wslider__slide .wgrid { margin-top: 0; }
 
-/* интервал от фильтров до слайдера (из макета — 66) */
+/* интервал от фильтров до слайдера */
+.wfilter + .wslider { margin-top: clamp(24px, 2.6vw + 12px, 48px); }
+
 @media (min-width: 1200px) {
-  .wfilter + .wslider { margin-top: 66px; }
+  .wfilter + .wslider { margin-top: 66px; }   /* из макета */
 }
 
 /* ---------- модальное окно с видео ---------- */
