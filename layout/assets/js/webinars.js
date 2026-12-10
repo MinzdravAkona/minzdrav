@@ -161,18 +161,38 @@
     return li;
   }
 
-  // пересобираем ленту: 14 слайдов по 3 карточки
-  track.textContent = '';
-  for (var p = 0; p < TOTAL; p++) {
-    var slide = document.createElement('div');
-    slide.className = 'wslider__slide';
-    var ul = document.createElement('ul');
-    ul.className = 'wgrid';
-    for (var k = p * PER_PAGE; k < (p + 1) * PER_PAGE; k++) {
-      if (items[k]) ul.appendChild(card(items[k]));
+  // пересобираем ленту: количество карточек в слайде зависит от раскладки
+  // (десктоп — 3 в ряд, планшет/бургер — 4 карточки: 2×2, телефон — 3)
+  var ITEMS_COUNT = 42;
+
+  function perPage() {
+    var mq = window.matchMedia('(min-width: 601px) and (max-width: 1199px)');
+    return mq.matches ? 4 : 3;
+  }
+
+  var pages = 0;
+  var currentPerPage = 0;
+
+  function buildSlides() {
+    var pp = perPage();
+    currentPerPage = pp;
+    pages = Math.ceil(ITEMS_COUNT / pp);
+
+    track.textContent = '';
+    for (var p = 0; p < pages; p++) {
+      var slide = document.createElement('div');
+      slide.className = 'wslider__slide';
+      var ul = document.createElement('ul');
+      ul.className = 'wgrid' + (pp === 4 ? ' wgrid--quad' : '');
+      for (var k = p * pp; k < (p + 1) * pp; k++) {
+        if (items[k]) ul.appendChild(card(items[k]));
+      }
+      slide.appendChild(ul);
+      track.appendChild(slide);
     }
-    slide.appendChild(ul);
-    track.appendChild(slide);
+
+    index = 0;
+    apply(false);
   }
 
   var index = 0;
@@ -185,15 +205,15 @@
       void track.offsetWidth;
       track.style.transition = '';
     }
-    counter.textContent = (index + 1) + '/' + TOTAL;
+    counter.textContent = (index + 1) + '/' + pages;
     prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === TOTAL - 1;
+    nextBtn.disabled = index === pages - 1;
     slider.setAttribute('data-index', String(index));
   }
 
   function go(delta) {
     var next = index + delta;
-    if (next < 0 || next > TOTAL - 1) return;
+    if (next < 0 || next > pages - 1) return;
     index = next;
     apply(true);
   }
@@ -264,7 +284,21 @@
     if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
   });
 
-  apply(false);
+  // при смене раскладки пересобираем ленту (3 карточки ↔ 4 карточки)
+  var resizeTimer = null;
+  var mqTablet = window.matchMedia('(min-width: 601px) and (max-width: 1199px)');
+
+  function onBreakpointChange() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (perPage() !== currentPerPage) buildSlides();
+    }, 150);
+  }
+
+  if (mqTablet.addEventListener) mqTablet.addEventListener('change', onBreakpointChange);
+  else if (mqTablet.addListener) mqTablet.addListener(onBreakpointChange);
+
+  buildSlides();
 })();
 
 /* =========================================================

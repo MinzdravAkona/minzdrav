@@ -533,3 +533,6 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 .wmodal__close:hover { background: var(--accent); color: var(--tint); }
 
 body.is-locked { overflow: hidden; }
+
+/* 4 карточки в слайде (бургер/планшет): сетка 2×2 */
+.wgrid--quad { grid-template-columns: 1fr 1fr; }
