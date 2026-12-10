@@ -82,6 +82,11 @@ class HomePage(Page):
         verbose_name="Страница со списком вакансий",
     )
     vacancies_heading = models.CharField("Заголовок раздела вакансий", max_length=80, default="Вакансии", blank=True)
+    vacancies_count = models.PositiveSmallIntegerField(
+        "Сколько вакансий показывать",
+        default=3,
+        help_text="Сколько карточек вакансий выводить на главной странице.",
+    )
     vacancies_button_text = models.CharField("Текст кнопки «все вакансии»", max_length=80, default="Больше вакансий", blank=True)
 
     content_panels = Page.content_panels + [
@@ -98,6 +103,7 @@ class HomePage(Page):
         MultiFieldPanel(
             [
                 FieldPanel("vacancies_heading"),
+                FieldPanel("vacancies_count"),
                 FieldPanel("vacancies_page"),
                 FieldPanel("vacancies_button_text"),
             ],
@@ -109,7 +115,8 @@ class HomePage(Page):
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
-        context["vacancies"] = Vacancy.objects.filter(is_active=True)[:3]
+        count = self.vacancies_count or 3
+        context["vacancies"] = Vacancy.objects.filter(is_active=True)[:count]
         return context
 
     class Meta:
