@@ -273,10 +273,9 @@
   height: auto;
   display: block;
   flex: 0 0 auto;
-  transition: transform 0.2s var(--ease);
 }
 
-.wselect[open] .wselect__caret { transform: rotate(180deg); }
+/* в макете стрелка в раскрытом состоянии тоже смотрит вниз — не переворачиваем */
 
 .wselect[open] {
   border-radius: var(--r);
