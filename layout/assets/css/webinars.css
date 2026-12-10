@@ -295,3 +295,21 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .wnote { max-width: none; }
   .crumbs__sep { height: 21.63px; padding: 3px; }
 }
+
+/* лупа внутри строки поиска */
+.wsearch-wrap {
+  position: relative;
+  display: block;
+}
+
+.wsearch { padding-right: 62px; }
+
+.wsearch__icon {
+  position: absolute;
+  right: clamp(12px, 1.2vw + 6px, 22px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(18px, 1.2vw + 13px, 28px);
+  height: auto;
+  pointer-events: none;
+}
