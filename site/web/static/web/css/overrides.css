@@ -26,7 +26,7 @@
     gap: 10px;
 }
 
-/* Карта: статичная картинка вместо виджета (в нём показывалась реклама). */
+/* Карта: интерактивная (JS API) или статичная — как фолбэк без ключа. */
 .map-wrap {
     position: relative;
 }
@@ -34,6 +34,19 @@
 .map-wrap .map {
     width: 100%;
     height: auto;
+}
+
+#yandex-map {
+    width: 100%;
+    height: 301px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+@media (max-width: 767px) {
+    #yandex-map {
+        height: 240px;
+    }
 }
 
 .hero__bg {

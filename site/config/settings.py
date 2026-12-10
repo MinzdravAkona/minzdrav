@@ -122,3 +122,7 @@ WAGTAILSEARCH_BACKENDS = {
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@localhost")
+
+# Ключ Yandex Maps JavaScript API (интерактивная карта в подвале).
+# Пустое значение — показываем статическую карту без рекламы.
+YANDEX_MAPS_API_KEY = env("YANDEX_MAPS_API_KEY", "")

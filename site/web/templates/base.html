@@ -107,14 +107,25 @@
 
             {% if site_settings.map_center %}
                 <div class="map-wrap">
-                    {% if site_settings.map_link %}<a href="{{ site_settings.map_link }}" target="_blank" rel="noopener">{% endif %}
-                    <img
-                        class="map"
-                        src="https://static-maps.yandex.ru/1.x/?ll={{ site_settings.map_center }}&z={{ site_settings.map_zoom }}&size=508,301&l=map&pt={{ site_settings.map_marker|default:site_settings.map_center }},pm2rdm&lang=ru_RU"
-                        width="508" height="301"
-                        loading="lazy"
-                        alt="Карта: {{ site_settings.footer_contacts.0.value.text|default:'Как добраться' }}">
-                    {% if site_settings.map_link %}</a>{% endif %}
+                    {% if yandex_maps_key %}
+                        <div id="yandex-map"
+                             class="map"
+                             role="application"
+                             aria-label="Карта: {{ site_settings.footer_contacts.0.value.text|default:'Как добраться' }}"
+                             data-center="{{ site_settings.map_center }}"
+                             data-zoom="{{ site_settings.map_zoom }}"
+                             data-marker="{{ site_settings.map_marker|default:site_settings.map_center }}"
+                             {% if site_settings.map_link %}data-link="{{ site_settings.map_link }}"{% endif %}></div>
+                    {% else %}
+                        {% if site_settings.map_link %}<a href="{{ site_settings.map_link }}" target="_blank" rel="noopener">{% endif %}
+                        <img
+                            class="map"
+                            src="https://static-maps.yandex.ru/1.x/?ll={{ site_settings.map_center }}&z={{ site_settings.map_zoom }}&size=508,301&l=map&pt={{ site_settings.map_marker|default:site_settings.map_center }},pm2rdm&lang=ru_RU"
+                            width="508" height="301"
+                            loading="lazy"
+                            alt="Карта: {{ site_settings.footer_contacts.0.value.text|default:'Как добраться' }}">
+                        {% if site_settings.map_link %}</a>{% endif %}
+                    {% endif %}
                 </div>
             {% endif %}
         </div>
@@ -135,6 +146,10 @@
 </footer>
 
 <script src="{% static 'assets/js/main.js' %}"></script>
+{% if yandex_maps_key %}
+    <script src="https://api-maps.yandex.ru/2.1/?apikey={{ yandex_maps_key }}&lang=ru_RU" defer></script>
+    <script src="{% static 'web/js/yandex-map.js' %}" defer></script>
+{% endif %}
 {% block extra_js %}{% endblock %}
 </body>
 </html>
