@@ -131,7 +131,7 @@
 
     var play = document.createElement('span');
     play.className = 'wcard__play';
-    play.innerHTML = '<img class="wcard__play-i" src="assets/img/webinars/play.webp" alt="" width="39" height="44">';
+    play.innerHTML = '<svg viewBox="0 0 39 44"><path d="M8 8 31 22 8 36Z" fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/></svg>';
 
     thumb.appendChild(img);
     thumb.appendChild(play);

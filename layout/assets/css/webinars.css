@@ -140,7 +140,7 @@
 .wcard:hover .wcard__thumb::after,
 .wcard.is-hover .wcard__thumb::after { opacity: 1; }
 
-/* кнопка Play: один треугольник, цвет меняется фильтром */
+/* кнопка Play: один SVG-треугольник, цвет меняется через currentColor */
 .wcard__play {
   position: absolute;
   left: 50%;
@@ -149,24 +149,21 @@
   width: clamp(26px, 2.2vw + 12px, 39px);
   aspect-ratio: 39 / 44;
   display: block;
+  color: #fff;                                /* обычное состояние — белый */
   pointer-events: none;
   z-index: 2;
+  transition: color 0.25s var(--ease);
 }
 
-.wcard__play-i {
-  position: absolute;
-  inset: 0;
+.wcard__play svg {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: brightness(0) invert(1);          /* белый */
-  transition: filter 0.25s var(--ease);
 }
 
-.wcard:hover .wcard__play-i,
-.wcard.is-hover .wcard__play-i {
-  filter: none;                              /* голубой, как в макете */
+.wcard:hover .wcard__play,
+.wcard.is-hover .wcard__play {
+  color: #06C9F5;                             /* голубой из макета */
 }
 
 .wcard__meta {
