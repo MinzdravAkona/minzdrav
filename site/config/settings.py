@@ -1,7 +1,7 @@
-"""Настройки проекта.
+﻿"""РќР°СЃС‚СЂРѕР№РєРё РїСЂРѕРµРєС‚Р°.
 
-Все значения, зависящие от окружения, читаются из переменных окружения:
-в репозитории лежит только .env.example, реальный .env создаётся на машине или сервере.
+Р’СЃРµ Р·РЅР°С‡РµРЅРёСЏ, Р·Р°РІРёСЃСЏС‰РёРµ РѕС‚ РѕРєСЂСѓР¶РµРЅРёСЏ, С‡РёС‚Р°СЋС‚СЃСЏ РёР· РїРµСЂРµРјРµРЅРЅС‹С… РѕРєСЂСѓР¶РµРЅРёСЏ:
+РІ СЂРµРїРѕР·РёС‚РѕСЂРёРё Р»РµР¶РёС‚ С‚РѕР»СЊРєРѕ .env.example, СЂРµР°Р»СЊРЅС‹Р№ .env СЃРѕР·РґР°С‘С‚СЃСЏ РЅР° РјР°С€РёРЅРµ РёР»Рё СЃРµСЂРІРµСЂРµ.
 """
 import os
 from pathlib import Path
@@ -106,13 +106,14 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Wagtail ---
-WAGTAIL_SITE_NAME = env("WAGTAIL_SITE_NAME", "РКЦЗ СО")
+WAGTAIL_SITE_NAME = env("WAGTAIL_SITE_NAME", "Р РљР¦Р— РЎРћ")
 WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", "http://localhost:8080")
 WAGTAILSEARCH_BACKENDS = {
     "default": {
@@ -123,6 +124,6 @@ WAGTAILSEARCH_BACKENDS = {
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "noreply@localhost")
 
-# Ключ Yandex Maps JavaScript API (интерактивная карта в подвале).
-# Пустое значение — показываем статическую карту без рекламы.
+# РљР»СЋС‡ Yandex Maps JavaScript API (РёРЅС‚РµСЂР°РєС‚РёРІРЅР°СЏ РєР°СЂС‚Р° РІ РїРѕРґРІР°Р»Рµ).
+# РџСѓСЃС‚РѕРµ Р·РЅР°С‡РµРЅРёРµ вЂ” РїРѕРєР°Р·С‹РІР°РµРј СЃС‚Р°С‚РёС‡РµСЃРєСѓСЋ РєР°СЂС‚Сѓ Р±РµР· СЂРµРєР»Р°РјС‹.
 YANDEX_MAPS_API_KEY = env("YANDEX_MAPS_API_KEY", "")

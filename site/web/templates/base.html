@@ -1,4 +1,4 @@
-{% load static wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
+﻿{% load static assets wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -10,9 +10,9 @@
     <meta property="og:title" content="{% block og_title %}{{ page.title }}{% endblock %}">
     {% if page.search_description %}<meta property="og:description" content="{{ page.search_description }}">{% endif %}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23C8EAFF'/%3E%3Cpath d='M7 22c5-9 12-14 20-15' stroke='%232E86D8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 26c6-8 13-12 19-13' stroke='%233FBF9F' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="{% static 'assets/css/fonts.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'web/css/overrides.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/fonts.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% asset 'web/css/overrides.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 <body{% block body_class %}{% endblock %}>
@@ -147,10 +147,10 @@
     </nav>
 </footer>
 
-<script src="{% static 'assets/js/main.js' %}"></script>
+<script src="{% asset 'assets/js/main.js' %}"></script>
 {% if yandex_maps_key %}
     <script src="https://api-maps.yandex.ru/2.1/?apikey={{ yandex_maps_key }}&lang=ru_RU" defer></script>
-    <script src="{% static 'web/js/yandex-map.js' %}" defer></script>
+    <script src="{% asset 'web/js/yandex-map.js' %}" defer></script>
 {% endif %}
 {% block extra_js %}{% endblock %}
 </body>
