@@ -170,7 +170,7 @@
 .cstep {
   display: flex;
   align-items: flex-start;
-  gap: clamp(10px, 1.4vw + 4px, 26px);
+  gap: clamp(16px, 3.3vw, 48px);   /* из макета: текст шага с x=224 */
 }
 
 .cstep__n {
@@ -189,20 +189,25 @@
   color: var(--body);
 }
 
-.csteps__foot {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(8px, 1vw, 16px);
+/* кнопка «Частые вопросы» — справа в строке 5-го шага */
+.csteps__cta {
+  margin-left: auto;
+  align-self: center;
+  flex: 0 0 auto;
 }
+
+.csteps__cta .cbtn { flex: 0 0 auto; }
 
 /* ---------- контакты ---------- */
 .ccontacts {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(16px, 2vw, 40px);
-  align-items: end;
+  grid-template-columns: 220px 1fr auto;   /* подпись / контакты / кнопка */
+  gap: clamp(16px, 3vw, 85px);
+  align-items: start;
   margin-top: clamp(14px, 1.6vw + 6px, 26px);
 }
+
+.ccontacts__btn { flex: 0 0 auto; }
 
 .ccontacts__label {
   font-family: var(--font-base);
