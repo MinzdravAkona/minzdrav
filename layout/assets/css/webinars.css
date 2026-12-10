@@ -174,7 +174,7 @@
 
 .wsearch {
   width: 100%;
-  height: clamp(38px, 2.4vw + 28px, 54px);
+  height: 40px;                 /* как у поиска в шапке */
   padding: 0 clamp(14px, 1.4vw + 8px, 26px);
   border: 0;
   border-radius: 999px;
@@ -193,7 +193,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: clamp(38px, 2.4vw + 28px, 54px);
+  height: 40px;                 /* как у поиска в шапке */
   padding: 0 clamp(16px, 1.4vw + 10px, 28px);
   border: 2px solid var(--accent);
   border-radius: 999px;
@@ -232,7 +232,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: clamp(38px, 2.4vw + 28px, 54px);
+  height: 40px;                 /* как у поиска в шапке */
   font-family: var(--font-base);
   font-size: clamp(12px, 0.5vw + 10px, 17px);
   color: var(--ink);
@@ -281,6 +281,7 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
    Планшет
    ========================================================= */
 @media (min-width: 601px) and (max-width: 1199px) {
+  .wsearch, .wselect, .wtopic__head { height: 42px; }   /* как в шапке на планшете */
   .wgrid { grid-template-columns: 1fr 1fr; }
   .wfilter { grid-template-columns: 1fr; }
   .wselects { margin-top: 16px; }
@@ -309,7 +310,10 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   right: clamp(12px, 1.2vw + 6px, 22px);
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(18px, 1.2vw + 13px, 28px);
-  height: auto;
+  /* размер и цвет — как у лупы в шапке сайта */
+  width: clamp(20.4px, 2.6vw + 10.2px, 38px);
+  height: clamp(20.4px, 2.6vw + 10.2px, 38px);
+  color: var(--accent-2);
   pointer-events: none;
+  display: block;
 }
