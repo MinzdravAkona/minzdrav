@@ -1,0 +1,237 @@
+/* =========================================================
+   Страница «Календарь мероприятий»
+   Шапка, подвал, крошки и H1 — как на других страницах
+   ========================================================= */
+
+.cpage,
+.cblock { padding-inline: max(var(--pad), calc((100% - var(--container)) / 2)); }
+
+.cpage { padding-top: clamp(14px, 2.4vw - 2px, 34px); }
+
+@media (min-width: 1200px) {
+  .cpage { padding-top: 34px; }
+}
+
+/* плашка-подзаголовок под H1 */
+.cnote {
+  display: inline-block;
+  margin-top: clamp(16px, 2vw + 8px, 30px);
+  padding: clamp(10px, 1vw + 4px, 18px) clamp(16px, 1.8vw + 8px, 30px);
+  border-radius: var(--r);
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: clamp(13px, 0.75vw + 10px, 20px);
+  color: var(--body);
+}
+
+/* ---------- заголовки ---------- */
+.ch2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw + 18.2px, 47px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ch3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(17px, 1.5vw + 11px, 32px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cblock { margin-top: clamp(30px, 4vw + 16px, 74px); }
+
+/* ---------- ближайшее мероприятие ---------- */
+.cnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw + 8px, 36px);
+  margin-top: clamp(16px, 2vw + 8px, 30px);
+  align-items: stretch;
+}
+
+.cnext__media {
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #dfe9f5;
+}
+
+.cnext__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ccard {
+  border-radius: var(--r);
+  padding: clamp(16px, 1.6vw + 8px, 28px) clamp(18px, 1.8vw + 10px, 32px);
+  background: #2F63FF;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.ccard__t {
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.6vw + 11px, 18px);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.ccard__meta {
+  margin-top: auto;
+  padding-top: clamp(14px, 1.6vw + 6px, 28px);
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.5vw + 10px, 16px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ccard__date {
+  margin-top: clamp(10px, 1.2vw + 4px, 20px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(12px, 0.5vw + 10px, 16px);
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* кнопки */
+.cactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 0.8vw + 4px, 14px);
+  margin-top: clamp(12px, 1.4vw + 6px, 22px);
+}
+
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 0.7vw + 5px, 14px) clamp(16px, 1.6vw + 10px, 30px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(11px, 0.5vw + 9px, 15px);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.cbtn:hover { background: var(--accent); color: var(--tint); }
+.cbtn:active { background: #ACB3FF; color: var(--ink); }
+
+.cbtn--oncard { background: #EAF6FF; }
+
+/* ---------- список мероприятий ---------- */
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw + 8px, 36px);
+  margin-top: clamp(14px, 1.6vw + 6px, 26px);
+}
+
+.citem { display: flex; flex-direction: column; }
+
+.citem .ccard { flex: 1 1 auto; }
+
+.citem--archive .ccard { background: #06C9F5; }
+
+/* ---------- шаги ---------- */
+.csteps {
+  list-style: none;
+  margin-top: clamp(16px, 2vw + 8px, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.2vw + 4px, 22px);
+}
+
+.cstep {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.4vw + 4px, 26px);
+}
+
+.cstep__n {
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2vw + 18px, 46px);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.cstep__t {
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.6vw + 11px, 18px);
+  line-height: 1.35;
+  color: var(--body);
+}
+
+.csteps__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(8px, 1vw, 16px);
+}
+
+/* ---------- контакты ---------- */
+.ccontacts {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(16px, 2vw, 40px);
+  align-items: end;
+  margin-top: clamp(14px, 1.6vw + 6px, 26px);
+}
+
+.ccontacts__label {
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.6vw + 11px, 18px);
+  color: var(--ink);
+}
+
+.ccontacts__val {
+  margin-top: 6px;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.6vw + 11px, 18px);
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.ccenter { display: flex; justify-content: center; }
+
+/* отступ до подвала */
+footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
+
+/* =========================================================
+   Планшет
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .cnext { grid-template-columns: 1fr 1fr; }
+  .ccontacts { grid-template-columns: 1fr auto; }
+}
+
+/* =========================================================
+   Телефон
+   ========================================================= */
+@media (max-width: 600px) {
+  .cnext { grid-template-columns: 1fr; }
+  .cnext__media { order: 2; }
+  .cnext .ccard { order: 1; }
+  .cgrid { grid-template-columns: 1fr; }
+  .ccontacts { grid-template-columns: 1fr; align-items: start; }
+  .csteps__foot { justify-content: center; }
+  .cnote { display: block; }
+  .crumbs__sep { height: 21.63px; padding: 3px; }
+}
