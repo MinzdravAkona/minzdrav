@@ -68,9 +68,16 @@
                 useStaticFallback(el);
             });
 
-            map.geoObjects.add(new window.ymaps.Placemark([marker[1], marker[0]], {}, {
-                preset: "islands#redIcon"
-            }));
+            var placemarkOptions = el.dataset.markerIcon
+                ? {
+                    iconLayout: "default#image",
+                    iconImageHref: el.dataset.markerIcon,
+                    iconImageSize: [44, 52],
+                    iconImageOffset: [-22, -52]
+                }
+                : { preset: "islands#redIcon" };
+
+            map.geoObjects.add(new window.ymaps.Placemark([marker[1], marker[0]], {}, placemarkOptions));
 
             if (el.dataset.link) {
                 map.events.add("click", function () {
