@@ -70,7 +70,7 @@
 
 .ccard {
   border-radius: var(--r);
-  padding: clamp(16px, 2.2vw + 8px, 36px) clamp(18px, 2.4vw + 10px, 40px);
+  padding: clamp(12px, 1.1vw + 8px, 19px) clamp(18px, 2.4vw + 10px, 40px);
   background: #2F63FF;
   color: #fff;
   display: flex;
@@ -95,7 +95,7 @@
 }
 
 .ccard__date {
-  margin-top: clamp(10px, 1.2vw + 4px, 22px);
+  margin-top: clamp(8px, 0.8vw + 4px, 16px);
   font-family: var(--font-base);
   font-weight: 700;
   font-size: clamp(12px, 0.85vw + 8px, 20px);
@@ -108,7 +108,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: clamp(8px, 1.2vw + 4px, 32px);   /* из макета: 32 между кнопками */
-  margin-top: clamp(12px, 1.4vw + 6px, 22px);
+  margin-top: clamp(10px, 0.9vw + 6px, 16px);
 }
 
 .cbtn {
@@ -116,7 +116,7 @@
   flex: 1 1 auto;                        /* кнопки тянутся на всю ширину превью */
   align-items: center;
   justify-content: center;
-  padding: clamp(10px, 1.15vw + 5px, 22px) clamp(16px, 2vw + 10px, 34px);
+  padding: clamp(9px, 0.85vw + 5px, 16px) clamp(16px, 2vw + 10px, 34px);
   border: 0;
   border-radius: 999px;
   background: var(--tint);
@@ -139,7 +139,7 @@
 .cgrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(16px, 2vw + 8px, 36px);
+  gap: clamp(16px, 1.2vw + 8px, 23px);   /* из макета: карточка 588,63 */
   margin-top: clamp(14px, 1.6vw + 6px, 26px);
 }
 
