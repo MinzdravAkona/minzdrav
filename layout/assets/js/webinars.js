@@ -1,7 +1,7 @@
 /* =========================================================
-   Плавное раскрытие фильтров на странице «Вебинары»
-   Современные браузеры анимируют через CSS (::details-content),
-   остальные — через этот скрипт (анимация высоты списка)
+   Страница «Вебинары»
+   1) плавное раскрытие фильтров
+   2) листание архива — слайдер как в Swiper
    ========================================================= */
 (function () {
   var details = document.querySelectorAll('details.wselect');
@@ -74,16 +74,17 @@
 })();
 
 /* =========================================================
-   Листание архива вебинаров (14 страниц по 3 записи)
+   Архив вебинаров: слайдер на 14 страниц по 3 записи
    ========================================================= */
 (function () {
-  var grid = document.getElementById('archive-grid');
-  if (!grid) return;
+  var slider = document.getElementById('archive-slider');
+  if (!slider) return;
 
+  var track = slider.querySelector('.wslider__track');
   var prevBtn = document.querySelector('.wpager__btn--prev');
   var nextBtn = document.querySelector('.wpager__btn--next');
   var counter = document.querySelector('.wpager__now');
-  if (!prevBtn || !nextBtn || !counter) return;
+  if (!track || !prevBtn || !nextBtn || !counter) return;
 
   var TOTAL = 14;
   var PER_PAGE = 3;
@@ -100,7 +101,6 @@
   ];
   var TIMES = ['58:20', '41:10', '1:12:05', '27:44'];
 
-  // готовим 14 страниц по 3 записи
   var items = [];
   for (var i = 0; i < TOTAL * PER_PAGE; i++) {
     items.push({
@@ -110,8 +110,6 @@
       speaker: 'Спикер'
     });
   }
-
-  var page = 1;
 
   function card(item) {
     var li = document.createElement('li');
@@ -129,6 +127,7 @@
     img.width = 345;
     img.height = 218;
     img.loading = 'lazy';
+    img.draggable = false;
 
     var play = document.createElement('span');
     play.className = 'wcard__play';
@@ -162,68 +161,95 @@
     return li;
   }
 
-  function render(animate, dir) {
-    var start = (page - 1) * PER_PAGE;
-
-    function paint() {
-      grid.textContent = '';
-      for (var k = start; k < start + PER_PAGE; k++) {
-        if (items[k]) grid.appendChild(card(items[k]));
-      }
-      counter.textContent = page + '/' + TOTAL;
-      prevBtn.disabled = page === 1;
-      nextBtn.disabled = page === TOTAL;
+  // пересобираем ленту: 14 слайдов по 3 карточки
+  track.textContent = '';
+  for (var p = 0; p < TOTAL; p++) {
+    var slide = document.createElement('div');
+    slide.className = 'wslider__slide';
+    var ul = document.createElement('ul');
+    ul.className = 'wgrid';
+    for (var k = p * PER_PAGE; k < (p + 1) * PER_PAGE; k++) {
+      if (items[k]) ul.appendChild(card(items[k]));
     }
-
-    if (!animate) {
-      paint();
-      return;
-    }
-
-    // листание: старая страница уезжает, новая приезжает с другой стороны
-    var shift = 44;
-    var OUT = 190;
-    var IN = 300;
-
-    grid.style.transition = 'opacity ' + OUT + 'ms ease, transform ' + OUT + 'ms ease';
-    grid.style.opacity = '0';
-    grid.style.transform = 'translateX(' + (dir > 0 ? -shift : shift) + 'px)';
-
-    setTimeout(function () {
-      paint();
-      grid.style.transition = 'none';
-      grid.style.transform = 'translateX(' + (dir > 0 ? shift : -shift) + 'px)';
-
-      // карточки въезжают по очереди
-      grid.classList.remove('is-entering');
-      void grid.offsetWidth;
-      grid.classList.add('is-entering');
-
-      requestAnimationFrame(function () {
-        grid.style.transition = 'opacity ' + IN + 'ms ease, transform ' + IN + 'ms cubic-bezier(0.2, 0.7, 0.3, 1)';
-        grid.style.opacity = '1';
-        grid.style.transform = 'translateX(0)';
-      });
-
-      setTimeout(function () {
-        grid.classList.remove('is-entering');
-      }, IN + 200);
-    }, OUT);
+    slide.appendChild(ul);
+    track.appendChild(slide);
   }
 
-  prevBtn.addEventListener('click', function () {
-    if (page > 1) {
-      page -= 1;
-      render(true, -1);
+  var index = 0;
+
+  function apply(animate) {
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = 'translate3d(' + (-index * 100) + '%, 0, 0)';
+    if (!animate) {
+      // возвращаем CSS-переход после мгновенного перескока
+      void track.offsetWidth;
+      track.style.transition = '';
     }
+    counter.textContent = (index + 1) + '/' + TOTAL;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === TOTAL - 1;
+    slider.setAttribute('data-index', String(index));
+  }
+
+  function go(delta) {
+    var next = index + delta;
+    if (next < 0 || next > TOTAL - 1) return;
+    index = next;
+    apply(true);
+  }
+
+  prevBtn.addEventListener('click', function () { go(-1); });
+  nextBtn.addEventListener('click', function () { go(1); });
+
+  // свайп мышью/пальцем
+  var startX = 0;
+  var startY = 0;
+  var dragging = false;
+  var moved = 0;
+  var width = 0;
+
+  slider.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    moved = 0;
+    startX = e.clientX;
+    startY = e.clientY;
+    width = slider.clientWidth || 1;
+    track.style.transition = 'none';
   });
 
-  nextBtn.addEventListener('click', function () {
-    if (page < TOTAL) {
-      page += 1;
-      render(true, 1);
+  slider.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (!moved && Math.abs(dx) < 6) return;       // короткое движение — это клик
+    if (!moved && Math.abs(dy) > Math.abs(dx)) {  // вертикальный жест — пусть скроллит страницу
+      dragging = false;
+      track.style.transition = '';
+      apply(true);
+      return;
     }
+    moved = dx;
+    var percent = (-index * 100) + (dx / width) * 100;
+    track.style.transform = 'translate3d(' + percent + '%, 0, 0)';
+    e.preventDefault();
   });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    track.style.transition = '';
+    if (Math.abs(moved) > width * 0.12) {
+      go(moved < 0 ? 1 : -1);
+    } else {
+      apply(true);
+    }
+    moved = 0;
+  }
+
+  slider.addEventListener('pointerup', endDrag);
+  slider.addEventListener('pointercancel', endDrag);
+  slider.addEventListener('pointerleave', endDrag);
 
   // карточки ведут «в никуда» — чтобы клик не прыгал в начало страницы
   document.addEventListener('click', function (event) {
@@ -231,5 +257,12 @@
     if (link && link.getAttribute('href') === '#') event.preventDefault();
   });
 
-  render(false);
+  // поддержка клавиатуры
+  slider.setAttribute('tabindex', '0');
+  slider.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); }
+  });
+
+  apply(false);
 })();
