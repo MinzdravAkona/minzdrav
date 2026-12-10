@@ -212,6 +212,21 @@
 
 .ccenter { display: flex; justify-content: center; }
 
+/* «Показать ещё» — небольшая кнопка по центру: 302 × 75 из макета */
+.ccenter .cbtn {
+  flex: 0 0 auto;
+  width: 302px;
+  height: 75px;
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .ccenter .cbtn {
+    width: min(302px, 100%);
+    height: 62px;
+  }
+}
+
 /* отступ до подвала */
 footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
