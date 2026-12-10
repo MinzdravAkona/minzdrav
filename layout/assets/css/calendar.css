@@ -43,12 +43,12 @@
   line-height: 1.23;
   text-transform: uppercase;
   color: rgba(14, 0, 93, 0.7);
-  margin-top: clamp(16px, 3.2vw + 14px, 60px);   /* из макета: 74 между заголовками */
+  margin-top: clamp(12px, 1.9vw + 8px, 35px);   /* из макета: 58 до заголовка */
 }
 
 /* отступ до карточек под подзаголовком */
 .ch3 + .cgrid,
-.ch3 + .cslider { margin-top: clamp(20px, 6vw + 4px, 96px) !important; }
+.ch3 + .cslider { margin-top: clamp(14px, 3vw + 7px, 50px) !important; }   /* из макета: 52 до карточек */
 
 /* у слайдера сетка внутри без своего отступа */
 .cslider .cgrid { margin-top: 0 !important; }
