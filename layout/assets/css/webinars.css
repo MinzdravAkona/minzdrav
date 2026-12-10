@@ -147,6 +147,7 @@
 
 .wcard__t {
   display: block;
+  min-height: 2.6em;              /* две строки — спикер всегда на одной линии у всех карточек ряда */
   margin-top: clamp(4px, 0.4vw + 2px, 8px);
   font-family: var(--font-base);
   font-weight: 700;
@@ -395,4 +396,4 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 }
 
 /* появление карточек при листании */
-#archive-grid { transition: opacity 150ms ease; }
+#archive-grid { will-change: transform, opacity; }
