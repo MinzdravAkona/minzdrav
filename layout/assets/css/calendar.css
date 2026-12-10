@@ -251,3 +251,29 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .cnote { display: block; }
   .crumbs__sep { height: 21.63px; padding: 3px; }
 }
+
+/* ---------- слайдер архива: по 2 превью ---------- */
+.cslider {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.cslider:active { cursor: grabbing; }
+
+.cslider__track {
+  display: flex;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.cslider__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.cslider__slide .cgrid { margin-top: 0; }
+
+.cslider .wpager { margin-top: clamp(18px, 2vw + 8px, 34px); }

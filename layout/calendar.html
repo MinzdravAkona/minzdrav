@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/webinars.css?v=20261222">
-  <link rel="stylesheet" href="assets/css/calendar.css?v=20261210g">
+  <link rel="stylesheet" href="assets/css/calendar.css?v=20261210h">
   <script src="assets/js/webinars.js?v=20261217" defer></script>
+  <script src="assets/js/calendar.js?v=20261210" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -214,7 +215,10 @@
   <h2 class="ch2">Прошедшие мероприятия</h2>
 
   <h3 class="ch3" style="margin-top: clamp(14px, 1.6vw + 6px, 26px)">Архив 2026</h3>
-  <ul class="cgrid">
+    <div class="cslider">
+    <div class="cslider__track">
+      <div class="cslider__slide">
+        <ul class="cgrid">
       <li class="citem citem--archive">
         <article class="ccard">
         <h4 class="ccard__t">Длинное название мероприятия предстоящего</h4>
@@ -235,7 +239,9 @@
         </div>
         </article>
       </li>
-  </ul>
+        </ul>
+      </div>
+    </div>
       <div class="wpager">
         <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
           <img src="assets/img/webinars/arrow-prev.webp" alt="" width="27" height="31">
@@ -245,9 +251,13 @@
           <img src="assets/img/webinars/arrow-next.webp" alt="" width="27" height="31">
         </button>
       </div>
+  </div>
 
   <h3 class="ch3" style="margin-top: clamp(20px, 2.4vw + 10px, 44px)">Архив 2025</h3>
-  <ul class="cgrid">
+    <div class="cslider">
+    <div class="cslider__track">
+      <div class="cslider__slide">
+        <ul class="cgrid">
       <li class="citem citem--archive">
         <article class="ccard">
         <h4 class="ccard__t">Длинное название мероприятия предстоящего</h4>
@@ -268,7 +278,9 @@
         </div>
         </article>
       </li>
-  </ul>
+        </ul>
+      </div>
+    </div>
       <div class="wpager">
         <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
           <img src="assets/img/webinars/arrow-prev.webp" alt="" width="27" height="31">
@@ -278,6 +290,7 @@
           <img src="assets/img/webinars/arrow-next.webp" alt="" width="27" height="31">
         </button>
       </div>
+  </div>
 </section>
 
 <!-- ================= КАК ПОПАСТЬ ================= -->
