@@ -174,7 +174,8 @@
 }
 
 .cstep__n {
-  flex: 0 0 auto;
+  flex: 0 0 54px;      /* ширина цифры как в макете — текст шага начинается с x=224 */
+  width: 54px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(22px, 2vw + 18px, 46px);
