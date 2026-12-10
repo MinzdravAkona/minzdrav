@@ -322,7 +322,7 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 .wsearch-wrap { cursor: text; }
 
 .wsearch-wrap::after {
-  content: ";
+  content: "";
   position: absolute;
   inset: -2px;
   border-radius: 999px;
