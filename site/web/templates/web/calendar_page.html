@@ -92,7 +92,7 @@
     <h2 class="ch2">{{ page.list_heading }}</h2>
 
     {% for group in upcoming_groups %}
-        <h3 class="ch3" style="margin-top: clamp(14px, 1.6vw + 6px, 26px)" data-group-heading>{{ group.label }}</h3>
+        <h3 class="ch3" data-group-heading>{{ group.label }}</h3>
         <ul class="cgrid" data-group>
             {% for event in group.events %}
                 <li class="citem"
@@ -130,38 +130,43 @@
         <h2 class="ch2">{{ page.past_heading }}</h2>
 
         {% for group in past_groups %}
-            <h3 class="ch3" style="margin-top: clamp(14px, 1.6vw + 6px, 26px)" data-archive-heading>Архив {{ group.label }}</h3>
-            <ul class="cgrid" data-archive-group>
-                {% for event in group.events %}
-                    <li class="citem citem--archive"
-                        data-type="{{ event.event_type }}"
-                        data-format="{{ event.format }}"
-                        data-audience="{{ event.audience }}"
-                        data-title="{{ event.title|lower }} {{ event.get_event_type_display|lower }}">
-                        <article class="ccard">
-                            <h4 class="ccard__t">{{ event.title }}</h4>
-                            <p class="ccard__date">{{ event.date_label }}</p>
-                            <div class="cactions">
-                                {% if event.materials_url %}
-                                    <a class="cbtn cbtn--oncard" href="{{ event.materials_url }}" target="_blank" rel="noopener">{{ page.materials_label }}</a>
-                                {% endif %}
-                                {% if event.recording_url %}
-                                    <a class="cbtn cbtn--oncard" href="{{ event.recording_url }}" target="_blank" rel="noopener">{{ page.recording_label }}</a>
-                                {% endif %}
-                            </div>
-                        </article>
-                    </li>
-                {% endfor %}
-            </ul>
-
-            <div class="wpager" data-pager>
-                <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
-                    <img src="{% static 'assets/img/webinars/arrow-prev.webp' %}" alt="" width="27" height="31">
-                </button>
-                <span class="wpager__now">1/1</span>
-                <button class="wpager__btn wpager__btn--next" type="button" aria-label="Следующая страница">
-                    <img src="{% static 'assets/img/webinars/arrow-next.webp' %}" alt="" width="27" height="31">
-                </button>
+            <h3 class="ch3" data-archive-heading>Архив {{ group.label }}</h3>
+            <div class="cslider" data-archive-slider>
+                <div class="cslider__track">
+                    <div class="cslider__slide">
+                        <ul class="cgrid" data-archive-group>
+                            {% for event in group.events %}
+                                <li class="citem citem--archive"
+                                    data-type="{{ event.event_type }}"
+                                    data-format="{{ event.format }}"
+                                    data-audience="{{ event.audience }}"
+                                    data-title="{{ event.title|lower }} {{ event.get_event_type_display|lower }}">
+                                    <article class="ccard">
+                                        <h4 class="ccard__t">{{ event.title }}</h4>
+                                        <p class="ccard__date">{{ event.date_label }}</p>
+                                        <div class="cactions">
+                                            {% if event.materials_url %}
+                                                <a class="cbtn cbtn--oncard" href="{{ event.materials_url }}" target="_blank" rel="noopener">{{ page.materials_label }}</a>
+                                            {% endif %}
+                                            {% if event.recording_url %}
+                                                <a class="cbtn cbtn--oncard" href="{{ event.recording_url }}" target="_blank" rel="noopener">{{ page.recording_label }}</a>
+                                            {% endif %}
+                                        </div>
+                                    </article>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="wpager" data-pager>
+                    <button class="wpager__btn wpager__btn--prev" type="button" aria-label="Предыдущая страница" disabled>
+                        <img src="{% static 'assets/img/webinars/arrow-prev.webp' %}" alt="" width="27" height="31">
+                    </button>
+                    <span class="wpager__now">1/1</span>
+                    <button class="wpager__btn wpager__btn--next" type="button" aria-label="Следующая страница">
+                        <img src="{% static 'assets/img/webinars/arrow-next.webp' %}" alt="" width="27" height="31">
+                    </button>
+                </div>
             </div>
         {% endfor %}
     </section>
@@ -171,25 +176,24 @@
     <h2 class="ch2">{{ page.how_heading }}</h2>
     <ol class="csteps">
         {% for step in page.steps %}
-            <li class="cstep"><span class="cstep__n">{{ forloop.counter|stringformat:"02d" }}</span><span class="cstep__t">{{ step }}</span></li>
+            <li class="cstep">
+                <span class="cstep__n">{{ forloop.counter|stringformat:"02d" }}</span>
+                <span class="cstep__t">{{ step }}</span>
+                {% if forloop.last and page.how_button_text %}
+                    <span class="csteps__cta"><a class="cbtn" href="{% if page.how_button_url %}{{ page.how_button_url }}{% else %}#{% endif %}">{{ page.how_button_text }}</a></span>
+                {% endif %}
+            </li>
         {% endfor %}
     </ol>
-    {% if page.how_button_text %}
-        <div class="csteps__foot">
-            <a class="cbtn" href="{% if page.how_button_url %}{{ page.how_button_url }}{% else %}#{% endif %}">{{ page.how_button_text }}</a>
-        </div>
-    {% endif %}
 </section>
 
 <section class="cblock">
     <h2 class="ch2">{{ page.contacts_heading }}</h2>
     <div class="ccontacts">
-        <div>
-            {% if page.contacts_label %}<p class="ccontacts__label">{{ page.contacts_label }}</p>{% endif %}
-            {% if page.contacts_value %}<p class="ccontacts__val">{{ page.contacts_value|linebreaksbr }}</p>{% endif %}
-        </div>
+        {% if page.contacts_label %}<p class="ccontacts__label">{{ page.contacts_label }}</p>{% endif %}
+        {% if page.contacts_value %}<p class="ccontacts__val">{{ page.contacts_value|linebreaksbr }}</p>{% endif %}
         {% if page.contacts_button_text %}
-            <a class="cbtn" href="{% if page.contacts_button_url %}{{ page.contacts_button_url }}{% else %}#{% endif %}">{{ page.contacts_button_text }}</a>
+            <a class="cbtn ccontacts__btn" href="{% if page.contacts_button_url %}{{ page.contacts_button_url }}{% else %}#{% endif %}">{{ page.contacts_button_text }}</a>
         {% endif %}
     </div>
 </section>

@@ -35,14 +35,23 @@
   color: var(--ink);
 }
 
+/* из Figma: MTS Wide 700, 48/59, uppercase, #0E005D 70% */
 .ch3 {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(17px, 1.5vw + 11px, 32px);
-  line-height: 1.1;
+  font-size: clamp(18px, 2vw + 18.2px, 48px);
+  line-height: 1.23;
   text-transform: uppercase;
-  color: var(--ink);
+  color: rgba(14, 0, 93, 0.7);
+  margin-top: clamp(16px, 2.6vw + 11px, 48px);   /* из макета: 58 до заголовка */
 }
+
+/* отступ до карточек под подзаголовком */
+.ch3 + .cgrid,
+.ch3 + .cslider { margin-top: clamp(10px, 2.1vw + 5px, 35px) !important; }   /* из макета: 52 до карточек */
+
+/* у слайдера сетка внутри без своего отступа */
+.cslider .cgrid { margin-top: 0 !important; }
 
 .cblock { margin-top: clamp(30px, 4vw + 16px, 74px); }
 
@@ -65,12 +74,14 @@
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: 584 / 340;   /* из макета: фото 584 x 340 */
   object-fit: cover;
 }
 
 .ccard {
+  justify-content: space-between;   /* заголовок сверху / середина / низ */
   border-radius: var(--r);
-  padding: clamp(16px, 2.2vw + 8px, 36px) clamp(18px, 2.4vw + 10px, 40px);
+  padding: clamp(12px, 1.1vw + 8px, 19px) clamp(18px, 2.4vw + 10px, 40px);
   background: #2F63FF;
   color: #fff;
   display: flex;
@@ -78,6 +89,7 @@
 }
 
 .ccard__t {
+  margin: 0;                 /* сбрасываем отступы h4 */
   font-family: var(--font-base);
   font-weight: 700;
   font-size: clamp(14px, 1.25vw + 6px, 24px);   /* из макета: 24 жирным */
@@ -86,8 +98,8 @@
 }
 
 .ccard__meta {
-  margin-top: auto;
-  padding-top: clamp(14px, 1.6vw + 6px, 28px);
+  margin: clamp(10px, 1.4vw + 8px, 24px) 0 0;   /* сбрасываем отступы p */
+  padding-top: 0;
   font-family: var(--font-base);
   font-size: clamp(12px, 0.75vw + 8px, 18px);
   line-height: 1.45;
@@ -95,7 +107,7 @@
 }
 
 .ccard__date {
-  margin-top: clamp(10px, 1.2vw + 4px, 22px);
+  margin: clamp(8px, 0.8vw + 4px, 16px) 0 0;
   font-family: var(--font-base);
   font-weight: 700;
   font-size: clamp(12px, 0.85vw + 8px, 20px);
@@ -107,21 +119,24 @@
 .cactions {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(8px, 0.8vw + 4px, 14px);
-  margin-top: clamp(12px, 1.4vw + 6px, 22px);
+  gap: clamp(8px, 1.2vw + 4px, 32px);   /* из макета: 32 между кнопками */
+  margin-top: clamp(10px, 0.9vw + 6px, 16px);
 }
 
 .cbtn {
+  box-sizing: border-box;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: clamp(10px, 1.15vw + 5px, 22px) clamp(16px, 2vw + 10px, 34px);
+  min-height: 54px;                      /* по макету страницы */
+  padding: clamp(9px, 0.85vw + 5px, 16px) clamp(16px, 2vw + 10px, 34px);
   border: 0;
-  border-radius: 999px;
+  border-radius: 25px;                   /* из макета: radius 25 */
   background: var(--tint);
   font-family: var(--font-base);
   font-weight: 700;
-  font-size: clamp(11px, 0.55vw + 9px, 16px);
+  font-size: clamp(11px, 0.4vw + 10px, 16px);
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -138,7 +153,7 @@
 .cgrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(16px, 2vw + 8px, 36px);
+  gap: clamp(16px, 1.2vw + 8px, 23px);   /* из макета: карточка 588,63 */
   margin-top: clamp(14px, 1.6vw + 6px, 26px);
 }
 
@@ -159,12 +174,13 @@
 
 .cstep {
   display: flex;
-  align-items: flex-start;
-  gap: clamp(10px, 1.4vw + 4px, 26px);
+  align-items: center;             /* текст по центру цифры */
+  gap: clamp(16px, 3.3vw, 48px);   /* из макета: текст шага с x=224 */
 }
 
 .cstep__n {
-  flex: 0 0 auto;
+  flex: 0 0 54px;      /* ширина цифры как в макете — текст шага начинается с x=224 */
+  width: 54px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(22px, 2vw + 18px, 46px);
@@ -177,21 +193,36 @@
   font-size: clamp(13px, 0.6vw + 11px, 18px);
   line-height: 1.35;
   color: var(--body);
+  /* оптическая поправка: строчные буквы центрируются чуть ниже цифр */
+  transform: translateY(-4px);
 }
 
-.csteps__foot {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(8px, 1vw, 16px);
+/* кнопка «Частые вопросы» — справа в строке 5-го шага */
+.csteps__cta {
+  margin-left: auto;
+  align-self: center;
+  flex: 0 0 auto;
 }
+
+.csteps__cta .cbtn { flex: 0 0 auto; }
 
 /* ---------- контакты ---------- */
 .ccontacts {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(16px, 2vw, 40px);
-  align-items: end;
+  grid-template-columns: 220px 1fr auto;   /* подпись / контакты / кнопка */
+  gap: clamp(16px, 3vw, 85px);
+  align-items: start;
   margin-top: clamp(14px, 1.6vw + 6px, 26px);
+}
+
+/* кнопка «Написать организаторам» — компактная, но надпись в одну строку */
+.ccontacts__btn {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .ccontacts__label {
@@ -211,6 +242,20 @@
 
 .ccenter { display: flex; justify-content: center; }
 
+/* «Показать ещё» — небольшая кнопка по центру: 302 × 75 из макета */
+.ccenter .cbtn {
+  flex: 0 0 auto;
+  min-height: 54px;
+  padding: 14px 44px;
+}
+
+@media (max-width: 600px) {
+  .ccenter .cbtn {
+    width: min(302px, 100%);
+    height: 62px;
+  }
+}
+
 /* отступ до подвала */
 footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
@@ -219,7 +264,59 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
    ========================================================= */
 @media (min-width: 601px) and (max-width: 1199px) {
   .cnext { grid-template-columns: 1fr 1fr; }
-  .ccontacts { grid-template-columns: 1fr auto; }
+
+  /* кнопки под карточками и внутри архива — строго в одну строку по ширине превью */
+  .citem .cactions,
+  .citem--archive .cactions {
+    flex-wrap: nowrap;
+    gap: clamp(6px, 1vw, 12px);
+  }
+
+  /* синие карточки: 205 x 38,51 и 131 x 38,51, шрифт 12,31 жирный */
+  .citem:not(.citem--archive) .cactions .cbtn {
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 38.51px;
+    min-height: 0;
+    padding: 0 6px;
+    font-size: 12.31px;
+    white-space: nowrap;
+  }
+
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { width: 205px; }
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { width: 131px; }
+
+  /* бирюзовые карточки: 168,71 x 32,24 и 131,57 x 32,24, шрифт 12,14 жирный */
+  .citem--archive .cactions .cbtn {
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 32.24px;
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 12.14px;
+    white-space: nowrap;
+  }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
+  .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
+
+  /* контакты: подпись сверху, ниже контакты слева и кнопка справа по линии последней строки */
+  .ccontacts {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label label"
+      "val   btn";
+    gap: 12px 20px;
+    align-items: end;
+  }
+
+  .ccontacts__label { grid-area: label; }
+  .ccontacts__val { grid-area: val; }
+  .ccontacts__btn {
+    grid-area: btn;
+    justify-self: end;
+    align-self: end;
+  }
 }
 
 /* =========================================================
@@ -234,4 +331,254 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .csteps__foot { justify-content: center; }
   .cnote { display: block; }
   .crumbs__sep { height: 21.63px; padding: 3px; }
+}
+
+/* ---------- слайдер архива: по 2 превью ---------- */
+.cslider {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.cslider:active { cursor: grabbing; }
+
+.cslider__track {
+  display: flex;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.cslider__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.cslider__slide .cgrid { margin-top: 0; }
+
+.cslider .wpager { margin-top: clamp(18px, 2vw + 8px, 34px); }
+
+/* кнопки внутри голубых карточек — компактные, делят ширину */
+.citem--archive .cbtn {
+  flex: 1 1 auto;
+  min-height: 55px;
+  padding: 12px 24px;
+}
+
+/* «Ближайшее мероприятие»: описание прижато к низу карточки (уникальная раскладка) */
+.cnext .ccard__meta { margin-top: auto; }
+
+/* карточки списка: высота как в макете — 278 */
+.cgrid .ccard { min-height: clamp(200px, 19.3vw, 278px); }
+
+
+/* бирюзовые карточки архива: дата по центру между заголовком и кнопками */
+.citem--archive .ccard__date { margin: 0; }
+.citem--archive .cactions { margin-top: 0; }
+
+/* кнопки под синими карточками прижаты к краям превью */
+.citem:not(.citem--archive) .cactions { gap: clamp(8px, 1.2vw + 4px, 32px); }
+.citem:not(.citem--archive) .cactions .cbtn { flex: 1 1 0; }
+
+/* «Ближайшее мероприятие»: кнопки крупнее и по левому краю, как в макете */
+.cnext + .cactions .cbtn {
+  flex: 0 0 auto;
+  min-height: 76px;
+  padding: 20px 66px;
+  font-size: clamp(12px, 1vw + 7px, 21px);
+}
+
+@media (max-width: 600px) {
+  .cnext + .cactions .cbtn {
+    min-height: 54px;
+    padding: 12px 20px;
+    font-size: 13px;
+    flex: 1 1 auto;
+  }
+}
+
+/* =========================================================
+   Бургер-режим (601–1199): точные размеры кнопок из Figma
+   Блок стоит в конце файла, чтобы перекрывать базовые правила
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* синие карточки списка */
+  .citem:not(.citem--archive) .cactions { flex-wrap: nowrap; gap: 12px; }
+
+  .citem:not(.citem--archive) .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 38.51px;
+    min-height: 0;
+    padding: 0 6px;
+    font-size: 12.31px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { width: 205px; }
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { width: 131px; }
+
+  /* бирюзовые карточки архива */
+  .citem--archive .cactions { flex-wrap: nowrap; gap: 12px; }
+
+  .citem--archive .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 32.24px;
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 12.14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
+  .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
+}
+
+/* бургер-режим: карточки шире, отступы меньше — кнопки влезают в одну строку */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .cgrid { gap: 16px; }
+  .ccard { padding: 19px; }
+}
+
+/* бургер-режим: точные размеры карточек из Figma */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* синие карточки списка: 342 x 175,24 (но не шире колонки) */
+  .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .citem:not(.citem--archive) .ccard {
+    width: 100%;
+    max-width: 342px;
+    min-height: 175.24px;
+    height: 175.24px;
+  }
+
+  /* кнопки 205 + 131 + 6 = 342 — ровно по ширине карточки */
+  .citem:not(.citem--archive) .cactions { gap: 6px; }
+
+  /* бирюзовые карточки архива: та же ширина, что у синих */
+  .cslider .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .citem--archive .ccard {
+    width: 100%;
+    max-width: 342px;
+    min-height: 165.73px;
+    height: 165.73px;
+  }
+}
+
+/* бургер-режим: типографика и кнопки из Figma */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* «Ближайшее мероприятие»: кнопки 293 x 54,8 и 187 x 54,8, шрифт 18,28 */
+  .cnext + .cactions { gap: 24px; }
+
+  .cnext + .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 54.8px;
+    min-height: 54.8px;
+    padding: 0;
+    font-size: 18.28px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cnext + .cactions .cbtn:nth-child(1) { width: 293px; }
+  .cnext + .cactions .cbtn:nth-child(2) { width: 187px; }
+
+  /* синие плашки списка: заголовок и дата 14,23 жирным */
+  .citem:not(.citem--archive) .ccard__t,
+  .citem:not(.citem--archive) .ccard__date {
+    font-size: 14.23px;
+    font-weight: 700;
+  }
+
+  /* бирюзовые плашки архива: заголовок и дата 14,27 жирным */
+  .citem--archive .ccard__t,
+  .citem--archive .ccard__date {
+    font-size: 14.27px;
+    font-weight: 700;
+  }
+}
+
+/* узкий бургер (<1000): кнопки делят ширину карточки, чтобы не слипались и не вылезали */
+@media (min-width: 601px) and (max-width: 999px) {
+  .citem:not(.citem--archive) .cactions,
+  .citem--archive .cactions { gap: 10px; }
+
+  .citem:not(.citem--archive) .cactions .cbtn,
+  .citem--archive .cactions .cbtn {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    padding: 0 6px;
+  }
+}
+
+/* бургер: скругление кнопок из макета — 12,82 */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .citem:not(.citem--archive) .cactions .cbtn,
+  .citem--archive .cactions .cbtn { border-radius: 12.82px; }
+}
+
+/* до 1000 px: первая кнопка длиннее второй, обе в рамках превью */
+@media (min-width: 601px) and (max-width: 999px) {
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { flex: 1.565 1 0; }  /* 205 : 131 */
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { flex: 1 1 0; }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { flex: 1.283 1 0; }              /* 168,7 : 131,6 */
+  .citem--archive .cactions .cbtn:nth-child(2) { flex: 1 1 0; }
+}
+
+/* =========================================================
+   Телефон (до 600 px): всё в одну колонку
+   ========================================================= */
+@media (max-width: 600px) {
+  /* 1. заголовки компактнее */
+  .ch2 { font-size: clamp(15px, 4.4vw, 21px); line-height: 1.15; }
+  .ch3 { font-size: clamp(13px, 3.8vw, 18px); margin-top: 24px; }
+
+  /* 2. «Ближайшее»: фото и карточка друг под другом */
+  .cnext { grid-template-columns: 1fr; }
+
+  /* 3 и 4. карточки по одной в ряд */
+  .cgrid,
+  .cslider .cgrid { grid-template-columns: 1fr !important; }
+
+  .citem .ccard,
+  .citem--archive .ccard { width: 100%; max-width: none; }
+
+  /* 5. «Частые вопросы» под текстом по центру */
+  .cstep { flex-wrap: wrap; }
+  .csteps__cta {
+    width: 100%;
+    margin: 12px 0 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* 6. «Написать организаторам» под текстом по центру */
+  .ccontacts { grid-template-columns: 1fr; grid-template-areas: none; }
+  .ccontacts__btn {
+    justify-self: center;
+    margin-top: 14px;
+    grid-area: auto;
+  }
+}
+
+/* телефон: синий блок «Ближайшего» — выше, текст распределён по высоте */
+@media (max-width: 600px) {
+  .cnext .ccard {
+    min-height: 240px;
+    padding: 20px;
+  }
+
+  .cnext .ccard__meta { margin-top: 0; }
+}
+
+/* телефон: в синем блоке «Ближайшего» заголовок и дата — 14,23 жирным */
+@media (max-width: 600px) {
+  .cnext .ccard__t,
+  .cnext .ccard__date {
+    font-size: 14.23px !important;
+    font-weight: 700 !important;
+  }
 }

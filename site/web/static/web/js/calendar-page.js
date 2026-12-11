@@ -1,7 +1,8 @@
 /* Страница «Календарь мероприятий».
-   1) анимация раскрытия фильтров
+   1) анимация фильтров
    2) фильтрация списка и архива
-   3) «Показать ещё» для предстоящих и пагинация архива */
+   3) «Показать ещё» для предстоящих
+   4) архив — слайдер по 2 карточки со свайпом */
 
 /* ---------- 1. плавное раскрытие фильтров ---------- */
 (function () {
@@ -73,52 +74,17 @@
     });
 })();
 
-/* ---------- 2. фильтры, «показать ещё», пагинация архива ---------- */
+/* ---------- 2–4. фильтры, «показать ещё», архив-слайдер ---------- */
 (function () {
     var state = { query: "", type: "", format: "", audience: "" };
     var STEP = 4;
-    var ARCHIVE_PAGE_SIZE = 4;
+    var PER_PAGE = 2;
     var limit = STEP;
 
     function headingOf(list, attribute) {
         var prev = list.previousElementSibling;
         return prev && prev.hasAttribute(attribute) ? prev : null;
     }
-
-    var upcoming = Array.prototype.map.call(
-        document.querySelectorAll("[data-group]"),
-        function (list) {
-            return {
-                list: list,
-                heading: headingOf(list, "data-group-heading"),
-                items: Array.prototype.slice.call(list.children)
-            };
-        }
-    );
-
-    var archive = Array.prototype.map.call(
-        document.querySelectorAll("[data-archive-group]"),
-        function (list) {
-            var pager = null;
-            var node = list.nextElementSibling;
-            while (node && !pager) {
-                if (node.hasAttribute && node.hasAttribute("data-pager")) {
-                    pager = node;
-                }
-                node = node.nextElementSibling;
-            }
-            return {
-                list: list,
-                heading: headingOf(list, "data-archive-heading"),
-                pager: pager,
-                page: 0,
-                items: Array.prototype.slice.call(list.children)
-            };
-        }
-    );
-
-    var moreWrap = document.querySelector("[data-more-wrap]");
-    var moreButton = document.querySelector("[data-more]");
 
     function matches(item) {
         var haystack = (item.getAttribute("data-title") || "").toLowerCase();
@@ -137,33 +103,31 @@
         return true;
     }
 
-    function updatePager(group, pages) {
-        if (!group.pager) {
-            return;
+    /* предстоящие: группы по месяцам */
+    var upcoming = Array.prototype.map.call(
+        document.querySelectorAll("[data-group]"),
+        function (list) {
+            return {
+                heading: headingOf(list, "data-group-heading"),
+                items: Array.prototype.slice.call(list.children)
+            };
         }
-        var counter = group.pager.querySelector(".wpager__now");
-        var prev = group.pager.querySelector(".wpager__btn--prev");
-        var next = group.pager.querySelector(".wpager__btn--next");
-        if (counter) {
-            counter.textContent = (group.page + 1) + "/" + pages;
-        }
-        if (prev) {
-            prev.disabled = group.page <= 0;
-        }
-        if (next) {
-            next.disabled = group.page >= pages - 1;
-        }
-    }
+    );
 
-    function render() {
+    var moreWrap = document.querySelector("[data-more-wrap]");
+    var moreButton = document.querySelector("[data-more]");
+
+    function renderUpcoming() {
         var shown = 0;
         upcoming.forEach(function (group) {
-            var visible = group.items.filter(matches);
+            var shownHere = 0;
             group.items.forEach(function (item) {
                 item.hidden = true;
             });
-            var shownHere = 0;
-            visible.forEach(function (item) {
+            group.items.forEach(function (item) {
+                if (!matches(item)) {
+                    return;
+                }
                 if (shown < limit) {
                     item.hidden = false;
                     shown += 1;
@@ -181,27 +145,180 @@
         if (moreWrap) {
             moreWrap.hidden = totalVisible <= limit;
         }
+    }
 
-        archive.forEach(function (group) {
-            var visible = group.items.filter(matches);
-            var pages = Math.max(1, Math.ceil(visible.length / ARCHIVE_PAGE_SIZE));
-            if (group.page > pages - 1) {
-                group.page = pages - 1;
+    /* архив: слайдер по 2 карточки */
+    var sliders = Array.prototype.map.call(
+        document.querySelectorAll("[data-archive-slider]"),
+        function (slider) {
+            var track = slider.querySelector(".cslider__track");
+            var pager = slider.querySelector(".wpager");
+            var firstList = slider.querySelector("[data-archive-group]");
+            var heading = slider.previousElementSibling;
+            return {
+                slider: slider,
+                track: track,
+                pager: pager,
+                heading: heading && heading.hasAttribute("data-archive-heading") ? heading : null,
+                items: firstList ? Array.prototype.slice.call(firstList.children) : [],
+                index: 0,
+                pages: 1,
+                visible: []
+            };
+        }
+    );
+
+    function buildSlides(group) {
+        var visible = group.items.filter(matches);
+        group.visible = visible;
+        group.pages = Math.max(1, Math.ceil(visible.length / PER_PAGE));
+        if (group.index > group.pages - 1) {
+            group.index = group.pages - 1;
+        }
+
+        group.track.textContent = "";
+        for (var page = 0; page < group.pages; page++) {
+            var slide = document.createElement("div");
+            slide.className = "cslider__slide";
+            var list = document.createElement("ul");
+            list.className = "cgrid";
+            for (var i = page * PER_PAGE; i < (page + 1) * PER_PAGE; i++) {
+                if (visible[i]) {
+                    list.appendChild(visible[i]);
+                }
             }
-            group.items.forEach(function (item) {
-                item.hidden = true;
-            });
-            visible.forEach(function (item, position) {
-                var page = Math.floor(position / ARCHIVE_PAGE_SIZE);
-                item.hidden = page !== group.page;
-            });
-            if (group.heading) {
-                group.heading.hidden = visible.length === 0;
+            slide.appendChild(list);
+            group.track.appendChild(slide);
+        }
+
+        if (group.heading) {
+            group.heading.hidden = visible.length === 0;
+        }
+        if (group.pager) {
+            group.pager.hidden = group.pages <= 1;
+        }
+        updatePager(group);
+    }
+
+    function updatePager(group) {
+        if (!group.pager) {
+            return;
+        }
+        var counter = group.pager.querySelector(".wpager__now");
+        var prev = group.pager.querySelector(".wpager__btn--prev");
+        var next = group.pager.querySelector(".wpager__btn--next");
+        if (counter) {
+            counter.textContent = (group.index + 1) + "/" + group.pages;
+        }
+        if (prev) {
+            prev.disabled = group.index <= 0;
+        }
+        if (next) {
+            next.disabled = group.index >= group.pages - 1;
+        }
+    }
+
+    function apply(group, animate) {
+        group.track.style.transition = animate ? "" : "none";
+        group.track.style.transform = "translate3d(" + (-group.index * 100) + "%, 0, 0)";
+        if (!animate) {
+            void group.track.offsetWidth;
+            group.track.style.transition = "";
+        }
+    }
+
+    function go(group, delta) {
+        var next = group.index + delta;
+        if (next < 0 || next > group.pages - 1) {
+            return;
+        }
+        group.index = next;
+        updatePager(group);
+        apply(group, true);
+    }
+
+    sliders.forEach(function (group) {
+        if (!group.track) {
+            return;
+        }
+
+        if (group.pager) {
+            var prev = group.pager.querySelector(".wpager__btn--prev");
+            var next = group.pager.querySelector(".wpager__btn--next");
+            if (prev) {
+                prev.addEventListener("click", function () {
+                    go(group, -1);
+                });
             }
-            if (group.pager) {
-                group.pager.hidden = pages <= 1;
+            if (next) {
+                next.addEventListener("click", function () {
+                    go(group, 1);
+                });
             }
-            updatePager(group, pages);
+        }
+
+        /* свайп */
+        var startX = 0;
+        var startY = 0;
+        var dragging = false;
+        var moved = 0;
+        var width = 0;
+
+        group.slider.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button !== 0) {
+                return;
+            }
+            dragging = true;
+            moved = 0;
+            startX = event.clientX;
+            startY = event.clientY;
+            width = group.slider.clientWidth || 1;
+            group.track.style.transition = "none";
+        });
+
+        group.slider.addEventListener("pointermove", function (event) {
+            if (!dragging) {
+                return;
+            }
+            var dx = event.clientX - startX;
+            var dy = event.clientY - startY;
+            if (!moved && Math.abs(dx) < 6) {
+                return;
+            }
+            if (!moved && Math.abs(dy) > Math.abs(dx)) {
+                dragging = false;
+                group.track.style.transition = "";
+                apply(group, true);
+                return;
+            }
+            moved = dx;
+            group.track.style.transform = "translate3d(" + ((-group.index * 100) + (dx / width) * 100) + "%, 0, 0)";
+            event.preventDefault();
+        });
+
+        function endDrag() {
+            if (!dragging) {
+                return;
+            }
+            dragging = false;
+            group.track.style.transition = "";
+            if (Math.abs(moved) > width * 0.12) {
+                go(group, moved < 0 ? 1 : -1);
+            } else {
+                apply(group, true);
+            }
+            moved = 0;
+        }
+
+        group.slider.addEventListener("pointerup", endDrag);
+        group.slider.addEventListener("pointercancel", endDrag);
+        group.slider.addEventListener("pointerleave", endDrag);
+    });
+
+    function renderArchive() {
+        sliders.forEach(function (group) {
+            buildSlides(group);
+            apply(group, false);
         });
     }
 
@@ -223,10 +340,11 @@
             details.open = false;
         }
         limit = STEP;
-        archive.forEach(function (group) {
-            group.page = 0;
+        sliders.forEach(function (group) {
+            group.index = 0;
         });
-        render();
+        renderUpcoming();
+        renderArchive();
     });
 
     /* поиск */
@@ -238,10 +356,11 @@
             timer = window.setTimeout(function () {
                 state.query = search.value.trim().toLowerCase();
                 limit = STEP;
-                archive.forEach(function (group) {
-                    group.page = 0;
+                sliders.forEach(function (group) {
+                    group.index = 0;
                 });
-                render();
+                renderUpcoming();
+                renderArchive();
             }, 150);
         });
     }
@@ -250,36 +369,10 @@
     if (moreButton) {
         moreButton.addEventListener("click", function () {
             limit += STEP;
-            render();
+            renderUpcoming();
         });
     }
 
-    /* пагинация архива */
-    archive.forEach(function (group) {
-        if (!group.pager) {
-            return;
-        }
-        var prev = group.pager.querySelector(".wpager__btn--prev");
-        var next = group.pager.querySelector(".wpager__btn--next");
-        if (prev) {
-            prev.addEventListener("click", function () {
-                if (group.page > 0) {
-                    group.page -= 1;
-                    render();
-                }
-            });
-        }
-        if (next) {
-            next.addEventListener("click", function () {
-                var visible = group.items.filter(matches).length;
-                var pages = Math.max(1, Math.ceil(visible / ARCHIVE_PAGE_SIZE));
-                if (group.page < pages - 1) {
-                    group.page += 1;
-                    render();
-                }
-            });
-        }
-    });
-
-    render();
+    renderUpcoming();
+    renderArchive();
 })();
