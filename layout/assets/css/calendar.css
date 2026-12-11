@@ -388,3 +388,41 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     flex: 1 1 auto;
   }
 }
+
+/* =========================================================
+   Бургер-режим (601–1199): точные размеры кнопок из Figma
+   Блок стоит в конце файла, чтобы перекрывать базовые правила
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* синие карточки списка */
+  .citem:not(.citem--archive) .cactions { flex-wrap: nowrap; gap: 12px; }
+
+  .citem:not(.citem--archive) .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 38.51px;
+    min-height: 0;
+    padding: 0 6px;
+    font-size: 12.31px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { width: 205px; }
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { width: 131px; }
+
+  /* бирюзовые карточки архива */
+  .citem--archive .cactions { flex-wrap: nowrap; gap: 12px; }
+
+  .citem--archive .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 32.24px;
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 12.14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
+  .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
+}
