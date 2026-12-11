@@ -95,10 +95,6 @@
     color: inherit;
 }
 
-.jobs__more {
-    display: inline-block;
-}
-
 /* --- Страница вакансий: фильтры и пагинация --- */
 
 .vacancy-filters {
