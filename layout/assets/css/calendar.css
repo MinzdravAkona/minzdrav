@@ -79,6 +79,7 @@
 }
 
 .ccard {
+  justify-content: space-between;   /* заголовок сверху / середина / низ */
   border-radius: var(--r);
   padding: clamp(12px, 1.1vw + 8px, 19px) clamp(18px, 2.4vw + 10px, 40px);
   background: #2F63FF;
@@ -311,9 +312,11 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 /* карточки списка: высота как в макете — 278 */
 .cgrid .ccard { min-height: clamp(200px, 19.3vw, 278px); }
 
-/* в карточках списка дата прижата к низу, описание — сразу под заголовком */
-.cgrid .ccard__date { margin-top: auto; }
 
-/* бирюзовые карточки архива: дата сразу под заголовком, кнопки — внизу */
-.citem--archive .ccard__date { margin-top: clamp(8px, 0.8vw + 4px, 16px); }
-.citem--archive .cactions { margin-top: auto; }
+/* бирюзовые карточки архива: дата по центру между заголовком и кнопками */
+.citem--archive .ccard__date { margin: 0; }
+.citem--archive .cactions { margin-top: 0; }
+
+/* кнопки под синими карточками прижаты к краям превью */
+.citem:not(.citem--archive) .cactions { gap: clamp(8px, 1.2vw + 4px, 32px); }
+.citem:not(.citem--archive) .cactions .cbtn { flex: 1 1 0; }
