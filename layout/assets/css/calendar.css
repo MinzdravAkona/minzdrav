@@ -454,3 +454,36 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     height: 165.73px;
   }
 }
+
+/* бургер-режим: типографика и кнопки из Figma */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* «Ближайшее мероприятие»: кнопки 293 x 54,8 и 187 x 54,8, шрифт 18,28 */
+  .cnext + .cactions { gap: 24px; }
+
+  .cnext + .cactions .cbtn {
+    flex: 0 0 auto;
+    height: 54.8px;
+    min-height: 54.8px;
+    padding: 0;
+    font-size: 18.28px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cnext + .cactions .cbtn:nth-child(1) { width: 293px; }
+  .cnext + .cactions .cbtn:nth-child(2) { width: 187px; }
+
+  /* синие плашки списка: заголовок и дата 14,23 жирным */
+  .citem:not(.citem--archive) .ccard__t,
+  .citem:not(.citem--archive) .ccard__date {
+    font-size: 14.23px;
+    font-weight: 700;
+  }
+
+  /* бирюзовые плашки архива: заголовок и дата 14,27 жирным */
+  .citem--archive .ccard__t,
+  .citem--archive .ccard__date {
+    font-size: 14.27px;
+    font-weight: 700;
+  }
+}
