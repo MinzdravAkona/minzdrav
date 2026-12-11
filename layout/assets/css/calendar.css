@@ -546,13 +546,20 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .citem .ccard,
   .citem--archive .ccard { width: 100%; max-width: none; }
 
-  /* 5. «Частые вопросы» под текстом по центру */
-  .cstep { flex-wrap: wrap; }
+  /* 5. шаг: цифра слева, текст справа; «Частые вопросы» под ними по центру */
+  .cstep {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
   .csteps__cta {
-    width: 100%;
-    margin: 12px 0 0;
-    display: flex;
-    justify-content: center;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 10px 0 0;
+    width: auto;
   }
 
   /* 6. «Написать организаторам» под текстом по центру */
