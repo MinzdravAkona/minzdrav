@@ -300,14 +300,23 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
   .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
 
-  /* контакты в одну колонку слева: подпись → телефон/почта/часы → кнопка */
+  /* контакты: подпись сверху, ниже контакты слева и кнопка справа по линии последней строки */
   .ccontacts {
-    grid-template-columns: 1fr;
-    gap: clamp(10px, 1.2vw + 4px, 18px);
-    align-items: start;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label label"
+      "val   btn";
+    gap: 12px 20px;
+    align-items: end;
   }
 
-  .ccontacts__btn { justify-self: start; }
+  .ccontacts__label { grid-area: label; }
+  .ccontacts__val { grid-area: val; }
+  .ccontacts__btn {
+    grid-area: btn;
+    justify-self: end;
+    align-self: end;
+  }
 }
 
 /* =========================================================
