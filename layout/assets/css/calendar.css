@@ -527,3 +527,39 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .citem--archive .cactions .cbtn:nth-child(1) { flex: 1.283 1 0; }              /* 168,7 : 131,6 */
   .citem--archive .cactions .cbtn:nth-child(2) { flex: 1 1 0; }
 }
+
+/* =========================================================
+   Телефон (до 600 px): всё в одну колонку
+   ========================================================= */
+@media (max-width: 600px) {
+  /* 1. заголовки компактнее */
+  .ch2 { font-size: clamp(15px, 4.4vw, 21px); line-height: 1.15; }
+  .ch3 { font-size: clamp(13px, 3.8vw, 18px); margin-top: 24px; }
+
+  /* 2. «Ближайшее»: фото и карточка друг под другом */
+  .cnext { grid-template-columns: 1fr; }
+
+  /* 3 и 4. карточки по одной в ряд */
+  .cgrid,
+  .cslider .cgrid { grid-template-columns: 1fr !important; }
+
+  .citem .ccard,
+  .citem--archive .ccard { width: 100%; max-width: none; }
+
+  /* 5. «Частые вопросы» под текстом по центру */
+  .cstep { flex-wrap: wrap; }
+  .csteps__cta {
+    width: 100%;
+    margin: 12px 0 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* 6. «Написать организаторам» под текстом по центру */
+  .ccontacts { grid-template-columns: 1fr; grid-template-areas: none; }
+  .ccontacts__btn {
+    justify-self: center;
+    margin-top: 14px;
+    grid-area: auto;
+  }
+}
