@@ -489,3 +489,17 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     font-weight: 700;
   }
 }
+
+/* узкий бургер (<1000): кнопки делят ширину карточки, чтобы не слипались и не вылезали */
+@media (min-width: 601px) and (max-width: 999px) {
+  .citem:not(.citem--archive) .cactions,
+  .citem--archive .cactions { gap: 10px; }
+
+  .citem:not(.citem--archive) .cactions .cbtn,
+  .citem--archive .cactions .cbtn {
+    flex: 1 1 0;
+    width: auto !important;
+    min-width: 0;
+    padding: 0 6px;
+  }
+}
