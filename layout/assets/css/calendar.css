@@ -320,3 +320,20 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 /* кнопки под синими карточками прижаты к краям превью */
 .citem:not(.citem--archive) .cactions { gap: clamp(8px, 1.2vw + 4px, 32px); }
 .citem:not(.citem--archive) .cactions .cbtn { flex: 1 1 0; }
+
+/* «Ближайшее мероприятие»: кнопки крупнее и по левому краю, как в макете */
+.cnext + .cactions .cbtn {
+  flex: 0 0 auto;
+  min-height: 76px;
+  padding: 20px 66px;
+  font-size: clamp(12px, 1vw + 7px, 21px);
+}
+
+@media (max-width: 600px) {
+  .cnext + .cactions .cbtn {
+    min-height: 54px;
+    padding: 12px 20px;
+    font-size: 13px;
+    flex: 1 1 auto;
+  }
+}
