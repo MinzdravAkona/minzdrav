@@ -432,3 +432,25 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .cgrid { gap: 16px; }
   .ccard { padding: 19px; }
 }
+
+/* бургер-режим: точные размеры карточек из Figma */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* синие карточки списка: 342 x 175,24 */
+  .cgrid { grid-template-columns: 342px 342px; justify-content: space-between; }
+  .citem:not(.citem--archive) .ccard {
+    width: 342px;
+    min-height: 175.24px;
+    height: 175.24px;
+  }
+
+  /* кнопки 205 + 131 + 6 = 342 — ровно по ширине карточки */
+  .citem:not(.citem--archive) .cactions { gap: 6px; }
+
+  /* бирюзовые карточки архива: 343 x 165,73 */
+  .cslider .cgrid { grid-template-columns: 343px 343px; }
+  .citem--archive .ccard {
+    width: 343px;
+    min-height: 165.73px;
+    height: 165.73px;
+  }
+}
