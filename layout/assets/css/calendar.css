@@ -306,3 +306,9 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   min-height: 55px;
   padding: 12px 24px;
 }
+
+/* «Ближайшее мероприятие»: описание прижато к низу карточки (уникальная раскладка) */
+.cnext .ccard__meta { margin-top: auto; }
+
+/* карточки списка: высота как в макете — 278 */
+.cgrid .ccard { min-height: clamp(200px, 19.3vw, 278px); }
