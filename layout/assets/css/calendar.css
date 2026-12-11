@@ -426,3 +426,9 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
   .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
   .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
 }
+
+/* бургер-режим: карточки шире, отступы меньше — кнопки влезают в одну строку */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .cgrid { gap: 16px; }
+  .ccard { padding: 19px; }
+}
