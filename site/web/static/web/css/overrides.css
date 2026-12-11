@@ -32,6 +32,16 @@
     display: none !important;
 }
 
+/* Бургер на телефоне: в style.css правило `@media (max-width: 767px)
+   { .nav-strip { display: none } }` скрывает полосы меню, но меню-панель
+   состоит именно из них — без этого правила панель открывается пустой. */
+@media (max-width: 767px) {
+    .navs.is-open .nav-strip,
+    body.menu-open .nav-strip {
+        display: block;
+    }
+}
+
 /* Карта: интерактивная (JS API) или статичная — как фолбэк без ключа. */
 .map-wrap {
     position: relative;
