@@ -503,3 +503,18 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     padding: 0 6px;
   }
 }
+
+/* бургер: скругление кнопок из макета — 12,82 */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .citem:not(.citem--archive) .cactions .cbtn,
+  .citem--archive .cactions .cbtn { border-radius: 12.82px; }
+}
+
+/* до 1000 px: первая кнопка длиннее второй, обе в рамках превью */
+@media (min-width: 601px) and (max-width: 999px) {
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { flex: 1.565 1 0; }  /* 205 : 131 */
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { flex: 1 1 0; }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { flex: 1.283 1 0; }              /* 168,7 : 131,6 */
+  .citem--archive .cactions .cbtn:nth-child(2) { flex: 1 1 0; }
+}
