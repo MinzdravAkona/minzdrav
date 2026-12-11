@@ -272,14 +272,33 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     gap: clamp(6px, 1vw, 12px);
   }
 
-  .citem .cactions .cbtn,
-  .citem--archive .cactions .cbtn {
-    flex: 1 1 0;
+  /* синие карточки: 205 x 38,51 и 131 x 38,51, шрифт 12,31 жирный */
+  .citem:not(.citem--archive) .cactions .cbtn {
+    flex: 0 0 auto;
     min-width: 0;
-    padding: 10px 6px;
-    font-size: 12px;
+    height: 38.51px;
+    min-height: 0;
+    padding: 0 6px;
+    font-size: 12.31px;
     white-space: nowrap;
   }
+
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(1) { width: 205px; }
+  .citem:not(.citem--archive) .cactions .cbtn:nth-child(2) { width: 131px; }
+
+  /* бирюзовые карточки: 168,71 x 32,24 и 131,57 x 32,24, шрифт 12,14 жирный */
+  .citem--archive .cactions .cbtn {
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 32.24px;
+    min-height: 0;
+    padding: 0 4px;
+    font-size: 12.14px;
+    white-space: nowrap;
+  }
+
+  .citem--archive .cactions .cbtn:nth-child(1) { width: 168.71px; }
+  .citem--archive .cactions .cbtn:nth-child(2) { width: 131.57px; }
 
   /* контакты в одну колонку слева: подпись → телефон/почта/часы → кнопка */
   .ccontacts {
