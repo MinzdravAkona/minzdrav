@@ -573,3 +573,12 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
   .cnext .ccard__meta { margin-top: 0; }
 }
+
+/* телефон: в синем блоке «Ближайшего» заголовок и дата — 14,23 жирным */
+@media (max-width: 600px) {
+  .cnext .ccard__t,
+  .cnext .ccard__date {
+    font-size: 14.23px !important;
+    font-weight: 700 !important;
+  }
+}
