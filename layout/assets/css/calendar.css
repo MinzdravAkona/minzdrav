@@ -265,6 +265,22 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 @media (min-width: 601px) and (max-width: 1199px) {
   .cnext { grid-template-columns: 1fr 1fr; }
 
+  /* кнопки под карточками и внутри архива — строго в одну строку по ширине превью */
+  .citem .cactions,
+  .citem--archive .cactions {
+    flex-wrap: nowrap;
+    gap: clamp(6px, 1vw, 12px);
+  }
+
+  .citem .cactions .cbtn,
+  .citem--archive .cactions .cbtn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
   /* контакты в одну колонку слева: подпись → телефон/почта/часы → кнопка */
   .ccontacts {
     grid-template-columns: 1fr;
