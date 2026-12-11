@@ -128,14 +128,14 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  min-height: 75px;                      /* из макета: height 75 */
+  min-height: 54px;                      /* по макету страницы */
   padding: clamp(9px, 0.85vw + 5px, 16px) clamp(16px, 2vw + 10px, 34px);
   border: 0;
   border-radius: 25px;                   /* из макета: radius 25 */
   background: var(--tint);
   font-family: var(--font-base);
   font-weight: 700;
-  font-size: clamp(11px, 0.95vw + 7px, 24px);   /* из макета: кнопка Hug 347x75 */
+  font-size: clamp(11px, 0.4vw + 10px, 16px);
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -236,10 +236,8 @@
 /* «Показать ещё» — небольшая кнопка по центру: 302 × 75 из макета */
 .ccenter .cbtn {
   flex: 0 0 auto;
-  width: 302px;
-  height: 75px;
-  min-height: 75px;
-  padding: 0;
+  min-height: 54px;
+  padding: 14px 44px;
 }
 
 @media (max-width: 600px) {
@@ -312,3 +310,10 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
 /* карточки списка: высота как в макете — 278 */
 .cgrid .ccard { min-height: clamp(200px, 19.3vw, 278px); }
+
+/* в карточках списка дата прижата к низу, описание — сразу под заголовком */
+.cgrid .ccard__date { margin-top: auto; }
+
+/* бирюзовые карточки архива: дата сразу под заголовком, кнопки — внизу */
+.citem--archive .ccard__date { margin-top: clamp(8px, 0.8vw + 4px, 16px); }
+.citem--archive .cactions { margin-top: auto; }
