@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static assets wagtailcore_tags wagtailimages_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% asset 'assets/css/webinars.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/reserve.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="rpage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for ancestor in page.get_ancestors %}
+            {% if ancestor.depth > 1 %}
+                <a href="{{ ancestor.url }}">{{ ancestor.title }}</a>
+                <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+            {% endif %}
+        {% endfor %}
+    </nav>
+    <h1 class="wpage__title">{{ page.title }}</h1>
+</section>
+
+<section class="rblock">
+    {% if page.note %}<p class="rnote">{{ page.note|linebreaksbr }}</p>{% endif %}
+    {% if page.photo %}
+        <div class="rphoto">
+            <picture>
+                {% if page.photo_mobile %}
+                    <source media="(max-width: 700px)" srcset="{{ page.photo_mobile.file.url }}">
+                {% endif %}
+                <img src="{{ page.photo.file.url }}" alt="" width="1194" height="240" loading="lazy">
+            </picture>
+        </div>
+    {% endif %}
+</section>
+
+{% if page.cards %}
+    <section class="rblock">
+        <ul class="rcards">
+            {% for block in page.cards %}
+                {% include_block block %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+{% endblock %}

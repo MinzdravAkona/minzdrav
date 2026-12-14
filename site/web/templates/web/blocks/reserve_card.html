@@ -1,0 +1,11 @@
+<li class="ritem">
+    <article class="rcard">
+        <h2 class="rcard__t">{{ value.title }}</h2>
+        {% if value.description %}<p class="rcard__d">{{ value.description }}</p>{% endif %}
+    </article>
+    {% if value.button_text %}
+        <div class="rcard-actions">
+            <a class="rbtn" href="{% if value.page %}{{ value.page.url }}{% elif value.url %}{{ value.url }}{% else %}#{% endif %}">{{ value.button_text }}</a>
+        </div>
+    {% endif %}
+</li>

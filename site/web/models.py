@@ -910,3 +910,52 @@ class CalendarPage(Page):
     class Meta:
         verbose_name = "Страница «Календарь мероприятий»"
         verbose_name_plural = "Страницы «Календарь мероприятий»"
+
+class ReservePage(Page):
+    """Страница «Кадровый резерв»: описание, фото и карточки-разделы."""
+
+    note = models.TextField(
+        "Текст описания",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
+    photo = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография",
+    )
+    photo_mobile = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография для телефона",
+        help_text="Если не задана, на телефоне показывается основная.",
+    )
+    cards = StreamField(
+        [("card", blocks.ReserveCardBlock())],
+        blank=True,
+        verbose_name="Карточки",
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("photo"),
+                FieldPanel("photo_mobile"),
+            ],
+            heading="Фотография",
+        ),
+        FieldPanel("cards"),
+    ]
+
+    template = "web/reserve_page.html"
+
+    class Meta:
+        verbose_name = "Страница «Кадровый резерв»"
+        verbose_name_plural = "Страницы «Кадровый резерв»"

@@ -1,0 +1,217 @@
+/* =========================================================
+   Страница «Кадровый резерв»
+   Шапка, подвал, крошки и H1 — как на других страницах
+   ========================================================= */
+
+.rpage,
+.rblock { padding-inline: max(var(--pad), calc((100% - var(--container)) / 2)); }
+
+.rpage { padding-top: clamp(14px, 2.4vw - 2px, 34px); }
+
+
+/* ---------- голубая плашка с описанием ---------- */
+.rnote {
+  width: min(895px, 100%);
+  margin-top: clamp(24px, 3vw + 12px, 56px);
+  padding: clamp(16px, 1.6vw + 8px, 28px) clamp(18px, 1.8vw + 10px, 32px);
+  border-radius: var(--r);
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: clamp(13px, 0.6vw + 11px, 20px);
+  line-height: 1.4;
+  color: var(--body);
+}
+
+/* ---------- фото ---------- */
+.rphoto {
+  margin-top: clamp(20px, 4vw + 8px, 88px);
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #dfe9f5;
+}
+
+.rphoto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1194 / 240;
+  object-fit: cover;
+}
+
+/* ---------- карточки ---------- */
+.rcards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.7vw, 25px);
+  margin-top: clamp(24px, 3vw + 10px, 67px);
+}
+
+.ritem { display: flex; flex-direction: column; }
+
+.rcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(200px, 20.5vw, 296px);
+  padding: clamp(18px, 1.7vw, 28px);
+  border-radius: var(--r);
+  background: #2F63FF;
+  color: #fff;
+}
+
+.rcard__t {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(15px, 0.6vw + 12px, 24px);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.rcard__d {
+  margin: clamp(14px, 1.6vw + 4px, 28px) 0 0;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.55vw + 10px, 18px);
+  line-height: 1.4;
+}
+
+.rcard-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(14px, 1.6vw + 6px, 28px);
+}
+
+/* кнопки */
+.rbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(48px, 3.4vw + 30px, 74px);
+  padding: 0 clamp(20px, 2vw + 10px, 34px);
+  border: 0;
+  border-radius: 25px;
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(12px, 0.6vw + 10px, 20px);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.rbtn:hover { background: var(--accent); color: var(--tint); }
+.rbtn:active { background: #ACB3FF; color: var(--ink); }
+
+/* ---------- отступ до подвала ---------- */
+footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
+
+/* =========================================================
+   Планшет: две карточки в ряд, третья по центру
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .rcards { grid-template-columns: 1fr 1fr; }
+
+  .ritem:nth-child(3) {
+    grid-column: 1 / -1;
+    width: calc(50% - clamp(6px, 0.85vw, 12px));
+    margin: 0 auto;
+  }
+}
+
+/* =========================================================
+   Телефон: всё в одну колонку
+   ========================================================= */
+@media (max-width: 600px) {
+  .rcards { grid-template-columns: 1fr; }
+
+  .rnote {
+    width: 100%;
+    margin-top: 24px;
+  }
+
+  .rphoto { margin-top: 24px; }
+  .rphoto img { aspect-ratio: 350 / 230; }
+
+  .rcard { min-height: 0; padding: 20px; }
+  .rcard__t { font-size: 18px; }
+  .rcard__d { font-size: 14px; }
+
+  .rcard-actions { margin-top: 14px; }
+  .rbtn { min-height: 48px; padding: 0 24px; font-size: 13px; }
+
+  .crumbs__sep { height: 21.63px; padding: 3px; }
+}
+
+/* интервалы десктопа — в конце файла, чтобы перекрывать базовые правила */
+@media (min-width: 1200px) {
+  .rpage { padding-top: 34px; }
+
+  /* интервалы по макету: H1 → плашка 47, плашка → фото 88,
+     фото → карточки 67, карточки → кнопки 28, кнопки → подвал 0 */
+  .rnote {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 896.53px;
+    min-height: 145px;
+    margin-top: 47px;
+    padding: 16px 32px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .rphoto { margin-top: 88px; }
+  .rcards { margin-top: 67px; }
+  .rcard-actions { margin-top: 28px; }
+  footer.footer { margin-top: 48px; }
+
+  /* заголовок карточки — 24, как в макете (даёт перенос в две строки) */
+  .rcard__t { font-size: 24px; }
+  .rcard { padding: 28px; }
+}
+
+/* переносы в голубом блоке: на десктопе одни, на телефоне другие */
+.br-m { display: none; }
+
+@media (max-width: 700px) {
+  .br-d { display: none; }
+  .br-m { display: inline; }
+}
+
+/* карточки в столбик не только на телефоне, но и на узких планшетах */
+@media (max-width: 700px) {
+  .rcards { grid-template-columns: 1fr; }
+  .ritem:nth-child(3) { width: 100%; }
+}
+
+/* телефон: плашка — 4 строки как в макете, шрифт чуть меньше */
+@media (max-width: 700px) {
+  .rnote {
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 16px 17px;
+  }
+  .br-d { display: none; }
+
+  /* мобильная картинка — узкий кадр 350 x 155 */
+  .rphoto img { aspect-ratio: 350 / 155; }
+}
+/* очень узкие экраны: уменьшаем кегль и отступы, чтобы строка не рвалась */
+@media (max-width: 380px) {
+  .rnote {
+    font-size: 11.2px;
+    padding: 14px 12px;
+  }
+}
+/* телефон: синие карточки 350 x 184, как в макете */
+@media (max-width: 700px) {
+  .rcard {
+    width: 100%;
+    height: 184px;
+    min-height: 184px;
+    padding: 20px;
+  }
+}

@@ -1,4 +1,4 @@
-"""Создание главной страницы, настроек сайта и базового наполнения.
+﻿"""Создание главной страницы, настроек сайта и базового наполнения.
 
 Команда идемпотентна: повторный запуск ничего не дублирует.
 Картинки из присланной вёрстки импортируются в медиатеку, чтобы страница
@@ -20,6 +20,7 @@ from web.models import (
     HomePage,
     MentoringPage,
     ProfessionalPage,
+    ReservePage,
     SiteSettings,
     Vacancy,
     VacancyIndexPage,
@@ -586,6 +587,55 @@ class Command(BaseCommand):
                     event.recording_url = demo_url
                 event.save()
             self.stdout.write(self.style.SUCCESS("добавлены демонстрационные мероприятия"))
+        # ---------- Кадровый резерв ----------
+        reserve_page = ReservePage.objects.child_of(home).filter(slug="reserve").first()
+        if reserve_page is None:
+            reserve_photo = ensure_image("reserve-photo", "assets/img/reserve/photo.webp")
+            reserve_photo_mobile = ensure_image("reserve-photo-mobile", "assets/img/reserve/photo-mobile.webp")
+            reserve_page = home.add_child(
+                instance=ReservePage(
+                    title="Кадровый резерв",
+                    slug="reserve",
+                    note=(
+                        "Кадровый резерв — возможность развиваться,\n"
+                        "участвовать в отборе и строить профессиональный маршрут\n"
+                        "внутри организации."
+                    ),
+                    photo=reserve_photo,
+                    photo_mobile=reserve_photo_mobile,
+                    cards=[
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Порядок формирования",
+                                "description": "Как формируется резерв и этапы отбора",
+                                "button_text": "Подробнее",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Профессиональный маршрут",
+                                "description": "Как определить цели и развиваться",
+                                "button_text": "Подробнее",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Подать заявку",
+                                "description": "Как отправить заявку",
+                                "button_text": "Подать заявку",
+                                "url": "#",
+                            },
+                        },
+                    ],
+                )
+            )
+            reserve_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Кадровый резерв»"))
         # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
         if professional_page is not None:
             cards = []

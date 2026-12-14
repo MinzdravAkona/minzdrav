@@ -59,7 +59,7 @@
                 <li><a href="/news/">Новости</a></li>
                 <li><a href="/professional/"{% if request.path == "/professional/" or request.path == "/webinars/" or request.path == "/calendar/" %} class="is-current" aria-current="page"{% endif %}>Профессиональное развитие</a></li>
                 <li><a href="/teams/">Развитие команд</a></li>
-                <li><a href="/reserve/">Кадровый резерв</a></li>
+                <li><a href="/reserve/"{% if request.path == "/reserve/" %} class="is-current" aria-current="page"{% endif %}>Кадровый резерв</a></li>
                 <li><a href="/mentoring/"{% if request.path == "/mentoring/" %} class="is-current" aria-current="page"{% endif %}>Наставничество</a></li>
                 <li><a href="/contacts/">Контакты</a></li>
                 <li><a href="/vacancies/"{% if request.path == "/vacancies/" %} class="is-current" aria-current="page"{% endif %}>Вакансии</a></li>
@@ -138,7 +138,7 @@
             <li><a href="/news/">Новости</a></li>
             <li><a href="/professional/">Профессиональное развитие</a></li>
             <li><a href="/teams/">Развитие команд</a></li>
-            <li><a href="/reserve/">Кадровый резерв</a></li>
+            <li><a href="/reserve/"{% if request.path == "/reserve/" %} class="is-current" aria-current="page"{% endif %}>Кадровый резерв</a></li>
             <li><a href="/mentoring/">Наставничество</a></li>
             <li><a href="/contacts/">Контакты</a></li>
             <li><a href="/vacancies/">Вакансии</a></li>

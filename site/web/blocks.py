@@ -274,3 +274,18 @@ class ProfessionalCardBlock(blocks.StructBlock):
         template = "web/blocks/professional_card.html"
         icon = "placeholder"
         label = "Карточка раздела"
+
+
+class ReserveCardBlock(blocks.StructBlock):
+    """Карточка на странице «Кадровый резерв»."""
+
+    title = blocks.CharBlock(label="Заголовок")
+    description = blocks.CharBlock(label="Описание", required=False)
+    button_text = blocks.CharBlock(label="Текст кнопки", default="Подробнее", required=False)
+    page = blocks.PageChooserBlock(required=False, label="Внутренняя страница")
+    url = blocks.CharBlock(required=False, label="Внешняя ссылка")
+
+    class Meta:
+        template = "web/blocks/reserve_card.html"
+        icon = "grip"
+        label = "Карточка резерва"
