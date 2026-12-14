@@ -200,3 +200,11 @@
         justify-content: space-between;
     }
 }
+
+/* Подсветка найденных слов в поиске по вопросам (страница «Часто задаваемые вопросы») */
+.fmark {
+    background: #FFE58F;
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 3px;
+}
