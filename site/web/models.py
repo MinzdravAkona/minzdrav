@@ -959,3 +959,83 @@ class ReservePage(Page):
     class Meta:
         verbose_name = "Страница «Кадровый резерв»"
         verbose_name_plural = "Страницы «Кадровый резерв»"
+
+class FaqPage(Page):
+    """Страница «Часто задаваемые вопросы»."""
+
+    note = models.CharField(
+        "Подзаголовок под названием",
+        max_length=250,
+        blank=True,
+    )
+    search_label = models.CharField("Подпись поиска", max_length=60, default="Поиск", blank=True)
+    search_placeholder = models.CharField(
+        "Подсказка в поле поиска",
+        max_length=120,
+        default="Введите слово, например «отчёт»",
+        blank=True,
+    )
+    topics_heading = models.CharField(
+        "Заголовок «Выберите тему»",
+        max_length=120,
+        default="Выберите тему",
+        blank=True,
+    )
+    topic_all_label = models.CharField(
+        "Название вкладки «Все»",
+        max_length=40,
+        default="Все",
+        blank=True,
+    )
+    topics = StreamField(
+        [("topic", blocks.FaqTopicBlock())],
+        blank=True,
+        verbose_name="Темы и вопросы",
+    )
+    contacts_heading = models.CharField(
+        "Заголовок «Контакты»",
+        max_length=120,
+        default="Контакты",
+        blank=True,
+    )
+    contacts = StreamField(
+        [("contact", blocks.FaqContactBlock())],
+        blank=True,
+        verbose_name="Контакты",
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("search_label"),
+                FieldPanel("search_placeholder"),
+                FieldPanel("topics_heading"),
+                FieldPanel("topic_all_label"),
+            ],
+            heading="Поиск и заголовки",
+        ),
+        FieldPanel("topics"),
+        MultiFieldPanel(
+            [
+                FieldPanel("contacts_heading"),
+                FieldPanel("contacts"),
+            ],
+            heading="Блок «Контакты»",
+        ),
+    ]
+
+    template = "web/faq_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        trail = [ancestor for ancestor in self.get_ancestors() if ancestor.depth > 1]
+        professional = Page.objects.filter(slug="professional").first()
+        if professional is not None and professional not in trail:
+            trail.append(professional)
+        context["breadcrumbs"] = trail
+        return context
+
+    class Meta:
+        verbose_name = "Страница «Частые вопросы»"
+        verbose_name_plural = "Страницы «Частые вопросы»"

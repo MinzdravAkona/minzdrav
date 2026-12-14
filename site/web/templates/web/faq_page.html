@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static assets wagtailcore_tags %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% asset 'assets/css/webinars.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/faq.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="fpage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for crumb in breadcrumbs %}
+            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+            <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+        {% endfor %}
+    </nav>
+    <h1 class="wpage__title">{{ page.title }}</h1>
+</section>
+
+<section class="fblock">
+    {% if page.note %}<p class="fnote">{{ page.note }}</p>{% endif %}
+
+    <div class="fsearch">
+        <p class="fsearch__label">{{ page.search_label }}</p>
+        <div class="fsearch__box">
+            <input class="fsearch__inp" type="search" placeholder="{{ page.search_placeholder }}" aria-label="Поиск по вопросам">
+            <svg class="fsearch__ico" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="17" cy="16" r="10" stroke="#1B00B4" stroke-width="4"/><path d="M24.4 23.4 29.6 28.6" stroke="#1B00B4" stroke-width="4.6" stroke-linecap="round"/></svg>
+        </div>
+    </div>
+
+    <h2 class="fh2">{{ page.topics_heading }}</h2>
+
+    {% for block in page.topics %}
+        <div class="ftopic" data-acc id="{% if block.value.anchor %}{{ block.value.anchor }}{% else %}topic-{{ forloop.counter0 }}{% endif %}">
+            <button class="ftopic__head" type="button" aria-expanded="false" aria-controls="topic-body-{{ forloop.counter0 }}">
+                <span>{{ block.value.title }}</span>
+            </button>
+
+            <div class="ftopic__body" id="topic-body-{{ forloop.counter0 }}" hidden>
+                <div class="ftabs" role="tablist" aria-label="Темы вопросов">
+                    <button class="ftab" type="button" role="tab" aria-selected="true" data-topic="all"><span class="ftab__dot" aria-hidden="true"></span>{{ page.topic_all_label }}</button>
+                    {% for section in block.value.sections %}
+                        <button class="ftab" type="button" role="tab" aria-selected="false" data-topic="{{ forloop.counter0 }}"><span class="ftab__dot" aria-hidden="true"></span>{{ section.tab_label }}</button>
+                    {% endfor %}
+                </div>
+
+                <div class="fquests">
+                    {% for section in block.value.sections %}
+                        <section class="fsec" data-topic="{{ forloop.counter0 }}">
+                            <h3 class="fh3">{{ section.heading }}</h3>
+                            <ul class="fitems">
+                                {% for item in section.questions %}
+                                    <li>
+                                        <details class="fitem">
+                                            <summary class="fitem__q"><span>{{ item.question }}</span><span class="fitem__ico" aria-hidden="true"></span></summary>
+                                            <div class="fitem__a">
+                                                {{ item.answer|richtext }}
+                                                {% if item.documents %}
+                                                    <div class="fdocs">
+                                                        {% for doc in item.documents %}
+                                                            <a class="fdoc" href="{% if doc.url %}{{ doc.url }}{% else %}#{% endif %}">{{ doc.title }}</a>
+                                                        {% endfor %}
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                        </details>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endfor %}
+                </div>
+
+                {% if block.value.miss.label %}
+                    <div class="fmiss">
+                        <p class="fmiss__label">{{ block.value.miss.label }}</p>
+                        {% if block.value.miss.button_text %}
+                            <a class="fbtn" href="{% if block.value.miss.button_url %}{{ block.value.miss.button_url }}{% else %}#{% endif %}">{{ block.value.miss.button_text }}</a>
+                        {% endif %}
+                        {% if block.value.miss.phone %}
+                            <br>
+                            <a class="fmiss__tel" href="{% if block.value.miss.phone_href %}{{ block.value.miss.phone_href }}{% else %}#{% endif %}">{{ block.value.miss.phone }}</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</section>
+
+<section class="fblock">
+    <h2 class="fh2">{{ page.contacts_heading }}</h2>
+    <div class="fcontacts">
+        {% for block in page.contacts %}
+            <div>
+                <p class="fcontacts__t">{{ block.value.title }}</p>
+                <p class="fcontacts__l">
+                    {% for line in block.value.lines %}
+                        <span>{% if line.url %}<a href="{{ line.url }}">{{ line.text }}</a>{% else %}{{ line.text }}{% endif %}</span>
+                    {% endfor %}
+                </p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% asset 'assets/js/faq.js' %}"></script>
+{% endblock %}

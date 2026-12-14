@@ -15,6 +15,7 @@ from django.utils import timezone
 from wagtail.images import get_image_model
 from wagtail.models import Page, Site
 
+from web.faq_seed import FAQ_SEED
 from web.models import (
     FlexPage,
     HomePage,
@@ -26,6 +27,7 @@ from web.models import (
     VacancyIndexPage,
     CalendarEvent,
     CalendarPage,
+    FaqPage,
     Webinar,
     WebinarsPage,
 )
@@ -636,6 +638,73 @@ class Command(BaseCommand):
             )
             reserve_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Кадровый резерв»"))
+        # ---------- Часто задаваемые вопросы ----------
+        faq_page = FaqPage.objects.child_of(home).filter(slug="faq").first()
+        if faq_page is None:
+            topics = []
+            for topic in FAQ_SEED["topics"]:
+                tab_labels = {tab["value"]: tab["label"] for tab in topic["tabs"]}
+                sections = []
+                for section in topic["sections"]:
+                    sections.append(
+                        {
+                            "tab_label": tab_labels.get(section["topic"], section["heading"]),
+                            "heading": section["heading"],
+                            "questions": [
+                                {
+                                    "question": question["question"],
+                                    "answer": question["answer"],
+                                    "documents": [
+                                        {"title": doc["title"], "url": doc["url"]}
+                                        for doc in question["docs"]
+                                    ],
+                                }
+                                for question in section["questions"]
+                            ],
+                        }
+                    )
+                topics.append(
+                    {
+                        "type": "topic",
+                        "value": {
+                            "title": topic["title"],
+                            "anchor": topic["anchor"],
+                            "sections": sections,
+                            "miss": topic["miss"],
+                        },
+                    }
+                )
+
+            contacts = [
+                {
+                    "type": "contact",
+                    "value": {"title": item["title"], "lines": item["lines"]},
+                }
+                for item in FAQ_SEED["contacts"]
+            ]
+
+            faq_page = home.add_child(
+                instance=FaqPage(
+                    title="Часто задаваемые вопросы",
+                    slug="faq",
+                    note="Ответы на вопросы об аттестации и об обучении",
+                    search_label="Поиск",
+                    search_placeholder="Введите слово, например «отчёт»",
+                    topics_heading="Выберите тему",
+                    topic_all_label="Все",
+                    topics=topics,
+                    contacts_heading="Контакты",
+                    contacts=contacts,
+                )
+            )
+            faq_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Частые вопросы»"))
+        # кнопка «Частые вопросы» в календаре ведёт на страницу вопросов
+        if calendar_page is not None and faq_page is not None:
+            if not calendar_page.how_button_url or calendar_page.how_button_url == "#":
+                calendar_page.how_button_url = "/faq/"
+                calendar_page.save_revision().publish()
+                self.stdout.write(self.style.SUCCESS("кнопка «Частые вопросы» связана со страницей"))
         # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
         if professional_page is not None:
             cards = []

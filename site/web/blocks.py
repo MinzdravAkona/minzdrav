@@ -289,3 +289,90 @@ class ReserveCardBlock(blocks.StructBlock):
         template = "web/blocks/reserve_card.html"
         icon = "grip"
         label = "Карточка резерва"
+
+class FaqDocumentBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label="Название")
+    url = blocks.CharBlock(label="Ссылка", required=False)
+
+    class Meta:
+        icon = "doc-full"
+        label = "Документ"
+
+
+class FaqItemBlock(blocks.StructBlock):
+    question = blocks.CharBlock(label="Вопрос")
+    answer = blocks.RichTextBlock(
+        label="Ответ",
+        features=["bold", "italic", "link", "ol", "ul"],
+    )
+    documents = blocks.ListBlock(FaqDocumentBlock(), label="Документы", required=False)
+
+    class Meta:
+        icon = "help"
+        label = "Вопрос"
+
+
+class FaqSectionBlock(blocks.StructBlock):
+    tab_label = blocks.CharBlock(
+        label="Название вкладки",
+        help_text="Коротко, как на кнопке: «Документы», «Сроки», «Результат».",
+    )
+    heading = blocks.CharBlock(label="Заголовок раздела")
+    questions = blocks.ListBlock(FaqItemBlock(), label="Вопросы")
+
+    class Meta:
+        icon = "list-ul"
+        label = "Раздел"
+
+
+class FaqMissBlock(blocks.StructBlock):
+    label = blocks.CharBlock(label="Заголовок", default="Не нашли ответ?")
+    button_text = blocks.CharBlock(label="Текст кнопки", required=False)
+    button_url = blocks.CharBlock(
+        label="Ссылка кнопки",
+        required=False,
+        help_text="mailto:... или адрес страницы",
+    )
+    phone = blocks.CharBlock(label="Телефон", required=False)
+    phone_href = blocks.CharBlock(
+        label="Ссылка телефона",
+        required=False,
+        help_text="tel:+73432875736",
+    )
+
+    class Meta:
+        icon = "help"
+        label = "«Не нашли ответ?»"
+
+
+class FaqTopicBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label="Название темы")
+    anchor = blocks.CharBlock(
+        label="Якорь в адресе",
+        required=False,
+        help_text="Латиницей, без пробелов: attestaciya. Нужен для ссылки вида /faq/#attestaciya",
+    )
+    sections = blocks.ListBlock(FaqSectionBlock(), label="Разделы")
+    miss = FaqMissBlock(label="Блок «Не нашли ответ?»")
+
+    class Meta:
+        icon = "folder-open-1"
+        label = "Тема"
+
+
+class FaqContactLineBlock(blocks.StructBlock):
+    text = blocks.CharBlock(label="Текст")
+    url = blocks.CharBlock(label="Ссылка", required=False, help_text="mailto:..., tel:... или адрес страницы")
+
+    class Meta:
+        icon = "link"
+        label = "Строка"
+
+
+class FaqContactBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label="Заголовок")
+    lines = blocks.ListBlock(FaqContactLineBlock(), label="Строки")
+
+    class Meta:
+        icon = "user"
+        label = "Контакт"
