@@ -15,6 +15,7 @@ from django.utils import timezone
 from wagtail.images import get_image_model
 from wagtail.models import Page, Site
 
+from web.attestation_seed import ATTESTATION_SEED
 from web.faq_seed import FAQ_SEED
 from web.models import (
     FlexPage,
@@ -27,6 +28,7 @@ from web.models import (
     VacancyIndexPage,
     CalendarEvent,
     CalendarPage,
+    AttestationPage,
     FaqPage,
     Webinar,
     WebinarsPage,
@@ -705,6 +707,38 @@ class Command(BaseCommand):
                 calendar_page.how_button_url = "/faq/"
                 calendar_page.save_revision().publish()
                 self.stdout.write(self.style.SUCCESS("кнопка «Частые вопросы» связана со страницей"))
+        # ---------- Аттестация специалистов ----------
+        attestation_page = AttestationPage.objects.child_of(home).filter(slug="attestation").first()
+        if attestation_page is None:
+            source = ATTESTATION_SEED
+            attestation_page = home.add_child(
+                instance=AttestationPage(
+                    title=source["title"],
+                    slug="attestation",
+                    note=source["note"],
+                    top_buttons=[{"type": "button", "value": item} for item in source["top_buttons"]],
+                    info=[{"type": "row", "value": item} for item in source["info"]],
+                    steps=[{"type": "step", "value": item} for item in source["steps"]],
+                    categories=[{"type": "cat", "value": item} for item in source["categories"]],
+                    category_notes=[{"type": "note", "value": item} for item in source["category_notes"]],
+                    category_buttons=[
+                        {"type": "button", "value": item} for item in source["category_buttons"]
+                    ],
+                    facts=[{"type": "fact", "value": item} for item in source["facts"]],
+                    admission_cards=[
+                        {"type": "card", "value": item} for item in source["admission_cards"]
+                    ],
+                    admission_buttons=[
+                        {"type": "button", "value": item} for item in source["admission_buttons"]
+                    ],
+                    contacts=[{"type": "contact", "value": item} for item in source["contacts"]],
+                    contacts_button_text=source["contacts_button"]["text"],
+                    contacts_button_url=source["contacts_button"]["url"],
+                    wish_text=source["wish"],
+                )
+            )
+            attestation_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Аттестация специалистов»"))
         # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
         if professional_page is not None:
             cards = []
@@ -712,7 +746,12 @@ class Command(BaseCommand):
             for card in professional_page.cards:
                 value = card.value
                 url = value.get("url") or ""
-                target = {"Вебинары": "/webinars/", "Календарь мероприятий": "/calendar/"}
+                target = {
+                    "Вебинары": "/webinars/",
+                    "Календарь мероприятий": "/calendar/",
+                    "Аттестация": "/attestation/",
+                    "Часто задаваемые вопросы": "/faq/",
+                }
                 if value.get("title") in target and url in ("", "#") and not value.get("page"):
                     url = target[value["title"]]
                     changed = True

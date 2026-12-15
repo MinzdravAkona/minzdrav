@@ -1039,3 +1039,166 @@ class FaqPage(Page):
     class Meta:
         verbose_name = "Страница «Частые вопросы»"
         verbose_name_plural = "Страницы «Частые вопросы»"
+
+class AttestationPage(Page):
+    """Страница «Аттестация специалистов»."""
+
+    note = models.TextField(
+        "Текст плашки под названием",
+        blank=True,
+    )
+    top_buttons = StreamField(
+        [("button", blocks.AttestationButtonBlock())],
+        blank=True,
+        verbose_name="Кнопки под плашкой",
+    )
+    info = StreamField(
+        [("row", blocks.AttestationInfoBlock())],
+        blank=True,
+        verbose_name="Инфо-строки (кто, где, результат)",
+    )
+    steps_heading = models.CharField(
+        "Заголовок «Как пройти аттестацию»",
+        max_length=150,
+        default="Как пройти аттестацию",
+        blank=True,
+    )
+    steps = StreamField(
+        [("step", blocks.AttestationStepBlock())],
+        blank=True,
+        verbose_name="Шаги",
+    )
+    categories_heading = models.CharField(
+        "Заголовок «Категории и стаж»",
+        max_length=150,
+        default="Категории и стаж",
+        blank=True,
+    )
+    categories = StreamField(
+        [("cat", blocks.AttestationInfoBlock())],
+        blank=True,
+        verbose_name="Категории",
+    )
+    category_notes = StreamField(
+        [("note", wagtail_blocks.CharBlock(label="Примечание"))],
+        blank=True,
+        verbose_name="Примечания к категориям",
+    )
+    category_buttons = StreamField(
+        [("button", blocks.AttestationButtonBlock())],
+        blank=True,
+        verbose_name="Кнопки под категориями",
+    )
+    facts_heading = models.CharField(
+        "Заголовок «Важная информация»",
+        max_length=150,
+        default="Важная информация",
+        blank=True,
+    )
+    facts = StreamField(
+        [("fact", blocks.AttestationInfoBlock())],
+        blank=True,
+        verbose_name="Важная информация",
+    )
+    admission_heading = models.CharField(
+        "Заголовок «Приём документов»",
+        max_length=150,
+        default="Приём документов",
+        blank=True,
+    )
+    admission_cards = StreamField(
+        [("card", blocks.AttestationCardBlock())],
+        blank=True,
+        verbose_name="Где принимают документы",
+    )
+    admission_buttons = StreamField(
+        [("button", blocks.AttestationButtonBlock())],
+        blank=True,
+        verbose_name="Кнопки под приёмом документов",
+    )
+    contacts_heading = models.CharField(
+        "Заголовок «Контакты»",
+        max_length=150,
+        default="Контакты",
+        blank=True,
+    )
+    contacts = StreamField(
+        [("contact", blocks.FaqContactBlock())],
+        blank=True,
+        verbose_name="Контакты",
+    )
+    contacts_button_text = models.CharField(
+        "Текст кнопки под контактами",
+        max_length=100,
+        default="Написать секретарю",
+        blank=True,
+    )
+    contacts_button_url = models.CharField("Ссылка кнопки под контактами", max_length=300, blank=True)
+    wish_text = models.CharField(
+        "Пожелание внизу",
+        max_length=200,
+        default="Желаем успешного прохождения аттестации!",
+        blank=True,
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        FieldPanel("top_buttons"),
+        FieldPanel("info"),
+        MultiFieldPanel(
+            [
+                FieldPanel("steps_heading"),
+                FieldPanel("steps"),
+            ],
+            heading="Блок «Как пройти аттестацию»",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("categories_heading"),
+                FieldPanel("categories"),
+                FieldPanel("category_notes"),
+                FieldPanel("category_buttons"),
+            ],
+            heading="Блок «Категории и стаж»",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("facts_heading"),
+                FieldPanel("facts"),
+            ],
+            heading="Блок «Важная информация»",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("admission_heading"),
+                FieldPanel("admission_cards"),
+                FieldPanel("admission_buttons"),
+            ],
+            heading="Блок «Приём документов»",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("contacts_heading"),
+                FieldPanel("contacts"),
+                FieldPanel("contacts_button_text"),
+                FieldPanel("contacts_button_url"),
+                FieldPanel("wish_text"),
+            ],
+            heading="Блок «Контакты»",
+        ),
+    ]
+
+    template = "web/attestation_page.html"
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        trail = [ancestor for ancestor in self.get_ancestors() if ancestor.depth > 1]
+        professional = Page.objects.filter(slug="professional").first()
+        if professional is not None and professional not in trail:
+            trail.append(professional)
+        context["breadcrumbs"] = trail
+        return context
+
+    class Meta:
+        verbose_name = "Страница «Аттестация специалистов»"
+        verbose_name_plural = "Страницы «Аттестация специалистов»"

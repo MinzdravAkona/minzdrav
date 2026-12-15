@@ -1,0 +1,811 @@
+/* =========================================================
+   Страница «Аттестация специалистов»
+   ========================================================= */
+
+.apage,
+.ablock { padding-inline: max(var(--pad), calc((100% - var(--container)) / 2)); }
+
+.apage { padding-top: clamp(14px, 2.4vw - 2px, 34px); }
+
+/* ---------- голубая плашка под H1 ---------- */
+.anote {
+  width: min(874px, 100%);
+  margin-top: clamp(20px, 3vw + 8px, 47px);
+  padding: clamp(16px, 1.5vw + 8px, 26px) clamp(18px, 1.6vw + 10px, 30px);
+  border-radius: var(--r);
+  background: #C8E9FE;
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: clamp(13px, 0.55vw + 11px, 19px);
+  line-height: 1.4;
+  color: var(--body);
+}
+
+/* ---------- ряд кнопок ---------- */
+.arow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.4vw + 4px, 24px);
+  margin-top: clamp(14px, 1.6vw + 6px, 24px);
+}
+
+.abtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(48px, 3.4vw + 30px, 74px);
+  padding: 0 clamp(20px, 2vw + 10px, 34px);
+  border: 0;
+  border-radius: var(--r);
+  background: #C8E9FE;
+  color: #000;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(12px, 0.5vw + 10px, 18px);
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.abtn:hover,
+.abtn.is-hover { background: var(--accent); color: #C8E9FE; }
+.abtn:active { background: #ACB3FF; color: var(--ink); }
+
+.abtn--wide { width: 100%; min-height: clamp(84px, 8.4vw + 34px, 149px); font-size: clamp(16px, 1.1vw + 13px, 32px); }
+.abtn--sm { min-height: clamp(40px, 2.2vw + 26px, 52px); padding: 0 clamp(16px, 1.4vw + 10px, 26px); font-size: clamp(11px, 0.4vw + 10px, 15px); }
+
+/* ---------- инфо-блоки «кто проводит» ---------- */
+.ainfo { margin-top: clamp(22px, 2.6vw + 10px, 44px); }
+
+.ainfo__row + .ainfo__row { margin-top: clamp(18px, 2vw + 8px, 34px); }
+
+.ainfo__t {
+  margin: 0 0 clamp(6px, 0.6vw + 4px, 12px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.5vw + 11px, 18px);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ainfo__d {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.4vw + 11px, 17px);
+  line-height: 1.45;
+  color: var(--body);
+}
+
+/* ---------- заголовки секций ---------- */
+.ah2 {
+  margin: clamp(28px, 3.2vw + 12px, 64px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.6vw + 16px, 40px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- шаги ---------- */
+.asteps { margin: clamp(18px, 2vw + 8px, 36px) 0 0; padding: 0; list-style: none; }
+
+.astep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(18px, 3.2vw, 48px);
+  align-items: start;
+}
+
+.astep + .astep { margin-top: clamp(18px, 2.2vw + 8px, 38px); }
+
+.astep__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 2vw + 18px, 46px);
+  line-height: 1;
+  color: var(--ink);
+  width: clamp(46px, 4.6vw, 88px);
+}
+
+.astep__t {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(14px, 0.6vw + 11px, 20px);
+  color: var(--ink);
+}
+
+.astep__d {
+  margin: clamp(8px, 0.8vw + 4px, 14px) 0 0;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.4vw + 11px, 17px);
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.astep__btn { margin-top: clamp(12px, 1.2vw + 6px, 20px); }
+
+.astep__link {
+  display: inline-block;
+  margin-top: clamp(8px, 0.8vw + 4px, 14px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.4vw + 11px, 17px);
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.astep__link:hover { color: var(--accent); }
+
+/* ---------- карточки категорий ---------- */
+.acats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.4vw, 24px);
+  margin-top: clamp(18px, 2vw + 8px, 36px);
+  padding: 0;
+  list-style: none;
+}
+
+.acat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(140px, 13vw, 190px);
+  padding: clamp(16px, 1.3vw + 10px, 26px);
+  border-radius: var(--r);
+  background: #2F63FF;
+  color: #fff;
+}
+
+.acat__t {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(14px, 0.6vw + 11px, 20px);
+  text-transform: uppercase;
+}
+
+.acat__d {
+  margin: clamp(14px, 1.6vw + 6px, 28px) 0 0;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.4vw + 11px, 18px);
+  line-height: 1.4;
+}
+
+/* ---------- заметки с восклицательным знаком ---------- */
+.anotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vw, 30px);
+  margin-top: clamp(16px, 1.8vw + 6px, 30px);
+}
+
+.anote-i {
+  display: flex;
+  gap: clamp(10px, 1vw + 4px, 18px);
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.4vw + 10px, 16px);
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.anote-i__ico {
+  flex: 0 0 auto;
+  width: clamp(16px, 1.2vw + 8px, 24px);
+  height: clamp(18px, 1.4vw + 9px, 28px);
+  color: var(--ink);
+}
+
+/* ---------- блоки-кнопки во всю ширину ---------- */
+.apanels { margin-top: clamp(20px, 2.4vw + 8px, 42px); display: flex; flex-direction: column; gap: clamp(12px, 1.4vw + 6px, 24px); }
+
+/* ---------- важная информация ---------- */
+.afacts { margin: clamp(18px, 2vw + 8px, 32px) 0 0; padding: 0; list-style: none; }
+
+.afact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(18px, 3.2vw, 48px);
+  align-items: start;
+}
+
+.afact + .afact { margin-top: clamp(14px, 1.6vw + 6px, 28px); }
+
+.afact__n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 1.7vw + 15px, 40px);
+  line-height: 1;
+  color: var(--ink);
+  width: clamp(40px, 4vw, 76px);
+}
+
+.afact__t {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(14px, 0.6vw + 11px, 20px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.afact__d {
+  margin: clamp(4px, 0.5vw, 10px) 0 0;
+  font-family: var(--font-base);
+  font-size: clamp(13px, 0.4vw + 11px, 17px);
+  line-height: 1.45;
+  color: var(--body);
+}
+
+/* ---------- карточки приёма документов ---------- */
+.acards2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.6vw, 26px);
+  margin-top: clamp(18px, 2vw + 8px, 32px);
+  padding: 0;
+  list-style: none;
+}
+
+.acard {
+  padding: clamp(16px, 1.4vw + 10px, 28px);
+  border-radius: var(--r);
+  background: #06C9F5;
+  color: #fff;
+}
+
+.acard__t {
+  margin: 0 0 clamp(10px, 1vw + 4px, 18px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.5vw + 10px, 18px);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.acard__d {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.4vw + 10px, 16px);
+  line-height: 1.5;
+}
+
+/* ---------- контакты ---------- */
+.acontacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 46px) clamp(24px, 4vw, 60px);
+  margin-top: clamp(18px, 2vw + 8px, 34px);
+}
+
+.acontacts__t {
+  margin: 0 0 clamp(10px, 1vw + 4px, 18px);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(13px, 0.5vw + 11px, 18px);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.acontacts__l {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: clamp(12px, 0.4vw + 10px, 16px);
+  line-height: 1.7;
+  color: var(--body);
+}
+
+.acontacts__l span { display: block; }
+
+.acontacts__l span + span { margin-top: 6px; }
+
+.acontacts__l a { color: inherit; text-decoration: none; }
+.acontacts__l a:hover { color: var(--accent); }
+
+.acontacts__btn { margin-top: clamp(18px, 2vw + 8px, 36px); }
+
+/* ---------- финальная фраза ---------- */
+.awish {
+  margin: clamp(30px, 3.4vw + 12px, 66px) auto 0;
+  max-width: 1000px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.5vw + 14px, 36px);
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  color: #8F93E2;
+}
+
+footer.footer { margin-top: clamp(28px, 3.2vw + 12px, 64px); }
+
+/* =========================================================
+   Планшет
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .acats { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* =========================================================
+   Телефон
+   ========================================================= */
+@media (max-width: 767px) {
+  .anote { width: 100%; margin-top: 20px; padding: 14px 18px; font-size: 12px; }
+  .arow { gap: 10px; }
+  .abtn { min-height: 48px; padding: 0 22px; font-size: 12px; }
+
+  .ainfo { margin-top: 26px; }
+  .ainfo__t { font-size: 13px; }
+  .ainfo__d { font-size: 12px; }
+
+  .ah2 { margin-top: 28px; font-size: 20px; }
+
+  .asteps { margin-top: 18px; }
+  .astep { column-gap: 16px; }
+  .astep + .astep { margin-top: 20px; }
+  .astep__n { width: 40px; font-size: 26px; }
+  .astep__t { font-size: 13px; }
+  .astep__d { font-size: 12px; }
+  .astep__btn { margin-top: 10px; }
+
+  .acats { grid-template-columns: 1fr; margin-top: 18px; gap: 10px; }
+  .acat { min-height: 0; padding: 18px; }
+  .acat__t { font-size: 14px; }
+  .acat__d { font-size: 13px; margin-top: 16px; }
+
+  .anotes { grid-template-columns: 1fr; }
+  .anote-i { font-size: 12px; }
+
+  .apanels { margin-top: 20px; gap: 12px; }
+  .abtn--wide { min-height: 84px; font-size: 18px; }
+
+  .afacts { margin-top: 16px; }
+  .afact { column-gap: 16px; }
+  .afact + .afact { margin-top: 18px; }
+  .afact__n { width: 34px; font-size: 22px; }
+  .afact__t { font-size: 13px; }
+  .afact__d { font-size: 12px; }
+
+  .acards2 { grid-template-columns: 1fr; }
+  .acard { padding: 18px; }
+  .acard__t { font-size: 13px; }
+  .acard__d { font-size: 12px; }
+
+  .acontacts { grid-template-columns: 1fr; margin-top: 16px; gap: 22px; }
+  .acontacts__t { font-size: 13px; }
+  .acontacts__l { font-size: 12px; }
+
+  .awish { margin-top: 30px; font-size: 18px; }
+}
+
+/* десктоп: плашка — 24 medium, кнопки — чёрный текст */
+@media (min-width: 1200px) {
+  /* инфо-блоки: заголовок 24 bold, текст 24 medium */
+  .ainfo__t { font-size: 24px; font-weight: 700; }
+  .ainfo__d { font-size: 24px; font-weight: 500; }
+
+  .anote {
+    margin-top: 47px;
+    padding: 22px 30px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .abtn { color: #000; }
+}
+
+/* десктоп: типографика раздела «Как пройти аттестацию» и заголовков секций */
+@media (min-width: 1200px) {
+  .ah2 { font-size: 48px; }
+
+  .astep__n { font-size: 48px; color: #0432AC; }
+  .astep__t { font-size: 24px; font-weight: 700; color: #0E005D; }
+  .astep__d { font-size: 24px; font-weight: 500; line-height: 1.35; }
+
+  .astep .abtn {
+    min-height: 74px;
+    padding: 0 40px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .astep__link { font-size: 24px; }
+}
+
+/* переносы строк — только на десктопе, как в макете */
+.br-d { display: none; }
+
+@media (min-width: 601px) {
+  .br-d { display: inline; }
+}
+
+@media (min-width: 1200px) {
+  .br-d { display: inline; }
+
+  /* переносы заданы в разметке, ширина колонок свободная */
+  .ainfo__d { max-width: none; }
+  .astep > div { max-width: none; }
+
+  /* интервалы между блоками как в макете */
+  .ainfo { margin-top: 78px; }
+  .ainfo__t { margin-bottom: 30px; }
+  .ainfo__row + .ainfo__row { margin-top: 36px; }
+  .ainfo__d { line-height: 1.45; }
+  .ah2 { margin-top: 76px; }
+  .asteps { margin-top: 82px; }
+  .astep__d { margin-top: 14px; }
+  .astep__btn { margin-top: 12px; }
+  .astep + .astep { margin-top: 26px; }
+}
+
+/* десктоп: синие карточки категорий 387 x 194,94 */
+@media (min-width: 1200px) {
+  .acats {
+    grid-template-columns: repeat(3, 387px);
+    justify-content: space-between;
+  }
+
+  .acat {
+    width: 387px;
+    height: 194.94px;
+    min-height: 194.94px;
+  }
+
+  .acat__t { font-size: 24px; }
+  .acat__d { font-size: 24px; line-height: 1.3; }
+
+  /* восклицательный знак — текст 48 bold MTS Wide */
+  .anote-i__ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+}
+
+/* десктоп: интервалы блока «Категории и стаж» по макету */
+@media (min-width: 1200px) {
+  .acats { margin-top: 50px; }
+  .anotes { margin-top: 52px; }
+  .anotes + .apanels { margin-top: 100px; }
+  .acards2 + .apanels { margin-top: 43px; }
+}
+
+/* десктоп: «!» — текст 24 medium, панели #0E005D, интервалы по макету */
+@media (min-width: 1200px) {
+  .anote-i { font-size: 24px; font-weight: 500; line-height: 1.35; }
+
+  .abtn--wide { color: #0E005D; }
+
+  .apanels { gap: 43px; }
+
+  .afacts { margin-top: 64px; }
+  .afact { column-gap: 48px; }
+  .afact + .afact { margin-top: 40px; }
+  .afact__n { font-size: 48px; width: 88px; }
+  .afact__t { font-size: 24px; }
+  .afact__d { font-size: 24px; font-weight: 500; }
+}
+
+/* десктоп: цифры «Важной информации» — синие, бирюзовые плашки 588,63 x 295,93 */
+@media (min-width: 1200px) {
+  .afact__n { color: #0432AC; }
+
+  .acards2 {
+    grid-template-columns: repeat(2, 588.63px);
+    justify-content: space-between;
+  }
+
+  .acard {
+    width: 588.63px;
+    height: 295.93px;
+  }
+}
+
+/* десктоп: текст фактов ограничен по ширине, как в макете */
+@media (min-width: 1200px) {
+  .afact > div { max-width: none; }
+  .afact__d { max-width: 585px; }
+  .afact__d { margin-top: 18px; }
+  .afact + .afact { margin-top: 34px; }
+  .afacts { margin-top: 72px; }
+}
+
+/* десктоп: бирюзовые плашки — типографика и переносы как в макете */
+@media (min-width: 1200px) {
+  .acard { padding: 28px 20px; }
+  .acard__t {
+    margin: 0 0 34px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .acard__d {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+}
+
+/* десктоп: контакты — заголовки 24 bold, текст 24 regular, шаг строк и блоков по макету */
+@media (min-width: 1200px) {
+  .acontacts {
+    margin-top: 58px;
+    column-gap: 60px;
+    row-gap: 60px;
+  }
+
+  .acontacts__t {
+    margin-bottom: 40px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .acontacts__l {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .acontacts__l span { display: block; }
+  .acontacts__l span + span { margin-top: 30px; }
+
+  .awish { color: rgba(14, 0, 93, 0.7); }
+}
+
+/* десктоп: цифра и текст ближе — колонка номера 76, зазор 28 (итого 104, как в макете) */
+@media (min-width: 1200px) {
+  .astep,
+  .afact { column-gap: 28px; }
+
+  .astep__n,
+  .afact__n { width: 76px; }
+}
+
+/* =========================================================
+   Бургер / планшет (768–1199): размеры из планшетного макета
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  /* плашка 525,25 x 106 */
+  .anote {
+    width: 525.25px;
+    height: 106px;
+    min-height: 106px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* кнопки 283 и 328, высота 54,8, шрифт 17,28 bold */
+  .arow { gap: 24px; }
+
+  .abtn {
+    min-height: 54.8px;
+    height: 54.8px;
+    font-size: 17.28px;
+    font-weight: 700;
+  }
+
+  .arow .abtn { padding: 0; }
+
+  .arow .abtn:nth-child(1) { width: 283px; }
+  .arow .abtn:nth-child(2) { width: 328px; }
+
+  /* блоки «кто проводит» и т.д. — в два столбца */
+  .ainfo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 24px;
+  }
+
+  .ainfo__row + .ainfo__row { margin-top: 0; }
+
+  /* цифры шагов синие, текст переносится как в планшетном макете */
+  .astep__n { color: #0432AC; }
+  .astep__d { max-width: 250px; }
+}
+
+/* =========================================================
+   Бургер / планшет: «Категории и стаж» — 2 карточки в ряд,
+   третья и заметки рядом, кнопки на всю ширину
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .apage,
+  .ablock { padding-inline: 30px; }
+
+  .acats-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 33px 26px;
+    margin-top: 18px;
+    align-items: start;
+  }
+
+  .acats { display: contents; }
+
+  .acat {
+    width: auto;
+    height: 216px;
+    min-height: 216px;
+  }
+
+  .anotes {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: 0;
+  }
+
+  .apanels { gap: 40px; }
+
+  .abtn--wide {
+    width: 100%;
+    height: 150px;
+    min-height: 150px;
+  }
+}
+
+/* планшет: размеры текста в блоке «Категории и стаж» */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .acat__t { font-size: 24px; font-weight: 700; }
+  .acat__d { font-size: 24px; font-weight: 400; }
+
+  .anote-i__ico {
+    font-family: var(--font-display);
+    font-size: 42.73px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .anote-i > span:last-child {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .abtn--wide {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0E005D;
+  }
+}
+
+/* планшет: «!» синий, заметки растянуты по высоте карточки, кнопки MTS Wide */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .anote-i__ico { color: #0432AC; }
+
+  .anotes {
+    align-self: stretch;
+    justify-content: space-between;
+    height: auto;
+    gap: 0;
+  }
+
+  .abtn--wide { font-family: var(--font-display); }
+}
+
+/* планшет: «Важная информация» и «Приём документов» — размеры из планшетного макета */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .ah2 { font-size: 40px; }
+
+  .afacts { margin-top: 28px; }
+  .afact { column-gap: 30px; }
+  .afact + .afact { margin-top: 30px; }
+  .afact__n { font-size: 48px; width: 60px; color: #0432AC; }
+  .afact__t { font-size: 17px; }
+  .afact__d { font-size: 17px; font-weight: 400; line-height: 1.45; max-width: 585px; }
+
+  /* приём документов — две плашки в строку */
+  .acards2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .acard {
+    width: auto;
+    height: 172px;
+    min-height: 172px;
+    padding: 14px 12px;
+  }
+
+  .acard__t { font-size: 17px; line-height: 1.25; margin-bottom: 16px; }
+  .acard__d { font-size: 14px; line-height: 1.45; }
+}
+
+/* планшет: «Как пройти аттестацию» и «Важная информация» — общая логика */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .ah2 { font-size: 32px; }
+
+  .astep__n,
+  .afact__n {
+    font-size: 42.73px;
+    font-weight: 700;
+    color: #0432AC;
+  }
+
+  .astep__t,
+  .afact__t {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .astep__d,
+  .afact__d {
+    font-size: 15px;
+    font-weight: 500;
+    max-width: 232px;
+  }
+}
+
+/* планшет: колонка номера шире, чтобы цифры не слипались с подзаголовком */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .astep,
+  .afact { column-gap: 22px; }
+
+  .astep__n,
+  .afact__n { width: 68px; }
+}
+
+/* планшет: воздух в бирюзовых плашках, контакты в 2 столбца, кнопка по центру, финальная фраза 48 */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .acard { padding: 22px 20px; height: auto; min-height: 172px; }
+
+  .acontacts { grid-template-columns: 1fr 1fr; }
+
+  .acontacts__btn { display: flex; justify-content: center; }
+
+  .awish { font-size: 48px; font-weight: 700; }
+}
+
+/* планшет: увеличенные интервалы над и под заголовками секций */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .ah2 { margin-top: 50px; }
+
+  .asteps,
+  .acats-wrap,
+  .afacts,
+  .acards2,
+  .acontacts { margin-top: 46px; }
+
+  .awish { color: rgba(14, 0, 93, 0.7); }
+}
+
+/* телефон: кнопки по центру, финальная фраза 15 bold */
+@media (max-width: 600px) {
+  .arow { justify-content: center; }
+
+  .awish { font-size: 15px; font-weight: 700; }
+}
+
+/* телефон: «!» 42,73 bold синий, кнопка «Написать секретарю» по центру */
+@media (max-width: 600px) {
+  .anote-i__ico {
+    font-family: var(--font-display);
+    font-size: 42.73px;
+    font-weight: 700;
+    line-height: 1;
+    color: #0432AC;
+  }
+
+  .acontacts__btn { display: flex; justify-content: center; }
+}
+
+/* десктоп: голубые кнопки — размеры и расположение из макета */
+@media (min-width: 1200px) {
+  .arow { gap: 32px; }
+  .arow .abtn:nth-child(1) { width: 391px; }
+  .arow .abtn:nth-child(2) { width: 454px; }
+
+  .astep:nth-child(1) .abtn { width: 421px; }
+  .astep:nth-child(2) .abtn { width: 454px; }
+}

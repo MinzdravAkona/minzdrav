@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static assets text_extras %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% asset 'assets/css/webinars.css' %}">
+    <link rel="stylesheet" href="{% asset 'assets/css/attestation.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="apage">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+        {% for crumb in breadcrumbs %}
+            <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+            <img class="crumbs__sep" src="{% static 'assets/img/mentoring/crumb.webp' %}" alt="" width="20" height="23">
+        {% endfor %}
+    </nav>
+    <h1 class="wpage__title">{{ page.title }}</h1>
+</section>
+
+<section class="ablock">
+    {% if page.note %}<p class="anote">{{ page.note|linebreaksbr_d }}</p>{% endif %}
+    {% if page.top_buttons %}
+        <div class="arow">
+            {% for button in page.top_buttons %}
+                <a class="abtn" href="{% if button.value.url %}{{ button.value.url }}{% else %}#{% endif %}">{{ button.value.text }}</a>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+
+{% if page.info %}
+    <section class="ablock">
+        <div class="ainfo">
+            {% for row in page.info %}
+                <div class="ainfo__row">
+                    <p class="ainfo__t">{{ row.value.title }}</p>
+                    <p class="ainfo__d">{{ row.value.text|linebreaksbr_d }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+{% if page.steps %}
+    <section class="ablock">
+        <h2 class="ah2">{{ page.steps_heading }}</h2>
+        <ul class="asteps">
+            {% for step in page.steps %}
+                <li class="astep">
+                    <span class="astep__n">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <div>
+                        <p class="astep__t">{{ step.value.title }}</p>
+                        <p class="astep__d">{{ step.value.text|linebreaksbr_d }}</p>
+                        {% if step.value.button_text %}
+                            <a class="abtn abtn--sm astep__btn" href="{% if step.value.button_url %}{{ step.value.button_url }}{% else %}#{% endif %}">{{ step.value.button_text }}</a>
+                        {% endif %}
+                        {% if step.value.link_text %}
+                            <a class="astep__link" href="{% if step.value.link_url %}{{ step.value.link_url }}{% else %}#{% endif %}">{{ step.value.link_text }}</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+{% if page.categories %}
+    <section class="ablock">
+        <h2 class="ah2">{{ page.categories_heading }}</h2>
+        <div class="acats-wrap">
+            <ul class="acats">
+                {% for category in page.categories %}
+                    <li class="acat">
+                        <h3 class="acat__t">{{ category.value.title }}</h3>
+                        <p class="acat__d">{{ category.value.text|linebreaksbr_d }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if page.category_notes %}
+                <div class="anotes">
+                    {% for note in page.category_notes %}
+                        <p class="anote-i"><span class="anote-i__ico" aria-hidden="true">!</span><span>{{ note }}</span></p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        {% if page.category_buttons %}
+            <div class="apanels">
+                {% for button in page.category_buttons %}
+                    <a class="abtn abtn--wide" href="{% if button.value.url %}{{ button.value.url }}{% else %}#{% endif %}">{{ button.value.text }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+{% endif %}
+
+{% if page.facts %}
+    <section class="ablock">
+        <h2 class="ah2">{{ page.facts_heading }}</h2>
+        <ul class="afacts">
+            {% for fact in page.facts %}
+                <li class="afact">
+                    <span class="afact__n">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <div>
+                        <p class="afact__t">{{ fact.value.title }}</p>
+                        <p class="afact__d">{{ fact.value.text|linebreaksbr_d }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}
+
+{% if page.admission_cards %}
+    <section class="ablock">
+        <h2 class="ah2">{{ page.admission_heading }}</h2>
+        <ul class="acards2">
+            {% for card in page.admission_cards %}
+                <li class="acard">
+                    <h3 class="acard__t">{{ card.value.title|linebreaksbr_d }}</h3>
+                    <p class="acard__d">{{ card.value.address|linebreaksbr_d }}<br>{{ card.value.hours|linebreaksbr_d }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if page.admission_buttons %}
+            <div class="apanels">
+                {% for button in page.admission_buttons %}
+                    <a class="abtn abtn--wide" href="{% if button.value.url %}{{ button.value.url }}{% else %}#{% endif %}">{{ button.value.text }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+{% endif %}
+
+{% if page.contacts %}
+    <section class="ablock">
+        <h2 class="ah2">{{ page.contacts_heading }}</h2>
+        <div class="acontacts">
+            {% for contact in page.contacts %}
+                <div>
+                    <p class="acontacts__t">{{ contact.value.title }}</p>
+                    <p class="acontacts__l">
+                        {% for line in contact.value.lines %}
+                            <span>{% if line.url %}<a href="{{ line.url }}">{{ line.text }}</a>{% else %}{{ line.text }}{% endif %}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+        {% if page.contacts_button_text %}
+            <div class="acontacts__btn">
+                <a class="abtn" href="{% if page.contacts_button_url %}{{ page.contacts_button_url }}{% else %}#{% endif %}">{{ page.contacts_button_text }}</a>
+            </div>
+        {% endif %}
+        {% if page.wish_text %}<p class="awish">{{ page.wish_text }}</p>{% endif %}
+    </section>
+{% endif %}
+{% endblock %}

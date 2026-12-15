@@ -1,4 +1,4 @@
-"""Библиотека блоков StreamField.
+﻿"""Библиотека блоков StreamField.
 
 Каждый блок — отдельный StructBlock с собственным шаблоном, как требует ТЗ:
 редактор комбинирует блоки и меняет их порядок в админке.
@@ -376,3 +376,43 @@ class FaqContactBlock(blocks.StructBlock):
     class Meta:
         icon = "user"
         label = "Контакт"
+
+class AttestationButtonBlock(blocks.StructBlock):
+    text = blocks.CharBlock(label="Текст кнопки")
+    url = blocks.CharBlock(label="Ссылка", required=False)
+
+    class Meta:
+        icon = "link"
+        label = "Кнопка"
+
+
+class AttestationInfoBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label="Заголовок")
+    text = blocks.TextBlock(label="Текст", help_text="Перенос строки — для широких экранов.")
+
+    class Meta:
+        icon = "doc-full"
+        label = "Строка"
+
+
+class AttestationStepBlock(blocks.StructBlock):
+    title = blocks.CharBlock(label="Название шага")
+    text = blocks.TextBlock(label="Описание", help_text="Перенос строки — для широких экранов.")
+    button_text = blocks.CharBlock(label="Текст кнопки", required=False)
+    button_url = blocks.CharBlock(label="Ссылка кнопки", required=False)
+    link_text = blocks.CharBlock(label="Текст ссылки", required=False)
+    link_url = blocks.CharBlock(label="Ссылка", required=False, help_text="mailto:... или адрес страницы")
+
+    class Meta:
+        icon = "list-ol"
+        label = "Шаг"
+
+
+class AttestationCardBlock(blocks.StructBlock):
+    title = blocks.TextBlock(label="Заголовок", help_text="Перенос строки — для широких экранов.")
+    address = blocks.TextBlock(label="Адрес", help_text="Перенос строки — для широких экранов.")
+    hours = blocks.TextBlock(label="График приёма", help_text="Перенос строки — для широких экранов.")
+
+    class Meta:
+        icon = "doc-full"
+        label = "Карточка приёма"
