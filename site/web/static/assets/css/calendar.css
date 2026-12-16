@@ -574,7 +574,8 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 /* телефон: синий блок «Ближайшего» — выше, текст распределён по высоте */
 @media (max-width: 600px) {
   .cnext .ccard {
-    min-height: 240px;
+    height: 200px;
+    min-height: 200px;
     padding: 20px;
   }
 
@@ -588,4 +589,9 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     font-size: 14.23px !important;
     font-weight: 700 !important;
   }
+}
+
+/* телефон: фото под «Ближайшим» — той же высоты, что и синий блок (230,29) */
+@media (max-width: 600px) {
+  .cnext__media img { aspect-ratio: 350 / 200; }
 }

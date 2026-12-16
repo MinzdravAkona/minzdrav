@@ -581,7 +581,7 @@ class Command(BaseCommand):
                     event_type=etype,
                     audience=audience,
                 )
-                if index == 0 and nearest_image:
+                if index < 5 and nearest_image:
                     event.image = nearest_image
                 if index < 5:
                     event.registration_url = demo_url

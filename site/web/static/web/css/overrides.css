@@ -13,19 +13,6 @@
     overflow: hidden;
 }
 
-.contacts .ic {
-    width: 38px;
-    height: 38px;
-    object-fit: contain;
-    flex: 0 0 auto;
-}
-
-.contacts li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-
 /* Скрытие через атрибут hidden должно работать даже у элементов
    с собственным display (flex/grid) — иначе фильтры и пагинация не работают. */
 [hidden] {
