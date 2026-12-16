@@ -283,10 +283,11 @@ button, input { font: inherit; color: inherit; }
   background: var(--accent-2);
   transition: transform .25s var(--ease), opacity .2s var(--ease);
 }
-/* Крестик: сдвиг равен расстоянию между центрами линий (2px линия + 2px зазор) */
-.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+/* Крестик: классический X — короче и тоньше линий бургера */
+.burger[aria-expanded="true"] span { width: 26px; height: 3px; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
 /* Телефон: меню — выезжающая справа панель под голубой полосой с бургером */
 .navs {
