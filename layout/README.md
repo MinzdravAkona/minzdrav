@@ -136,6 +136,35 @@ Search Active Mobile из кита). Сворачивается по Esc или 
 При скролле появляется мягкая тень. Переход по якорям учитывает высоту шапки,
 поэтому заголовки не уезжают под неё.
 
+## Общие блоки: шапка, меню, крошки с H1, подвал
+
+Эталон — index.html. Шапка, меню и подвал на всех страницах одинаковые, отличаются
+только ссылки (с внутренних страниц — на index.html#… и на реальные разделы).
+
+| Блок | Где | Как поддерживать |
+|---|---|---|
+| Шапка: логотип, соцсети, поиск, бургер | `<header class="top">` в index.html | правим главную → `python tools/sync_layout.py` |
+| Меню (две полосы) | внутри `<header>` | то же |
+| Хлебные крошки + H1 | `<section class="container ppage">` | на каждой странице свой текст, разметка одна |
+| Подвал | `<footer class="footer">` в index.html | правим главную → `python tools/sync_layout.py` |
+
+`tools/sync_layout.py` копирует шапку и подвал из главной во все страницы, переписывает
+ссылки (`#news` → `index.html#news`), ставит в меню реальные страницы
+(`professional.html`, `webinars.html`, `calendar.html`, `reserve.html`, `mentoring.html`, `faq.html`,
+`attestation.html`) и помечает текущий пункт `is-current`.
+
+### Новая страница
+
+```bash
+python tools/make_page.py --name docs --title "Документы" --h1 "Документы" ^
+    --css docs.css --content content.html ^
+    --crumb "Профессиональное развитие|professional.html"
+```
+
+Шапку, крошки, H1 и подвал генератор берёт из `index.html` и `tools/page_template.html`,
+поэтому новая страница сразу в общем стиле. После правок главной — снова
+`python tools/sync_layout.py`.
+
 ## Файлы
 
 ```
@@ -146,6 +175,9 @@ assets/img/*.webp          изображения (из макета и Янде
 tools/figma_dump.py        разбор JSON Figma в читаемое дерево
 tools/prepare_assets.py    ресайз и webp
 tools/shoot.py             скриншоты в .shots/ на 5 ширинах
+tools/sync_layout.py       шапка и подвал из главной во все страницы
+tools/make_page.py         новая страница в общем стиле
+tools/page_template.html   шаблон новой страницы
 tools/deploy.ps1           tar → SFTP → распаковка → nginx
 ```
 

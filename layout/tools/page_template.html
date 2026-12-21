@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Шаблон новой страницы. Шапку, меню, хлебные крошки с H1 и подвал
+     не пишем руками — их подставляет tools/make_page.py из index.html. -->
+<title>{{TITLE}} — РКЦЗ СО</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#C8EAFF">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221f">
+<link rel="stylesheet" href="assets/css/{{PAGE_CSS}}">
+</head>
+<body>
+
+{{HEADER}}
+
+<main id="main">
+
+<!-- ================= ЗАГОЛОВОК СТРАНИЦЫ ================= -->
+<section class="container ppage">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a>
+    <img class="crumbs__sep" src="assets/img/mentoring/crumb.webp" alt="" width="20" height="23">
+    <a class="crumbs__current" href="{{CRUMB_HREF}}">{{CRUMB_TITLE}}</a>
+    <img class="crumbs__sep" src="assets/img/mentoring/crumb.webp" alt="" width="20" height="23">
+  </nav>
+  <h1 class="ppage__title">{{H1}}</h1>
+</section>
+
+<!-- ================= КОНТЕНТ СТРАНИЦЫ ================= -->
+{{CONTENT}}
+
+</main>
+
+{{FOOTER}}
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
