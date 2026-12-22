@@ -1,5 +1,5 @@
-{% extends "base.html" %}
-{% load static assets wagtailcore_tags %}
+﻿{% extends "base.html" %}
+{% load static assets wagtailcore_tags text_extras %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% asset 'assets/css/vacancies.css' %}">
@@ -27,6 +27,7 @@
             {% endfor %}
         </ul>
     {% endif %}
+    {% if resume_link %}<p class="vresume"><a href="{{ resume_link.url }}">{{ resume_link.text }}</a></p>{% endif %}
 </section>
 
 {% if vacancies %}
@@ -45,7 +46,7 @@
         <h2 class="vh2">{{ page.contacts_heading }}</h2>
         {% for block in page.contacts %}
             <div class="vcontacts">
-                <p class="vcontacts__t">{{ block.value.title|linebreaksbr }}</p>
+                <p class="vcontacts__t">{{ block.value.title|linebreaksbr_space }}</p>
                 <p class="vcontacts__l">
                     {% for line in block.value.lines %}
                         <span>{% if line.url %}<a href="{{ line.url }}">{{ line.text }}</a>{% else %}{{ line.text }}{% endif %}</span>

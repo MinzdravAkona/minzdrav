@@ -287,6 +287,18 @@ class VacancyIndexPage(Page):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context["vacancies"] = Vacancy.objects.filter(is_active=True)
+
+        # ссылка под панелями (дубль «Формы резюме» для телефона) берётся из панели
+        resume_link = None
+        for block in self.panels:
+            value = block.value
+            if value.get("link_text"):
+                resume_link = {
+                    "text": value.get("link_text"),
+                    "url": value.get("link_url") or "#",
+                }
+                break
+        context["resume_link"] = resume_link
         return context
 
     class Meta:

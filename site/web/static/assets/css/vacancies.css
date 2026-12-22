@@ -111,6 +111,9 @@
 
 .vpanel__link:hover { color: var(--accent); }
 
+/* дубль ссылки «Форма резюме» под панелями — только на телефоне */
+.vresume { display: none; }
+
 .vpanel__btn {
   flex: 0 0 auto;
   display: inline-flex;
@@ -175,7 +178,7 @@
   font-weight: 400;
   font-size: clamp(12px, 1.333vw + 4.8px, 24px);
   line-height: 1.35;
-  color: var(--ink);
+  color: #000;
 }
 
 .vcontacts__l span { display: block; }
@@ -203,8 +206,19 @@
 
   .vjobs { row-gap: 40px; column-gap: 23px; }
 
-  .vcontacts { grid-template-columns: 1fr; gap: 18px; }
+  .vcontacts {
+    grid-template-columns: 1fr;
+    margin-top: 39px;
+    gap: 20px;
+  }
+
+  .vcontacts-block { margin-top: 50px; }
+
   .vcontacts__t br { display: none; }
+  .vcontacts__t { font-size: 15px; font-weight: 600; color: #000; }
+  .vcontacts__l { font-size: 15px; font-weight: 400; }
+
+  .vcontacts__l span + span { margin-top: 9px; }
 }
 
 /* =========================================================
@@ -233,12 +247,37 @@
 
   .vpanel__link { font-size: 11px; }
 
-  .vh2 { font-size: 18px; }
+  .vpanel .vpanel__link { display: none; }
+
+  .vresume {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .vresume a {
+    font-family: var(--font-base);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .vresume a:hover { color: var(--accent); }
+
+  .vh2 { font-size: 16px; }
 
   .vjobs { grid-template-columns: 1fr; row-gap: 24px; }
 
-  .vcontacts { grid-template-columns: 1fr; gap: 16px; }
-  .vcontacts__t br { display: none; }
+  .vcontacts { grid-template-columns: 1fr; margin-top: 35px; gap: 24px; }
+
+  .vcontacts-block { margin-top: 35px; padding-bottom: 8px; }
+
+  .vcontacts__t { font-size: 14px; text-transform: uppercase; }
+  .vcontacts__l { font-size: 14px; }
+
+  .vcontacts__l span + span { margin-top: 16px; }
 }
 
 /* =========================================================
@@ -250,6 +289,17 @@
   .vjobs { row-gap: 66px; column-gap: 22px; }
 
   .vh2 { font-size: 48px; }
+
+  /* блок «Контакты» по макету: интервалы и цвета */
+  .vcontacts-block { margin-top: 68px; }
+
+  .vcontacts {
+    grid-template-columns: 307px 1fr;
+    column-gap: 0;
+    margin-top: 61px;
+  }
+
+  .vcontacts__l span + span { margin-top: 27px; }
 }
 
 footer.footer { margin-top: clamp(30px, 4vw + 14px, 70px); }
