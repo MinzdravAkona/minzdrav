@@ -17,7 +17,15 @@
     <h1 class="wpage__title">{{ page.title }}</h1>
 </section>
 
-<section class="ablock">
+<section class="ablock ahead">
+    {% if page.hero_image %}
+        <figure class="apage__hero apage__hero--desktop" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{{ page.hero_image.file.url }}')"></figure>
+        <figure class="apage__hero apage__hero--mobile" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{% if page.hero_mobile_image %}{{ page.hero_mobile_image.file.url }}{% else %}{{ page.hero_image.file.url }}{% endif %}')"></figure>
+    {% endif %}
     {% if page.note %}<p class="anote">{{ page.note|linebreaksbr_d }}</p>{% endif %}
     {% if page.top_buttons %}
         <div class="arow">
@@ -147,11 +155,6 @@
                 </div>
             {% endfor %}
         </div>
-        {% if page.contacts_button_text %}
-            <div class="acontacts__btn">
-                <a class="abtn" href="{% if page.contacts_button_url %}{{ page.contacts_button_url }}{% else %}#{% endif %}">{{ page.contacts_button_text }}</a>
-            </div>
-        {% endif %}
         {% if page.wish_text %}<p class="awish">{{ page.wish_text }}</p>{% endif %}
     </section>
 {% endif %}

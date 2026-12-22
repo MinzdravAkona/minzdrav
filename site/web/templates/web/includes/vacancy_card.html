@@ -13,8 +13,6 @@
             <span>{{ vacancy.address }}</span>
         </p>
     {% endif %}
-    {% if vacancy.city and not vacancy.address %}<p class="job__row"><span class="job__row-label">Город:</span> {{ vacancy.city }}</p>{% endif %}
-    {% if vacancy.employment_type %}<p class="job__row"><span class="job__row-label">Тип занятости:</span> {{ vacancy.get_employment_type_display }}</p>{% endif %}
     {% if vacancy.schedule %}<p class="job__row"><span class="job__row-label">График работы:</span> {{ vacancy.schedule }}</p>{% endif %}
     {% if vacancy.experience %}<p class="job__row"><span class="job__row-label">Опыт работы:</span> {{ vacancy.experience }}</p>{% endif %}
     {% if vacancy.education %}<p class="job__row"><span class="job__row-label">Образование:</span> {{ vacancy.education }}</p>{% endif %}

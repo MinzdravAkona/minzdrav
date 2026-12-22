@@ -1,0 +1,255 @@
+/* =========================================================
+   Страница «Вакансии»
+   Шапка, подвал и крошки — общие, из главной страницы
+   ========================================================= */
+
+.ppage,
+.vblock {
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+}
+
+.ppage { padding-top: clamp(14px, 2.4vw - 2px, 34px); }
+
+/* --- хлебные крошки и заголовок (как на остальных страницах) --- */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-base);
+  font-size: clamp(10px, 0.286vw + 8.89px, 14px);
+  font-weight: 500;
+  color: var(--body);
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.crumbs a:hover { color: var(--accent); }
+
+.crumbs__sep {
+  height: clamp(18px, 1.457vw + 8.3px, 29.3px);
+  width: auto;
+  padding: clamp(2px, 0.095vw + 1.63px, 3px);
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.ppage__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(15px, 3.143vw + 2.74px, 48px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: clamp(10px, 0.952vw + 6.3px, 20px);
+}
+
+/* --- плашка под заголовком --- */
+.vnote {
+  width: min(792px, 100%);
+  margin-top: clamp(20px, 3vw + 8px, 47px);
+  padding: clamp(16px, 1.5vw + 8px, 26px) clamp(18px, 1.6vw + 10px, 30px);
+  border-radius: var(--r);
+  background: var(--tint);
+  font-family: var(--font-base);
+  font-weight: 500;
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
+  line-height: 1.35;
+  color: var(--body);
+}
+
+/* --- четыре панели --- */
+.vpanels {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 26px);
+  width: min(1079px, 100%);
+  margin-top: clamp(18px, 2vw + 6px, 36px);
+}
+
+.vpanel {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-height: clamp(58px, 8.5vw + 24px, 117px);
+  padding: clamp(10px, 1.2vw, 18px) clamp(14px, 1.6vw, 24px);
+  border-radius: var(--r);
+  background: var(--tint);
+}
+
+.vpanel__ic {
+  flex: 0 0 auto;
+  width: clamp(27px, 5.2vw, 67px);
+  height: auto;
+  display: block;
+}
+
+.vpanel__t {
+  flex: 1 1 auto;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(11px, 1.8vw, 24px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.vpanel__link {
+  flex: 0 0 auto;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(10px, 1.5vw, 22px);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease);
+}
+
+.vpanel__link:hover { color: var(--accent); }
+
+.vpanel__btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: clamp(110px, 19vw, 247px);
+  min-height: clamp(34px, 5.6vw, 73px);
+  padding: 0 clamp(12px, 1.5vw, 24px);
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(10px, 1.6vw, 22px);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.vpanel__btn:hover { background: var(--accent); color: var(--tint); }
+.vpanel__btn:active { background: #ACB3FF; color: var(--ink); }
+
+/* --- заголовки разделов --- */
+.vh2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2vw + 18.2px, 47px);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* расстояние до блока: как от плашки до панелей */
+.vvac { margin-top: clamp(28px, 3.4vw + 12px, 60px); }
+
+.vjobs {
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(20px, 2.4vw + 8px, 44px);
+}
+
+/* --- контакты --- */
+.vcontacts-block { margin-top: clamp(28px, 3.4vw + 12px, 60px); }
+
+.vcontacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 1.6vw, 28px) clamp(20px, 3vw, 56px);
+  margin-top: clamp(18px, 2vw + 6px, 36px);
+}
+
+.vcontacts__t {
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.vcontacts__l {
+  font-family: var(--font-base);
+  font-weight: 400;
+  font-size: clamp(12px, 1.333vw + 4.8px, 24px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.vcontacts__l span { display: block; }
+.vcontacts__l span + span { margin-top: clamp(8px, 1.1vw, 20px); }
+.vcontacts__l a { color: inherit; text-decoration: none; }
+.vcontacts__l a:hover { color: var(--accent); }
+
+/* =========================================================
+   Планшет (бургер): 601–1199
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .vnote { width: 525px; }
+
+  .vpanel { gap: 14px; min-height: 76px; padding: 10px 16px; }
+
+  .vpanel__btn {
+    min-width: 152px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .vpanel__t { font-size: 16px; }
+  .vpanel__link { font-size: 14px; }
+  .vpanel__ic { width: 44px; }
+
+  .vjobs { row-gap: 40px; column-gap: 23px; }
+
+  .vcontacts { grid-template-columns: 1fr; gap: 18px; }
+  .vcontacts__t br { display: none; }
+}
+
+/* =========================================================
+   Телефон: до 600
+   ========================================================= */
+@media (max-width: 600px) {
+  .crumbs__sep { height: 21.63px; padding: 3px; }
+
+  .vnote { width: 100%; }
+
+  .vpanel {
+    gap: 12px;
+    min-height: 55px;
+    padding: 8px 12px;
+  }
+
+  .vpanel__t { font-size: 12px; }
+  .vpanel__ic { width: 34px; }
+
+  .vpanel__btn {
+    min-width: 84px;
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .vpanel__link { font-size: 11px; }
+
+  .vh2 { font-size: 18px; }
+
+  .vjobs { grid-template-columns: 1fr; row-gap: 24px; }
+
+  .vcontacts { grid-template-columns: 1fr; gap: 16px; }
+  .vcontacts__t br { display: none; }
+}
+
+/* =========================================================
+   Десктоп: уточнения по макету
+   ========================================================= */
+@media (min-width: 1200px) {
+  .ppage { padding-top: 34px; }
+
+  .vjobs { row-gap: 66px; column-gap: 22px; }
+
+  .vh2 { font-size: 48px; }
+}
+
+footer.footer { margin-top: clamp(30px, 4vw + 14px, 70px); }

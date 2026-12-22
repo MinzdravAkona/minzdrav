@@ -17,11 +17,7 @@
 </section>
 
 <section class="warea">
-    {% if page.note %}<p class="wnote">{{ page.note|linebreaksbr }}</p>{% endif %}
-    {% if page.calendar_text %}
-        <a class="btn warea__btn"
-           href="{% if page.calendar_page %}{{ page.calendar_page.url }}{% elif page.calendar_url %}{{ page.calendar_url }}{% else %}#{% endif %}">{{ page.calendar_text }}</a>
-    {% endif %}
+    {% if page.note %}<div class="wnote">{{ page.note|richtext }}</div>{% endif %}
 </section>
 
 {% if new_webinars %}

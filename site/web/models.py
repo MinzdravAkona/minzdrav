@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from wagtail import blocks as wagtail_blocks
 from wagtail.admin.panels import FieldPanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
-from wagtail.fields import StreamField
+from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 from wagtail.snippets.models import register_snippet
 
@@ -239,70 +239,54 @@ class Vacancy(models.Model):
 
 
 class VacancyIndexPage(Page):
-    """Страница со списком вакансий: фильтры по городу, специальности,
-    типу занятости и ключевым словам."""
+    """Страница «Вакансии»: описание, панели-ссылки, список вакансий и контакты."""
 
-    intro = models.CharField("Краткое описание", max_length=300, blank=True)
-    per_page = models.PositiveSmallIntegerField("Вакансий на страницу", default=10)
+    note = models.CharField(
+        "Текст плашки под заголовком",
+        max_length=300,
+        blank=True,
+    )
+    panels = StreamField(
+        [("panel", blocks.VacancyPanelBlock())],
+        blank=True,
+        verbose_name="Панели",
+    )
+    list_heading = models.CharField(
+        "Заголовок списка вакансий",
+        max_length=120,
+        default="Вакансии в РКЦЗ СО",
+        blank=True,
+    )
+    contacts_heading = models.CharField(
+        "Заголовок «Контакты»",
+        max_length=120,
+        default="Контакты",
+        blank=True,
+    )
+    contacts = StreamField(
+        [("contact", blocks.VacancyContactBlock())],
+        blank=True,
+        verbose_name="Контакты",
+    )
 
     content_panels = Page.content_panels + [
-        FieldPanel("intro"),
-        FieldPanel("per_page"),
+        FieldPanel("note"),
+        FieldPanel("panels"),
+        MultiFieldPanel(
+            [
+                FieldPanel("list_heading"),
+                FieldPanel("contacts_heading"),
+                FieldPanel("contacts"),
+            ],
+            heading="Список вакансий и контакты",
+        ),
     ]
 
     template = "web/vacancy_index_page.html"
 
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
-
-        city = (request.GET.get("city") or "").strip()
-        specialty = (request.GET.get("specialty") or "").strip()
-        employment = (request.GET.get("employment") or "").strip()
-        query = (request.GET.get("q") or "").strip()
-
-        vacancies = Vacancy.objects.filter(is_active=True)
-        if city:
-            vacancies = vacancies.filter(city=city)
-        if specialty:
-            vacancies = vacancies.filter(specialty=specialty)
-        if employment:
-            vacancies = vacancies.filter(employment_type=employment)
-        if query:
-            vacancies = vacancies.filter(
-                Q(title__icontains=query)
-                | Q(organization__icontains=query)
-                | Q(specialty__icontains=query)
-                | Q(address__icontains=query)
-                | Q(city__icontains=query)
-            )
-
-        paginator = Paginator(vacancies, self.per_page or 10)
-        page_obj = paginator.get_page(request.GET.get("page"))
-
-        all_active = Vacancy.objects.filter(is_active=True)
-        filters = {key: value for key, value in request.GET.items() if key != "page" and value}
-
-        context.update(
-            {
-                "page_obj": page_obj,
-                "vacancies": page_obj,
-                "total": paginator.count,
-                "cities": all_active.exclude(city="").values_list("city", flat=True).distinct().order_by("city"),
-                "specialties": all_active.exclude(specialty="")
-                .values_list("specialty", flat=True)
-                .distinct()
-                .order_by("specialty"),
-                "employment_choices": Vacancy.EmploymentType.choices,
-                "selected": {
-                    "city": city,
-                    "specialty": specialty,
-                    "employment": employment,
-                    "q": query,
-                },
-                "querystring": urlencode(filters),
-                "has_filters": any([city, specialty, employment, query]),
-            }
-        )
+        context["vacancies"] = Vacancy.objects.filter(is_active=True)
         return context
 
     class Meta:
@@ -532,26 +516,11 @@ class Webinar(models.Model):
 class WebinarsPage(Page):
     """Страница «Вебинары»: новые записи и архив с фильтрами."""
 
-    note = models.TextField(
-        "Текст над кнопкой",
+    note = RichTextField(
+        "Текст плашки",
         blank=True,
-        help_text="Перенос строки сохраняется.",
+        features=["bold", "italic", "link"],
     )
-    calendar_text = models.CharField(
-        "Текст кнопки",
-        max_length=80,
-        default="Календарь мероприятий",
-        blank=True,
-    )
-    calendar_page = models.ForeignKey(
-        "wagtailcore.Page",
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        verbose_name="Страница календаря",
-    )
-    calendar_url = models.CharField("Внешняя ссылка кнопки", max_length=300, blank=True)
 
     new_heading = models.CharField(
         "Заголовок «Новые записи»",
@@ -577,9 +546,6 @@ class WebinarsPage(Page):
         MultiFieldPanel(
             [
                 FieldPanel("note"),
-                FieldPanel("calendar_text"),
-                FieldPanel("calendar_page"),
-                FieldPanel("calendar_url"),
             ],
             heading="Инфо-блок под заголовком",
         ),
@@ -765,12 +731,6 @@ class CalendarPage(Page):
         default="Ближайшее мероприятие",
         blank=True,
     )
-    filters_heading = models.CharField(
-        "Заголовок «Фильтры»",
-        max_length=120,
-        default="Фильтры",
-        blank=True,
-    )
     search_heading = models.CharField(
         "Подзаголовок поиска",
         max_length=120,
@@ -867,7 +827,6 @@ class CalendarPage(Page):
         MultiFieldPanel(
             [
                 FieldPanel("nearest_heading"),
-                FieldPanel("filters_heading"),
                 FieldPanel("search_heading"),
                 FieldPanel("list_heading"),
                 FieldPanel("more_text"),
@@ -1079,6 +1038,24 @@ class AttestationPage(Page):
         "Текст плашки под названием",
         blank=True,
     )
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография под заголовком",
+    )
+    hero_mobile_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография для телефона (необязательно)",
+        help_text="Если не задано, на мобильных используется основная.",
+    )
+    hero_alt = models.CharField("Подпись изображения (alt)", max_length=200, blank=True)
     top_buttons = StreamField(
         [("button", blocks.AttestationButtonBlock())],
         blank=True,
@@ -1159,13 +1136,6 @@ class AttestationPage(Page):
         blank=True,
         verbose_name="Контакты",
     )
-    contacts_button_text = models.CharField(
-        "Текст кнопки под контактами",
-        max_length=100,
-        default="Написать секретарю",
-        blank=True,
-    )
-    contacts_button_url = models.CharField("Ссылка кнопки под контактами", max_length=300, blank=True)
     wish_text = models.CharField(
         "Пожелание внизу",
         max_length=200,
@@ -1175,6 +1145,14 @@ class AttestationPage(Page):
 
     content_panels = Page.content_panels + [
         FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("hero_image"),
+                FieldPanel("hero_mobile_image"),
+                FieldPanel("hero_alt"),
+            ],
+            heading="Фотография под заголовком",
+        ),
         FieldPanel("top_buttons"),
         FieldPanel("info"),
         MultiFieldPanel(
@@ -1212,8 +1190,6 @@ class AttestationPage(Page):
             [
                 FieldPanel("contacts_heading"),
                 FieldPanel("contacts"),
-                FieldPanel("contacts_button_text"),
-                FieldPanel("contacts_button_url"),
                 FieldPanel("wish_text"),
             ],
             heading="Блок «Контакты»",

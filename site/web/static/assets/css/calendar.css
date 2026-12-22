@@ -82,7 +82,7 @@
   justify-content: space-between;   /* заголовок сверху / середина / низ */
   border-radius: var(--r);
   padding: clamp(12px, 1.1vw + 8px, 19px) clamp(18px, 2.4vw + 10px, 40px);
-  background: #2F63FF;
+  background: #6BACF6;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -161,7 +161,7 @@
 
 .citem .ccard { flex: 1 1 auto; }
 
-.citem--archive .ccard { background: #06C9F5; }
+.citem--archive .ccard { background: #94D6FF; }
 
 /* ---------- шаги ---------- */
 .csteps {

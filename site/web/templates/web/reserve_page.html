@@ -20,7 +20,6 @@
 </section>
 
 <section class="rblock">
-    {% if page.note %}<p class="rnote">{{ page.note|linebreaksbr }}</p>{% endif %}
     {% if page.photo %}
         <div class="rphoto">
             <picture>
@@ -31,6 +30,7 @@
             </picture>
         </div>
     {% endif %}
+    {% if page.note %}<p class="rnote">{{ page.note|linebreaksbr }}</p>{% endif %}
 </section>
 
 {% if page.cards %}

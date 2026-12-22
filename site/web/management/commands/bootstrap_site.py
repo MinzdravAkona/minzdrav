@@ -240,8 +240,65 @@ class Command(BaseCommand):
                 instance=VacancyIndexPage(
                     title="Вакансии",
                     slug="vacancies",
-                    intro="Актуальные вакансии медицинских организаций Свердловской области.",
-                    per_page=10,
+                    note=(
+                        "Работа в медицинских организациях Свердловской области "
+                        "и поддержка медицинских работников."
+                    ),
+                    list_heading="Вакансии в РКЦЗ СО",
+                    contacts_heading="Контакты",
+                    panels=[
+                        {
+                            "type": "panel",
+                            "value": {
+                                "icon": "panel-1",
+                                "title": "Вакансии",
+                                "button_text": "Перейти",
+                                "button_url": "#rkcz",
+                            },
+                        },
+                        {
+                            "type": "panel",
+                            "value": {
+                                "icon": "panel-2",
+                                "title": "Вакансии в РКЦЗ СО",
+                                "button_text": "Смотреть",
+                                "button_url": "#rkcz",
+                            },
+                        },
+                        {
+                            "type": "panel",
+                            "value": {
+                                "icon": "panel-3",
+                                "title": "Меры социальной поддержки",
+                                "button_text": "Перейти",
+                                "button_url": "#",
+                            },
+                        },
+                        {
+                            "type": "panel",
+                            "value": {
+                                "icon": "panel-4",
+                                "title": "Отправить резюме",
+                                "link_text": "Форма резюме",
+                                "link_url": "#",
+                                "button_text": "Отправить",
+                                "button_url": "#",
+                            },
+                        },
+                    ],
+                    contacts=[
+                        {
+                            "type": "contact",
+                            "value": {
+                                "title": "Вопросы\nпо трудоустройству",
+                                "lines": [
+                                    {"text": "+7 (343) 287-57-36 (доб. 5040)", "url": ""},
+                                    {"text": "umsep@mail.ru", "url": "mailto:umsep@mail.ru"},
+                                    {"text": "Пн-Пт с 9:00 до 18:00", "url": ""},
+                                ],
+                            },
+                        }
+                    ],
                 )
             )
             vacancies_page.save_revision().publish()
@@ -502,9 +559,11 @@ class Command(BaseCommand):
                 instance=WebinarsPage(
                     title="Вебинары",
                     slug="webinars",
-                    note="Ищите предстоящие вебинары?\nРасписание и регистрация — в календаре.",
-                    calendar_text="Календарь мероприятий",
-                    calendar_url="#",
+                    note=(
+                        "<p>Ищете предстоящие вебинары?<br>"
+                        "Расписание и регистрация — "
+                        "<a href=\"/calendar/\">в календаре</a>.</p>"
+                    ),
                     new_heading="Новые записи",
                     archive_heading="Архив вебинаров",
                     search_heading="Поиск",
@@ -576,12 +635,6 @@ class Command(BaseCommand):
             calendar_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Календарь мероприятий»"))
 
-        # кнопка «Календарь мероприятий» на странице «Вебинары» ведёт в календарь
-        if webinars_page is not None and calendar_page is not None:
-            if not webinars_page.calendar_page_id and (webinars_page.calendar_url or "#") in ("", "#"):
-                webinars_page.calendar_url = "/calendar/"
-                webinars_page.save_revision().publish()
-                self.stdout.write(self.style.SUCCESS("кнопка календаря на «Вебинарах» связана"))
 
         if not CalendarEvent.objects.exists():
             nearest_image = ensure_image("calendar-nearest", "assets/img/photo-doc.webp")
@@ -745,6 +798,11 @@ class Command(BaseCommand):
                     title=source["title"],
                     slug="attestation",
                     note=source["note"],
+                    hero_image=ensure_image("mentoring-hero", "assets/img/mentoring/hero.webp"),
+                    hero_mobile_image=ensure_image(
+                        "mentoring-hero-mobile", "assets/img/mentoring/hero-mobile.webp"
+                    ),
+                    hero_alt="Медицинские работники в отделении больницы",
                     top_buttons=[{"type": "button", "value": item} for item in source["top_buttons"]],
                     info=[{"type": "row", "value": item} for item in source["info"]],
                     steps=[{"type": "step", "value": item} for item in source["steps"]],
@@ -761,13 +819,98 @@ class Command(BaseCommand):
                         {"type": "button", "value": item} for item in source["admission_buttons"]
                     ],
                     contacts=[{"type": "contact", "value": item} for item in source["contacts"]],
-                    contacts_button_text=source["contacts_button"]["text"],
-                    contacts_button_url=source["contacts_button"]["url"],
                     wish_text=source["wish"],
                 )
             )
             attestation_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Аттестация специалистов»"))
+        # ---------- доводка существующих страниц после обновления макета ----------
+        if webinars_page is not None and "в календаре" in (webinars_page.note or "") and "<a" not in (webinars_page.note or ""):
+            webinars_page.note = (
+                "<p>Ищете предстоящие вебинары?<br>"
+                "Расписание и регистрация — "
+                "<a href=\"/calendar/\">в календаре</a>.</p>"
+            )
+            webinars_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("обновлён текст плашки «Вебинаров»"))
+
+        if attestation_page is not None and not attestation_page.hero_image:
+            attestation_page.hero_image = ensure_image(
+                "mentoring-hero", "assets/img/mentoring/hero.webp"
+            )
+            attestation_page.hero_mobile_image = ensure_image(
+                "mentoring-hero-mobile", "assets/img/mentoring/hero-mobile.webp"
+            )
+            attestation_page.hero_alt = "Медицинские работники в отделении больницы"
+            attestation_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("добавлено фото на страницу «Аттестация»"))
+
+        if (
+            vacancies_page is not None
+            and not vacancies_page.panels
+            and not vacancies_page.note
+        ):
+            vacancies_page.note = (
+                "Работа в медицинских организациях Свердловской области "
+                "и поддержка медицинских работников."
+            )
+            vacancies_page.list_heading = "Вакансии в РКЦЗ СО"
+            vacancies_page.contacts_heading = "Контакты"
+            vacancies_page.panels = [
+                {
+                    "type": "panel",
+                    "value": {
+                        "icon": "panel-1",
+                        "title": "Вакансии",
+                        "button_text": "Перейти",
+                        "button_url": "#rkcz",
+                    },
+                },
+                {
+                    "type": "panel",
+                    "value": {
+                        "icon": "panel-2",
+                        "title": "Вакансии в РКЦЗ СО",
+                        "button_text": "Смотреть",
+                        "button_url": "#rkcz",
+                    },
+                },
+                {
+                    "type": "panel",
+                    "value": {
+                        "icon": "panel-3",
+                        "title": "Меры социальной поддержки",
+                        "button_text": "Перейти",
+                        "button_url": "#",
+                    },
+                },
+                {
+                    "type": "panel",
+                    "value": {
+                        "icon": "panel-4",
+                        "title": "Отправить резюме",
+                        "link_text": "Форма резюме",
+                        "link_url": "#",
+                        "button_text": "Отправить",
+                        "button_url": "#",
+                    },
+                },
+            ]
+            vacancies_page.contacts = [
+                {
+                    "type": "contact",
+                    "value": {
+                        "title": "Вопросы\nпо трудоустройству",
+                        "lines": [
+                            {"text": "+7 (343) 287-57-36 (доб. 5040)", "url": ""},
+                            {"text": "umsep@mail.ru", "url": "mailto:umsep@mail.ru"},
+                            {"text": "Пн-Пт с 9:00 до 18:00", "url": ""},
+                        ],
+                    },
+                }
+            ]
+            vacancies_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("страница «Вакансии» наполнена по новому макету"))
         # Карточка «Вебинары» на странице «Профессиональное развитие» ведёт на новую страницу.
         if professional_page is not None:
             cards = []

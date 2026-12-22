@@ -378,3 +378,9 @@
   .mcard__ic { width: 70px; height: 70px; }
   .mcard     { padding-inline: 14px; }
 }
+
+/* телефон: скругление кнопок 12,82 px */
+@media (max-width: 600px) {
+  html .mpage__links .btn,
+  html .btn { border-radius: 12.82px; }
+}

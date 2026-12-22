@@ -416,3 +416,32 @@ class AttestationCardBlock(blocks.StructBlock):
     class Meta:
         icon = "doc-full"
         label = "Карточка приёма"
+
+class VacancyPanelBlock(blocks.StructBlock):
+    ICONS = [
+        ("panel-1", "Вакансии"),
+        ("panel-2", "Вакансии в РКЦЗ СО"),
+        ("panel-3", "Меры социальной поддержки"),
+        ("panel-4", "Отправить резюме"),
+    ]
+
+    icon = blocks.ChoiceBlock(choices=ICONS, default="panel-1", label="Иконка")
+    title = blocks.CharBlock(label="Заголовок")
+    link_text = blocks.CharBlock(label="Текст ссылки (необязательно)", required=False)
+    link_url = blocks.CharBlock(label="Ссылка (необязательно)", required=False)
+    button_text = blocks.CharBlock(label="Текст кнопки", required=False)
+    button_url = blocks.CharBlock(label="Ссылка кнопки", required=False)
+
+    class Meta:
+        template = "web/blocks/vacancy_panel.html"
+        icon = "grip"
+        label = "Панель"
+
+
+class VacancyContactBlock(blocks.StructBlock):
+    title = blocks.TextBlock(label="Заголовок", help_text="Перенос строки сохраняется.")
+    lines = blocks.ListBlock(FaqContactLineBlock(), label="Строки")
+
+    class Meta:
+        icon = "user"
+        label = "Контакт"

@@ -1,0 +1,6 @@
+{% load static %}<li class="vpanel">
+    <img class="vpanel__ic" src="{% static 'assets/img/vacancies/' %}{{ value.icon }}.png" alt="" loading="lazy">
+    <span class="vpanel__t">{{ value.title }}</span>
+    {% if value.link_text %}<a class="vpanel__link" href="{% if value.link_url %}{{ value.link_url }}{% else %}#{% endif %}">{{ value.link_text }}</a>{% endif %}
+    {% if value.button_text %}<a class="vpanel__btn" href="{% if value.button_url %}{{ value.button_url }}{% else %}#{% endif %}">{{ value.button_text }}</a>{% endif %}
+</li>

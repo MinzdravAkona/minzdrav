@@ -105,7 +105,7 @@
   gap: clamp(18px, 3.2vw, 56px);
   min-height: clamp(64px, 6.8vw + 22px, 134px);
   padding: 16px 20px;
-  background: #ABB3FE;
+  background: #EAF7FF;
 }
 
 .ftab {
@@ -211,7 +211,7 @@
   font-size: clamp(12px, 0.4vw + 10px, 16px);
   line-height: 1.45;
   color: var(--ink);
-  background: #BBC1FE;
+  background: #EAF7FF;
   margin: 0;
 }
 
@@ -401,7 +401,7 @@ footer.footer { margin-top: clamp(28px, 3.4vw + 12px, 70px); }
    закрытая обычная: #C8EAFF + тёмный текст + голубой плюс
    закрытая под курсором: #1B00B4 + белый текст + голубой плюс
    закрытая нажатая: #ACB3FF + тёмный текст
-   раскрытая: плашка #C8EAFF, ответ #BBC1FE (без синего)
+   раскрытая: плашка #C8EAFF, ответ #EAF7FF (без синего)
    ========================================================= */
 .fitem {
   transition: background-color 0.2s var(--ease);
@@ -458,7 +458,7 @@ footer.footer { margin-top: clamp(28px, 3.4vw + 12px, 70px); }
 .fitem[open] .fitem__a,
 .fitem[open]:hover .fitem__a,
 .fitem[open].is-hover .fitem__a {
-  background: #BBC1FE;
+  background: #EAF7FF;
   color: var(--ink);
 }
 

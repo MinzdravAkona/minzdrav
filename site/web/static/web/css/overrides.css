@@ -216,3 +216,23 @@
         display: block;
     }
 }
+/* Герой «Аттестации»: CSS-фон из макета, но картинка берётся из CMS. */
+.apage__hero {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.apage__hero--mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .apage__hero--desktop {
+        display: none;
+    }
+
+    .apage__hero--mobile {
+        display: block;
+    }
+}

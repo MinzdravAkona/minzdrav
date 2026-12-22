@@ -542,3 +542,18 @@ body.is-locked { overflow: hidden; }
   .warea__btn { margin-inline: auto; }
   .wnote { text-align: left; }
 }
+
+/* ссылка «в календаре» внутри плашки */
+.wnote a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s var(--ease);
+}
+
+.wnote a:hover { color: var(--accent); }
+
+/* планшет (бургер): голубой блок — 420 px */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .wnote { max-width: 420px; font-size: 15px; }
+}
