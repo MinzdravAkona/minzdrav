@@ -390,8 +390,40 @@ class ProfessionalPage(Page):
         verbose_name="Страница заявки",
     )
     cta_url = models.CharField("Внешняя ссылка заявки", max_length=300, blank=True)
+    hero_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография под заголовком",
+    )
+    hero_mobile_image = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография для телефона (необязательно)",
+        help_text="Если не задано, на мобильных используется основная.",
+    )
+    hero_alt = models.CharField("Подпись изображения (alt)", max_length=200, blank=True)
+    note = models.TextField(
+        "Текст плашки под фото",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
 
     content_panels = Page.content_panels + [
+        MultiFieldPanel(
+            [
+                FieldPanel("hero_image"),
+                FieldPanel("hero_mobile_image"),
+                FieldPanel("hero_alt"),
+            ],
+            heading="Фотография под заголовком",
+        ),
+        FieldPanel("note"),
         FieldPanel("cards"),
         MultiFieldPanel(
             [

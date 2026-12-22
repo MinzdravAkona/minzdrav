@@ -1,4 +1,4 @@
-﻿{% load static assets wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
+{% load static assets wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -21,7 +21,8 @@
 <header class="top">
     <div class="top__bar">
         <a class="brand" href="/" aria-label="РКЦЗ СО — на главную">
-            <img src="{% static 'assets/img/brand/logo-short.svg' %}" alt="РКЦЗ СО" width="126" height="40">
+            <img class="brand__desk" src="{% static 'assets/img/brand/logo-header.svg' %}" alt="РКЦЗ СО" width="286" height="40">
+            <img class="brand__mob" src="{% static 'assets/img/brand/logo-footer.svg' %}" alt="РКЦЗ СО" width="107" height="22">
         </a>
 
         <div class="top__right">
@@ -57,7 +58,7 @@
         <nav class="nav-strip" aria-label="Основное меню">
             <ul class="nav-row">
                 <li><a href="/news/">Новости</a></li>
-                <li><a href="/professional/"{% if request.path == "/professional/" or request.path == "/webinars/" or request.path == "/calendar/" %} class="is-current" aria-current="page"{% endif %}>Профессиональное развитие</a></li>
+                <li><a href="/professional/"{% if request.path == "/professional/" or request.path == "/webinars/" or request.path == "/calendar/" or request.path == "/faq/" or request.path == "/attestation/" %} class="is-current" aria-current="page"{% endif %}>Профессиональное развитие</a></li>
                 <li><a href="/teams/">Развитие команд</a></li>
                 <li><a href="/reserve/"{% if request.path == "/reserve/" %} class="is-current" aria-current="page"{% endif %}>Кадровый резерв</a></li>
                 <li><a href="/mentoring/"{% if request.path == "/mentoring/" %} class="is-current" aria-current="page"{% endif %}>Наставничество</a></li>
@@ -87,7 +88,7 @@
         <div class="footer__head">
             <h2 class="h2">{{ site_settings.footer_heading|default:"Как добраться?" }}</h2>
             <a class="brand brand--footer" href="/" aria-label="РКЦЗ СО">
-                <img src="{% static 'assets/img/brand/logo-short.svg' %}" alt="РКЦЗ СО" width="126" height="40">
+                <img src="{% static 'assets/img/brand/logo-footer.svg' %}" alt="РКЦЗ СО" width="107" height="22">
             </a>
         </div>
 

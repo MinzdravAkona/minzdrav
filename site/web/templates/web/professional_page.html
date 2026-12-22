@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static assets wagtailcore_tags %}
 
 {% block extra_css %}
@@ -16,7 +16,22 @@
         {% endfor %}
     </nav>
     <h1 class="ppage__title">{{ page.title }}</h1>
+
+    {% if page.hero_image %}
+        <figure class="ppage__hero ppage__hero--desktop" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{{ page.hero_image.file.url }}')"></figure>
+        <figure class="ppage__hero ppage__hero--mobile" role="img"
+                aria-label="{{ page.hero_alt }}"
+                style="background-image: url('{% if page.hero_mobile_image %}{{ page.hero_mobile_image.file.url }}{% else %}{{ page.hero_image.file.url }}{% endif %}')"></figure>
+    {% endif %}
 </section>
+
+{% if page.note %}
+    <section class="container prea">
+        <p class="pnote">{{ page.note|linebreaksbr }}</p>
+    </section>
+{% endif %}
 
 {% if page.cards %}
     <section class="container pgrid-wrap">

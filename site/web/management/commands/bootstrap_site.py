@@ -263,10 +263,6 @@ class Command(BaseCommand):
                     links=[
                         {"type": "link", "value": {"text": "Нормативные документы", "url": "#"}},
                         {"type": "link", "value": {"text": "Лучшие практики", "url": "#"}},
-                        {
-                            "type": "link",
-                            "value": {"text": 'Пары "наставник-наставляемый"', "url": "#"},
-                        },
                     ],
                     body=[
                         {
@@ -275,7 +271,7 @@ class Command(BaseCommand):
                                 "heading": "Горячая\nлиния",
                                 "text": (
                                     "<p>В региональном кадровом центре здравоохранения Свердловской "
-                                    "области заработала горячая линия по вопросам наставничества "
+                                    "области горячая линия по вопросам наставничества "
                                     "в сфере здравоохранения</p>"
                                 ),
                                 "phone": "+7 (343) 287-57-36 доб. 5025",
@@ -436,6 +432,10 @@ class Command(BaseCommand):
                 instance=ProfessionalPage(
                     title="Профессиональное развитие",
                     slug="professional",
+                    hero_image=ensure_image("mentoring-hero", "assets/img/mentoring/hero.webp"),
+                    hero_mobile_image=ensure_image("mentoring-hero-mobile", "assets/img/mentoring/hero-mobile.webp"),
+                    hero_alt="Медицинские работники в отделении больницы",
+                    note="Ищете предстоящие вебинары?\nРасписание и регистрация — в календаре.",
                     cta_text="Подать заявку",
                     cta_url="#",
                     cards=[
@@ -467,6 +467,35 @@ class Command(BaseCommand):
             )
             professional_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Профессиональное развитие»"))
+        # Существующая страница «Профессиональное развитие»: доводим фото и плашку.
+        if professional_page is not None:
+            filled = []
+            if not professional_page.hero_image:
+                professional_page.hero_image = ensure_image(
+                    "mentoring-hero", "assets/img/mentoring/hero.webp"
+                )
+                filled.append("hero_image")
+            if not professional_page.hero_mobile_image:
+                professional_page.hero_mobile_image = ensure_image(
+                    "mentoring-hero-mobile", "assets/img/mentoring/hero-mobile.webp"
+                )
+                filled.append("hero_mobile_image")
+            if not professional_page.hero_alt:
+                professional_page.hero_alt = "Медицинские работники в отделении больницы"
+                filled.append("hero_alt")
+            if not professional_page.note:
+                professional_page.note = (
+                    "Ищете предстоящие вебинары?\n"
+                    "Расписание и регистрация — в календаре."
+                )
+                filled.append("note")
+            if filled:
+                professional_page.save_revision().publish()
+                self.stdout.write(
+                    self.style.SUCCESS(
+                        "добавлены фото и плашка «Профессионального развития»: " + ", ".join(filled)
+                    )
+                )
         webinars_page = WebinarsPage.objects.child_of(home).filter(slug="webinars").first()
         if webinars_page is None:
             webinars_page = home.add_child(

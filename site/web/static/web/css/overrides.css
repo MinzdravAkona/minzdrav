@@ -195,3 +195,24 @@
     padding: 0 1px;
     border-radius: 3px;
 }
+
+/* Герой «Профессионального развития»: как в макете — CSS-фон, но картинка из CMS. */
+.ppage__hero {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.ppage__hero--mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .ppage__hero--desktop {
+        display: none;
+    }
+
+    .ppage__hero--mobile {
+        display: block;
+    }
+}

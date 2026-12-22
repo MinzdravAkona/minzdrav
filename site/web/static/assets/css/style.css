@@ -124,7 +124,7 @@ button, input { font: inherit; color: inherit; }
   border: 0;
   border-radius: var(--r);
   background: var(--tint);
-  color: var(--body);
+  color: var(--ink);
   font-family: var(--font-base);
   font-size: var(--fs-btn);
   font-weight: 700;
@@ -331,7 +331,7 @@ body.is-locked { overflow: hidden; }
   font-size: 13px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--body);
+  color: #043380;
   transition: color .2s var(--ease);
 }
 /* Состояния из UI-кита: default #000 -> hover #0E005D -> active #1B00B4 */
@@ -937,3 +937,25 @@ body.is-locked { overflow: hidden; }
 @media (min-width: 601px) and (max-width: 1199px) {
   :root { --pad: 30px; }
 }
+
+/* десктоп: карточка вакансии — плотнее строки, больше воздуха по вертикали; контакты подвала компактнее */
+@media (min-width: 1200px) {
+  .job {
+    gap: 10px;
+    padding-block: 45px;
+  }
+
+  .contacts { gap: 20px; }
+}
+
+/* лого шапки: длинный — десктоп и планшет, лого из подвала — на телефоне */
+.brand img.brand__mob { display: none; }
+.brand img.brand__desk { display: block; }
+
+@media (max-width: 600px) {
+  .brand img.brand__desk { display: none; }
+  .brand img.brand__mob { display: block; }
+}
+
+/* подвал: логотип в полтора раза крупнее — мелкий текст читается */
+.brand--footer img { height: clamp(39px, 3.4vw + 25.6px, 75px); }
