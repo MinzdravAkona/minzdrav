@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Шаблон новой страницы. Шапку, меню, хлебные крошки с H1 и подвал
+     не пишем руками — их подставляет tools/make_page.py из index.html. -->
+<title>Вакансии — РКЦЗ СО</title>
+<meta name="description" content="Вакансии медицинских организаций Свердловской области и поддержка медицинских работников.">
+<meta name="theme-color" content="#C8EAFF">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221f">
+<link rel="stylesheet" href="assets/css/vacancies.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top__bar">
+    <a class="brand" href="index.html" aria-label="РКЦЗ СО — на главную">
+      <img class="brand__desk" src="assets/img/brand/logo-header.svg" alt="РКЦЗ СО" width="286" height="40">
+      <img class="brand__mob" src="assets/img/brand/logo-footer.svg" alt="РКЦЗ СО" width="107" height="22">
+    </a>
+
+    <div class="top__right">
+      <a class="soc soc--vk" href="#" aria-label="ВКонтакте"></a>
+      <a class="soc soc--max" href="#" aria-label="MAX"></a>
+      <form class="search" role="search" action="#vacancies">
+        <label class="visually-hidden" for="site-search">Поиск по сайту</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск" autocomplete="off">
+        <button class="search__btn" type="submit" aria-label="Найти">
+          <svg viewBox="0 0 38 38" aria-hidden="true" fill="none"><circle cx="17" cy="16" r="10" stroke="#1B00B4" stroke-width="4"/><path d="M24.4 23.4 29.6 28.6" stroke="#1B00B4" stroke-width="4.6" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="top__burger">
+    <button class="burger" type="button" data-burger aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Меню: телефон — панель из бургера, широкий экран — две полосы -->
+  <div class="navs" id="menu">
+    <nav class="nav-strip" aria-label="Основное меню">
+      <ul class="nav-row">
+        <li><a href="index.html#news">Новости</a></li>
+        <li><a href="professional.html">Профессиональное развитие</a></li>
+        <li><a href="index.html#support">Развитие команд</a></li>
+        <li><a href="reserve.html">Кадровый резерв</a></li>
+        <li><a href="mentoring.html">Наставничество</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+        <li><a href="vacancies.html" class="is-current" aria-current="page">Вакансии</a></li>
+        <li><a href="index.html#about">Аналитика</a></li>
+      </ul>
+    </nav>
+    <nav class="nav-strip nav-strip--white" aria-label="Аудитории">
+      <ul class="nav-row">
+        <li><a href="index.html#about">Школьникам и абитуриентам</a></li>
+        <li><a href="index.html#about">Студентам и выпускникам</a></li>
+        <li><a href="index.html#about">Медицинским работникам</a></li>
+        <li><a href="index.html#about">Кадровым службам</a></li>
+        <li><a href="index.html#about">Партнёры</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= ЗАГОЛОВОК СТРАНИЦЫ ================= -->
+<section class="container ppage">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a>
+    <img class="crumbs__sep" src="assets/img/mentoring/crumb.webp" alt="" width="20" height="23">
+  </nav>
+  <h1 class="ppage__title">Вакансии</h1>
+</section>
+
+<!-- ================= ПЛАШКА + ПАНЕЛИ ================= -->
+<section class="vblock">
+  <p class="vnote">Работа в медицинских организациях Свердловской области и поддержка медицинских работников.</p>
+
+  <ul class="vpanels">
+    <li class="vpanel">
+      <img class="vpanel__ic" src="assets/img/vacancies/panel-1.png" alt="" width="59" height="50" loading="lazy">
+      <span class="vpanel__t">Вакансии</span>
+      <a class="vpanel__btn" href="#rkcz">Перейти</a>
+    </li>
+    <li class="vpanel">
+      <img class="vpanel__ic" src="assets/img/vacancies/panel-2.png" alt="" width="80" height="54" loading="lazy">
+      <span class="vpanel__t">Вакансии в РКЦЗ СО</span>
+      <a class="vpanel__btn" href="#rkcz">Смотреть</a>
+    </li>
+    <li class="vpanel">
+      <img class="vpanel__ic" src="assets/img/vacancies/panel-3.png" alt="" width="78" height="57" loading="lazy">
+      <span class="vpanel__t">Меры социальной поддержки</span>
+      <a class="vpanel__btn" href="#">Перейти</a>
+    </li>
+    <li class="vpanel">
+      <img class="vpanel__ic" src="assets/img/vacancies/panel-4.png" alt="" width="64" height="64" loading="lazy">
+      <span class="vpanel__t">Отправить резюме</span>
+      <a class="vpanel__link" href="#">Форма резюме</a>
+      <a class="vpanel__btn" href="#">Отправить</a>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= ВАКАНСИИ В РКЦЗ СО ================= -->
+<section class="vblock vvac">
+  <h2 class="vh2" id="rkcz">Вакансии в РКЦЗ СО</h2>
+
+  <ul class="jobs vjobs">
+    <li class="job">
+      <h3 class="job__title"><a href="#">Врач-педиатр участковый</a></h3>
+      <p class="job__salary">108 000 - 120 000 ₽</p>
+      <p class="job__date">Опубликовано 01.08.2026</p>
+      <p class="job__org">Детская городская больница № 9</p>
+      <p class="job__addr">
+        <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+        <span>Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей</span>
+      </p>
+      <p class="job__row"><span class="job__row-label">График работы:</span> Полный рабочий день</p>
+      <p class="job__row"><span class="job__row-label">Опыт работы:</span> От 2 лет</p>
+      <p class="job__row"><span class="job__row-label">Образование:</span> Высшее</p>
+    </li>
+    <li class="job">
+      <h3 class="job__title"><a href="#">Врач-педиатр участковый</a></h3>
+      <p class="job__salary">108 000 - 120 000 ₽</p>
+      <p class="job__date">Опубликовано 01.08.2026</p>
+      <p class="job__org">Детская городская больница № 9</p>
+      <p class="job__addr">
+        <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+        <span>Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей</span>
+      </p>
+      <p class="job__row"><span class="job__row-label">График работы:</span> Полный рабочий день</p>
+      <p class="job__row"><span class="job__row-label">Опыт работы:</span> От 2 лет</p>
+      <p class="job__row"><span class="job__row-label">Образование:</span> Высшее</p>
+    </li>
+    <li class="job">
+      <h3 class="job__title"><a href="#">Врач-педиатр участковый</a></h3>
+      <p class="job__salary">108 000 - 120 000 ₽</p>
+      <p class="job__date">Опубликовано 01.08.2026</p>
+      <p class="job__org">Детская городская больница № 9</p>
+      <p class="job__addr">
+        <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+        <span>Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей</span>
+      </p>
+      <p class="job__row"><span class="job__row-label">График работы:</span> Полный рабочий день</p>
+      <p class="job__row"><span class="job__row-label">Опыт работы:</span> От 2 лет</p>
+      <p class="job__row"><span class="job__row-label">Образование:</span> Высшее</p>
+    </li>
+    <li class="job">
+      <h3 class="job__title"><a href="#">Врач-педиатр участковый</a></h3>
+      <p class="job__salary">108 000 - 120 000 ₽</p>
+      <p class="job__date">Опубликовано 01.08.2026</p>
+      <p class="job__org">Детская городская больница № 9</p>
+      <p class="job__addr">
+        <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+        <span>Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей</span>
+      </p>
+      <p class="job__row"><span class="job__row-label">График работы:</span> Полный рабочий день</p>
+      <p class="job__row"><span class="job__row-label">Опыт работы:</span> От 2 лет</p>
+      <p class="job__row"><span class="job__row-label">Образование:</span> Высшее</p>
+    </li>
+    <li class="job">
+      <h3 class="job__title"><a href="#">Врач-педиатр участковый</a></h3>
+      <p class="job__salary">108 000 - 120 000 ₽</p>
+      <p class="job__date">Опубликовано 01.08.2026</p>
+      <p class="job__org">Детская городская больница № 9</p>
+      <p class="job__addr">
+        <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+        <span>Свердловская обл., г. Екатеринбург, Решётская ул., 51, жилой район Семь Ключей</span>
+      </p>
+      <p class="job__row"><span class="job__row-label">График работы:</span> Полный рабочий день</p>
+      <p class="job__row"><span class="job__row-label">Опыт работы:</span> От 2 лет</p>
+      <p class="job__row"><span class="job__row-label">Образование:</span> Высшее</p>
+    </li>
+  </ul>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="vblock vcontacts-block">
+  <h2 class="vh2">Контакты</h2>
+
+  <div class="vcontacts">
+    <p class="vcontacts__t">Вопросы<br>по трудоустройству</p>
+    <p class="vcontacts__l">
+      <span>+7 (343) 287-57-36 (доб. 5040)</span>
+      <span><a href="mailto:umsep@mail.ru">umsep@mail.ru</a></span>
+      <span>Пн-Пт с 9:00 до 18:00</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="footer__top">
+    <div class="footer__head">
+      <h2 class="h2">Как добраться?</h2>
+      <a class="brand brand--footer" href="index.html" aria-label="РКЦЗ СО">
+        <img src="assets/img/brand/logo-footer.svg" alt="РКЦЗ СО" width="107" height="22">
+      </a>
+    </div>
+
+    <div class="footer__grid">
+      <ul class="contacts">
+        <li>
+          <img class="ic ic-pin" src="assets/img/icons/pin.png" alt="" width="38" height="38" loading="lazy">
+          <span>Свердловская обл., г. Екатеринбург,<br>ул. Карла Либкнехта, 8Б</span>
+        </li>
+        <li>
+          <img class="ic ic-phone" src="assets/img/icons/phone.png" alt="" width="32" height="32" loading="lazy">
+          <a href="tel:+73432875736">+7 (343) 287-57-36</a>
+        </li>
+        <li>
+          <img class="ic ic-mail" src="assets/img/icons/mail.png" alt="" width="31" height="31" loading="lazy">
+          <a href="mailto:umsep-public@mis66.ru">umsep-public@mis66.ru</a>
+        </li>
+        <li>
+          <img class="ic ic-clock" src="assets/img/icons/clock.png" alt="" width="37" height="37" loading="lazy">
+          <span>Пн-Пт с 9:00 до 17:30</span>
+        </li>
+      </ul>
+
+      <iframe
+        class="map"
+        src="https://yandex.ru/map-widget/v1/org/uralskiy_institut_upravleniya_zdravookhraneniyem_imeni_a_b_blokhina/73360750255/?ll=60.612853%2C56.836953&amp;z=17"
+        width="508" height="301"
+        allowfullscreen
+        loading="lazy"
+        title="Карта: Свердловская обл., Екатеринбург, ул. Карла Либкнехта, 8Б"></iframe>
+    </div>
+  </div>
+
+  <nav class="footer__nav" aria-label="Меню в подвале">
+    <ul class="nav-row">
+      <li><a href="index.html#news">Новости</a></li>
+      <li><a href="professional.html">Профессиональное развитие</a></li>
+      <li><a href="index.html#support">Развитие команд</a></li>
+      <li><a href="reserve.html">Кадровый резерв</a></li>
+      <li><a href="mentoring.html">Наставничество</a></li>
+      <li><a href="index.html#contacts">Контакты</a></li>
+      <li><a href="vacancies.html">Вакансии</a></li>
+      <li><a href="index.html#about">Аналитика</a></li>
+    </ul>
+  </nav>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
