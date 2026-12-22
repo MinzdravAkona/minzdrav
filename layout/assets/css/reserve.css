@@ -55,7 +55,7 @@
   min-height: clamp(200px, 20.5vw, 296px);
   padding: clamp(18px, 1.7vw, 28px);
   border-radius: var(--r);
-  background: #2F63FF;
+  background: #6BACF6;
   color: #fff;
 }
 
@@ -126,10 +126,16 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 @media (max-width: 600px) {
   .rcards { grid-template-columns: 1fr; }
 
+  /* плашка с текстом — над фото, как на планшете */
+  .rblock { display: flex; flex-direction: column; }
+
   .rnote {
+    order: 1;
     width: 100%;
     margin-top: 24px;
   }
+
+  .rphoto { order: 2; }
 
   .rphoto { margin-top: 24px; }
   .rphoto img { aspect-ratio: 350 / 230; }
@@ -156,14 +162,14 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     justify-content: center;
     width: 896.53px;
     min-height: 145px;
-    margin-top: 47px;
+    margin-top: 72px;
     padding: 16px 32px;
     font-size: 24px;
     font-weight: 500;
     line-height: 1.25;
   }
 
-  .rphoto { margin-top: 88px; }
+  .rphoto { margin-top: 57px; }
   .rcards { margin-top: 67px; }
   .rcard-actions { margin-top: 28px; }
   footer.footer { margin-top: 48px; }
@@ -213,5 +219,48 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     height: 184px;
     min-height: 184px;
     padding: 20px;
+  }
+}
+
+/* десктоп: плашка 387 x 217,65, заголовок 24 bold, текст 24 medium */
+@media (min-width: 1200px) {
+  .rcards { column-gap: 19.5px; }
+
+  .rcard {
+    height: 217.65px;
+    min-height: 217.65px;
+  }
+
+  .rcard__t {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .rcard__d {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+}
+
+/* планшет (бургер): плашка 525 x 106 встаёт над фото */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .rblock { display: flex; flex-direction: column; }
+
+  .rnote {
+    order: 1;
+    width: 525px;
+    min-height: 106px;
+    margin-top: 43px;
+    font-size: 15px;
+    padding: 20px;
+  }
+
+  /* перенос после «маршрут» нужен только десктопу и телефону */
+  .rnote br.br-tab { display: none; }
+
+  .rphoto {
+    order: 2;
+    margin-top: 41px;
   }
 }
