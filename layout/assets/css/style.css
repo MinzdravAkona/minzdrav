@@ -18,7 +18,7 @@
   --footer:   #E0F1FF;  /* фон подвала */
   --search:   #E4E4E4;
   --dot:      #BCBCBC;
-  --body:     #000000;
+  --body:     #1A1169;
   --white:    #FFFFFF;
 
   /* Шрифты: MTS Wide и Grtsk Peta — коммерческие.
@@ -239,13 +239,13 @@ button, input { font: inherit; color: inherit; }
   opacity: 0;
   border: 0;
   background: transparent;
-  color: #000;
+  color: #1A1169;
   outline: none;
 }
 .search.is-open { width: auto; flex: 1 1 auto; padding-left: 12px; }
 .search.is-open input { width: 100%; opacity: 1; padding: 0 2px; }
 .search input::placeholder { color: #737373; }
-.search:focus-within input::placeholder { color: #000; }
+.search:focus-within input::placeholder { color: #1A1169; }
 .search__btn {
   display: grid;
   place-items: center;
@@ -724,7 +724,7 @@ body.is-locked { overflow: hidden; }
     font-size: 10px;
     font-weight: 700;
     line-height: 19px;
-    color: #101010;
+    color: #1A1169;
   }
   .nav-strip--white .nav-row { padding-top: 0; }
 }

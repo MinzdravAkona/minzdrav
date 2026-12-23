@@ -231,7 +231,7 @@
 
 .wsearch::placeholder { color: #737373; }
 
-.wsearch-wrap:focus-within .wsearch::placeholder { color: #000; }
+.wsearch-wrap:focus-within .wsearch::placeholder { color: #1A1169; }
 
 .wsearch__icon {
   position: absolute;

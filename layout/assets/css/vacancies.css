@@ -178,7 +178,7 @@
   font-weight: 400;
   font-size: clamp(12px, 1.333vw + 4.8px, 24px);
   line-height: 1.35;
-  color: #000;
+  color: #1A1169;
 }
 
 .vcontacts__l span { display: block; }
@@ -215,7 +215,7 @@
   .vcontacts-block { margin-top: 50px; }
 
   .vcontacts__t br { display: none; }
-  .vcontacts__t { font-size: 15px; font-weight: 600; color: #000; }
+  .vcontacts__t { font-size: 15px; font-weight: 600; color: #1A1169; }
   .vcontacts__l { font-size: 15px; font-weight: 400; }
 
   .vcontacts__l span + span { margin-top: 9px; }
