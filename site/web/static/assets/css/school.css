@@ -1,0 +1,44 @@
+/* =========================================================
+   Страница «Школьникам и абитуриентам»
+   Копия «Кадрового резерва» — отличается текстами и карточками
+   ========================================================= */
+
+/* карточки без описания: ниже и с другим зазором */
+@media (min-width: 1200px) {
+  .rcards { column-gap: 24px; }
+
+  .rcard {
+    height: 165px;
+    min-height: 165px;
+  }
+
+  /* кнопка под карточкой — 259 x 74, как в макете */
+  .rbtn { min-width: 259px; }
+}
+
+/* телефон: высота карточек по макету, текст по центру */
+@media (max-width: 600px) {
+  .rcard {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ritem:nth-child(1) .rcard { height: 81px; min-height: 81px; }
+  .ritem:nth-child(2) .rcard { height: 102px; min-height: 102px; }
+  .ritem:nth-child(3) .rcard { height: 133px; min-height: 133px; }
+}
+
+/* планшет (бургер): высота карточек по макету, текст по центру */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .rcard {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ritem:nth-child(1) .rcard,
+  .ritem:nth-child(2) .rcard { height: 102px; min-height: 102px; }
+
+  .ritem:nth-child(3) .rcard { height: 133px; min-height: 133px; }
+}

@@ -557,3 +557,6 @@ body.is-locked { overflow: hidden; }
 @media (min-width: 601px) and (max-width: 1199px) {
   .wnote { max-width: 420px; font-size: 15px; }
 }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.wnote { font-weight: 500; }

@@ -264,3 +264,6 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
     margin-top: 41px;
   }
 }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.rnote { font-weight: 500; }

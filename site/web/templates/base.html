@@ -1,4 +1,4 @@
-{% load static assets wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
+﻿{% load static assets wagtailcore_tags wagtailimages_tags %}<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -69,7 +69,7 @@
         </nav>
         <nav class="nav-strip nav-strip--white" aria-label="Аудитории">
             <ul class="nav-row">
-                <li><a href="/school/">Школьникам и абитуриентам</a></li>
+                <li><a href="/school/"{% if request.path == "/school/" %} class="is-current" aria-current="page"{% endif %}>Школьникам и абитуриентам</a></li>
                 <li><a href="/students/">Студентам и выпускникам</a></li>
                 <li><a href="/medics/">Медицинским работникам</a></li>
                 <li><a href="/hr/">Кадровым службам</a></li>

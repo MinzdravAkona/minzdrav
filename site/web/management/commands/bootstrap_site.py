@@ -23,6 +23,7 @@ from web.models import (
     MentoringPage,
     ProfessionalPage,
     ReservePage,
+    SchoolPage,
     SiteSettings,
     Vacancy,
     VacancyIndexPage,
@@ -722,6 +723,52 @@ class Command(BaseCommand):
             )
             reserve_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Кадровый резерв»"))
+        # ---------- Школьникам и абитуриентам ----------
+        school_page = SchoolPage.objects.child_of(home).filter(slug="school").first()
+        if school_page is None:
+            school_page = home.add_child(
+                instance=SchoolPage(
+                    title="Школьникам и абитуриентам",
+                    slug="school",
+                    note=(
+                        "Школьникам и абитуриентам — возможность развиваться,\n"
+                        "участвовать в отборе и строить профессиональный маршрут\n"
+                        "внутри организации."
+                    ),
+                    photo=ensure_image("reserve-photo", "assets/img/reserve/photo.webp"),
+                    photo_mobile=ensure_image(
+                        "reserve-photo-mobile", "assets/img/reserve/photo-mobile.webp"
+                    ),
+                    cards=[
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Профориентация",
+                                "button_text": "Подробнее",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Как стать студентом-целевиком",
+                                "button_text": "Подробнее",
+                                "url": "#",
+                            },
+                        },
+                        {
+                            "type": "card",
+                            "value": {
+                                "title": "Дополнительные баллы при поступлении",
+                                "button_text": "Подробнее",
+                                "url": "#",
+                            },
+                        },
+                    ],
+                )
+            )
+            school_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Школьникам и абитуриентам»"))
         # ---------- Часто задаваемые вопросы ----------
         faq_page = FaqPage.objects.child_of(home).filter(slug="faq").first()
         if faq_page is None:

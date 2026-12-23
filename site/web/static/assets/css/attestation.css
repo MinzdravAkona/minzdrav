@@ -842,3 +842,6 @@ footer.footer { margin-top: clamp(28px, 3.2vw + 12px, 64px); }
   .ahead .apage__hero { order: 2; }
   .ahead .arow { order: 3; }
 }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.anote { font-weight: 500; }

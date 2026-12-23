@@ -1222,3 +1222,53 @@ class AttestationPage(Page):
     class Meta:
         verbose_name = "Страница «Аттестация специалистов»"
         verbose_name_plural = "Страницы «Аттестация специалистов»"
+
+
+class SchoolPage(Page):
+    """Страница «Школьникам и абитуриентам»."""
+
+    note = models.TextField(
+        "Текст описания",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
+    photo = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография",
+    )
+    photo_mobile = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография для телефона",
+        help_text="Если не задана, на телефоне показывается основная.",
+    )
+    cards = StreamField(
+        [("card", blocks.ReserveCardBlock())],
+        blank=True,
+        verbose_name="Карточки",
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("photo"),
+                FieldPanel("photo_mobile"),
+            ],
+            heading="Фотография",
+        ),
+        FieldPanel("cards"),
+    ]
+
+    template = "web/school_page.html"
+
+    class Meta:
+        verbose_name = "Страница «Школьникам и абитуриентам»"
+        verbose_name_plural = "Страницы «Школьникам и абитуриентам»"
