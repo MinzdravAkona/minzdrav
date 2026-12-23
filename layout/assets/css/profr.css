@@ -301,3 +301,6 @@ footer.footer { margin-top: 65px; }
     line-height: 1.3;
   }
 }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.pnote { font-weight: 500; }

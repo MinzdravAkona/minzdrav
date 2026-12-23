@@ -595,3 +595,6 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 @media (max-width: 600px) {
   .cnext__media img { aspect-ratio: 350 / 200; }
 }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.cnote { font-weight: 500; }

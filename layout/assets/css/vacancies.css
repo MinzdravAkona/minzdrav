@@ -303,3 +303,6 @@
 }
 
 footer.footer { margin-top: clamp(30px, 4vw + 14px, 70px); }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.vnote { font-weight: 500; }

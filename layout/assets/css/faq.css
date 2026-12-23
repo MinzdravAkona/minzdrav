@@ -600,3 +600,6 @@ footer.footer { margin-top: clamp(28px, 3.4vw + 12px, 70px); }
 
 /* при переходе по прямой ссылке плашка не прячется под шапкой */
 .ftopic { scroll-margin-top: clamp(90px, 9vw, 130px); }
+
+/* текст голубой плашки под H1 — medium во всех версиях */
+.fnote { font-weight: 500; }
