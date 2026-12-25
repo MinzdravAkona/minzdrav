@@ -246,7 +246,7 @@
   border: 0;
   border-radius: var(--r);
   background: #C8E9FE;
-  color: #000;
+  color: #1A1169;
   font-family: var(--font-base);
   font-weight: 700;
   font-size: clamp(12px, 0.5vw + 10px, 18px);
