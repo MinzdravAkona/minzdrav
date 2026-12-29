@@ -560,3 +560,16 @@ body.is-locked { overflow: hidden; }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .wnote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты (по макету): плашка под заголовком и раскрытый
+   выпадающий список фильтра — горизонтальный #C8EAFF → #F3FAFF
+   ========================================================= */
+.wnote {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.wselect[open] {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%) padding-box,
+              linear-gradient(90deg, #0432AC 0%, #06C9F5 100%) border-box;
+}

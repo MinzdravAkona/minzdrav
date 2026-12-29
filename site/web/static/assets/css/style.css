@@ -158,9 +158,16 @@ button, input { font: inherit; color: inherit; }
   padding-block: 0;
 }
 
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand { display: inline-flex; align-items: center; gap: clamp(6px, 0.7vw + 4px, 14px); flex-shrink: 0; }
 .brand img {
   height: clamp(26px, 2.286vw + 17.08px, 50px);  /* +25% к макету (40 -> 50) */
+  width: auto;
+  display: block;
+}
+
+/* надпись «Уральский институт…» слева от логотипа в шапке */
+.brand img.brand__inst {
+  height: clamp(22px, 1.943vw + 14.52px, 42.5px);
   width: auto;
   display: block;
 }
@@ -952,9 +959,10 @@ body.is-locked { overflow: hidden; }
 .brand img.brand__mob { display: none; }
 .brand img.brand__desk { display: block; }
 
+/* телефон: лого такое же, как на планшете (длинное, без надписи «Уральский институт…») */
 @media (max-width: 600px) {
-  .brand img.brand__desk { display: none; }
-  .brand img.brand__mob { display: block; }
+  .brand img.brand__desk { display: block; }
+  .brand img.brand__mob { display: none; }
 }
 
 /* подвал: логотип в полтора раза крупнее — мелкий текст читается */
@@ -973,3 +981,38 @@ body.is-locked { overflow: hidden; }
   html .fbtn,
   html .pcta__btn { border-radius: 12.82px; }
 }
+
+/* планшет и телефон: надпись к лого не добавляем — она есть внутри короткого лого */
+@media (max-width: 1199px) {
+  .brand img.brand__inst { display: none; }
+}
+
+/* =========================================================
+   Главная: градиенты плашек, кнопок и карточек вакансий
+   (по макету; геометрия блоков не меняется)
+   ========================================================= */
+.page-home .note {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.btn {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+  color: var(--tint);
+}
+
+.btn:active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+  color: var(--body);
+}
+
+.page-home .job {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.page-home .job:hover { background: #94D6FF; }

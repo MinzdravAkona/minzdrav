@@ -304,3 +304,19 @@ footer.footer { margin-top: 65px; }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .pnote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты и тени (по макету):
+   плашка под фото — горизонтальный градиент,
+   6 карточек и кнопка «Подать заявку» — вертикальный + тень
+   ========================================================= */
+.pnote { background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%); }
+
+.pcard,
+.pcta__btn {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.pcta__btn:hover { background: linear-gradient(180deg, #3513F6 0%, #170095 100%); }
+.pcta__btn:active { background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%); }

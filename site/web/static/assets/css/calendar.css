@@ -598,3 +598,38 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 74px); }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .cnote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты и тени (по макету):
+   плашка под H1 — горизонтальный #C8EAFF → #F3FAFF,
+   карточки списка и «Ближайшего» — #6BACF6 → #2589FA,
+   карточки «Прошедших» — #9CCAFF → #6BACF6,
+   все кнопки — вертикальный + тень
+   ========================================================= */
+.cnote {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.ccard {
+  background: linear-gradient(180deg, #6BACF6 0%, #2589FA 100%);
+}
+
+.citem--archive .ccard {
+  background: linear-gradient(180deg, #9CCAFF 0%, #6BACF6 100%);
+}
+
+.cbtn,
+.cbtn--oncard {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.cbtn:hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+  color: var(--tint);
+}
+
+.cbtn:active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+  color: var(--ink);
+}

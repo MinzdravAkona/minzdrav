@@ -603,3 +603,45 @@ footer.footer { margin-top: clamp(28px, 3.4vw + 12px, 70px); }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .fnote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты и тени (по макету):
+   плашка под H1 — горизонтальный #C8EAFF → #F3FAFF,
+   вкладки темы, плашки вопросов и кнопки — вертикальный + тень
+   ========================================================= */
+.fnote {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.fitem,
+.fitem[open],
+.ftopic__head,
+.fdoc,
+.fbtn {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.fitem:not([open]):hover,
+.fitem:not([open]).is-hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+}
+
+.fitem:not([open]):active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+}
+
+.fbtn:hover,
+.fbtn.is-hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+}
+
+.fbtn:active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+}
+
+/* полоса вкладок темы остаётся светлой #EAF7FF, без градиента и тени */
+.ftabs {
+  background: #EAF7FF;
+  box-shadow: none;
+}
