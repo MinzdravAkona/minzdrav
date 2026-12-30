@@ -1,0 +1,7 @@
+{% load static %}<li class="scard">
+    <span class="scard__ic">
+        <img class="scard__ico" src="{% static 'assets/img/students/ic-' %}{{ value.icon }}.svg" alt="" width="70" height="70" loading="lazy">
+        <img class="scard__ico scard__ico--hover" src="{% static 'assets/img/students/ic-' %}{{ value.icon }}-hover.svg" alt="" width="70" height="70" loading="lazy">
+    </span>
+    <h2 class="scard__t">{{ value.title }}</h2>
+</li>

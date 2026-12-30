@@ -445,3 +445,19 @@ class VacancyContactBlock(blocks.StructBlock):
     class Meta:
         icon = "user"
         label = "Контакт"
+
+class StudentCardBlock(blocks.StructBlock):
+    ICONS = [
+        ("cap", "Диплом"),
+        ("med", "Медицина"),
+        ("hand", "Рука"),
+        ("home", "Дом"),
+    ]
+
+    icon = blocks.ChoiceBlock(choices=ICONS, default="cap", label="Иконка")
+    title = blocks.CharBlock(label="Заголовок")
+
+    class Meta:
+        template = "web/blocks/student_card.html"
+        icon = "grip"
+        label = "Карточка"

@@ -1272,3 +1272,72 @@ class SchoolPage(Page):
     class Meta:
         verbose_name = "Страница «Школьникам и абитуриентам»"
         verbose_name_plural = "Страницы «Школьникам и абитуриентам»"
+
+class StudentsPage(Page):
+    """Страница «Студентам и выпускникам»."""
+
+    note = models.TextField(
+        "Текст плашки",
+        blank=True,
+        help_text="Перенос строки сохраняется.",
+    )
+    photo = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография",
+    )
+    photo_mobile = models.ForeignKey(
+        "wagtailimages.Image",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Фотография для планшета и телефона",
+        help_text="Если не задана, показывается основная.",
+    )
+    calendar_text = models.CharField(
+        "Текст кнопки «Календарь мероприятий»",
+        max_length=80,
+        default="Календарь мероприятий",
+        blank=True,
+    )
+    calendar_url = models.CharField("Ссылка кнопки «Календарь мероприятий»", max_length=300, blank=True)
+    cards = StreamField(
+        [("card", blocks.StudentCardBlock())],
+        blank=True,
+        verbose_name="Карточки",
+    )
+    actions = StreamField(
+        [("button", blocks.AttestationButtonBlock())],
+        blank=True,
+        verbose_name="Нижние кнопки",
+    )
+
+    content_panels = Page.content_panels + [
+        FieldPanel("note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("photo"),
+                FieldPanel("photo_mobile"),
+            ],
+            heading="Фотография",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("calendar_text"),
+                FieldPanel("calendar_url"),
+            ],
+            heading="Кнопка «Календарь мероприятий»",
+        ),
+        FieldPanel("cards"),
+        FieldPanel("actions"),
+    ]
+
+    template = "web/students_page.html"
+
+    class Meta:
+        verbose_name = "Страница «Студентам и выпускникам»"
+        verbose_name_plural = "Страницы «Студентам и выпускникам»"

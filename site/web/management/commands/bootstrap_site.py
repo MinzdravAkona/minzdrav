@@ -24,6 +24,7 @@ from web.models import (
     ProfessionalPage,
     ReservePage,
     SchoolPage,
+    StudentsPage,
     SiteSettings,
     Vacancy,
     VacancyIndexPage,
@@ -769,6 +770,46 @@ class Command(BaseCommand):
             )
             school_page.save_revision().publish()
             self.stdout.write(self.style.SUCCESS("создана страница «Школьникам и абитуриентам»"))
+        # ---------- Студентам и выпускникам ----------
+        students_page = StudentsPage.objects.child_of(home).filter(slug="students").first()
+        if students_page is None:
+            students_page = home.add_child(
+                instance=StudentsPage(
+                    title="Студентам и выпускникам",
+                    slug="students",
+                    note=(
+                        "Студентам и выпускникам - это поле под предполагаемый текст, "
+                        "пока что здесь рыба"
+                    ),
+                    photo=ensure_image("reserve-photo", "assets/img/reserve/photo.webp"),
+                    photo_mobile=ensure_image(
+                        "reserve-photo-mobile", "assets/img/reserve/photo-mobile.webp"
+                    ),
+                    calendar_text="Календарь мероприятий",
+                    calendar_url="/calendar/",
+                    cards=[
+                        {"type": "card", "value": {"icon": "cap", "title": "Целевое обучение"}},
+                        {
+                            "type": "card",
+                            "value": {"icon": "med", "title": "Трудоустройство ординаторов"},
+                        },
+                        {
+                            "type": "card",
+                            "value": {"icon": "hand", "title": "Наставничество для выпускников"},
+                        },
+                        {"type": "card", "value": {"icon": "home", "title": "Запасная плашка"}},
+                    ],
+                    actions=[
+                        {
+                            "type": "button",
+                            "value": {"text": "Профессиональное развитие", "url": "/professional/"},
+                        },
+                        {"type": "button", "value": {"text": "Вакансии", "url": "/vacancies/"}},
+                    ],
+                )
+            )
+            students_page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("создана страница «Студентам и выпускникам»"))
         # ---------- Часто задаваемые вопросы ----------
         faq_page = FaqPage.objects.child_of(home).filter(slug="faq").first()
         if faq_page is None:

@@ -71,7 +71,7 @@
         <nav class="nav-strip nav-strip--white" aria-label="Аудитории">
             <ul class="nav-row">
                 <li><a href="/school/"{% if request.path == "/school/" %} class="is-current" aria-current="page"{% endif %}>Школьникам и абитуриентам</a></li>
-                <li><a href="/students/">Студентам и выпускникам</a></li>
+                <li><a href="/students/"{% if request.path == "/students/" %} class="is-current" aria-current="page"{% endif %}>Студентам и выпускникам</a></li>
                 <li><a href="/medics/">Медицинским работникам</a></li>
                 <li><a href="/hr/">Кадровым службам</a></li>
                 <li><a href="/partners/">Партнёры</a></li>
