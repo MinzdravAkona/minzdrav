@@ -306,3 +306,31 @@ footer.footer { margin-top: clamp(30px, 4vw + 14px, 70px); }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .vnote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты и тени (по макету):
+   плашка и панели — горизонтальный #C8EAFF → #F3FAFF,
+   кнопки панелей и карточки вакансий — вертикальный + тень
+   ========================================================= */
+.vnote,
+.vpanel {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.vpanel__btn,
+.vjobs .job {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.vpanel__btn:hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+  color: var(--tint);
+}
+
+.vpanel__btn:active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+  color: var(--ink);
+}
+
+.vjobs .job:hover { background: #94D6FF; }

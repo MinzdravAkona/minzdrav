@@ -28,6 +28,7 @@ CURRENT = {
     "reserve.html": "Кадровый резерв",
     "vacancies.html": "Вакансии",
     "school.html": "Школьникам и абитуриентам",
+    "students.html": "Студентам и выпускникам",
 }
 
 # пункт меню -> куда он ведёт с внутренних страниц
@@ -41,7 +42,7 @@ LINKS = {
     "Вакансии": "vacancies.html",
     "Аналитика": "index.html#about",
     "Школьникам и абитуриентам": "school.html",
-    "Студентам и выпускникам": "index.html#about",
+    "Студентам и выпускникам": "students.html",
     "Медицинским работникам": "index.html#about",
     "Кадровым службам": "index.html#about",
     "Партнёры": "index.html#about",

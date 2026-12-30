@@ -1,0 +1,230 @@
+/* =========================================================
+   Страница «Студентам и выпускникам»
+   База — reserve.css (крошки, заголовок, фото, плашка, кнопки)
+   ========================================================= */
+
+.sflow {
+  display: flex;
+  flex-direction: column;
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+}
+
+/* фото */
+.sflow .rphoto { margin-top: 65px; }
+
+.sflow .rphoto img { aspect-ratio: 1200 / 241; }
+
+/* строка «плашка + кнопка» */
+.srow {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  margin-top: 65px;
+}
+
+.srow .rnote {
+  width: 690px;
+  min-height: 111px;
+  margin-top: 0;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.rbtn--cal {
+  flex: 0 0 auto;
+  width: 470px;
+  min-height: 74px;
+  padding: 0 14px;
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+/* карточки с иконками */
+.scards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 65px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scard {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  height: 165px;
+  padding: 24px 16px;
+  border-radius: var(--r);
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.scard__ic {
+  position: relative;
+  flex: 0 0 auto;
+  width: 70px;
+  height: 70px;
+  display: block;
+}
+
+.scard__ico {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.2s var(--ease);
+}
+
+.scard__ico--hover { opacity: 0; }
+
+.scard__t {
+  margin: 0;
+  font-family: var(--font-base);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* нижние кнопки */
+.sactions {
+  display: flex;
+  gap: 38px;
+  margin-top: 56px;
+}
+
+.sactions .rbtn { min-height: 74px; font-size: 25px; }
+.sactions .rbtn:nth-child(1) { width: 540px; }
+.sactions .rbtn:nth-child(2) { width: 253px; }
+
+/* =========================================================
+   Планшет: плашка → кнопка → фото → карточки 2×2 → кнопки
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1199px) {
+  .srow {
+    order: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 21px;
+    margin-top: 43px;
+  }
+
+  .srow .rnote {
+    order: 0;
+    width: 525px;
+    min-height: 106px;
+    padding: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .rbtn--cal {
+    width: 351px;
+    min-height: 63px;
+    padding: 0 8px;
+    font-size: 17.5px;
+  }
+
+  .sflow .rphoto {
+    order: 2;
+    margin-top: 16px;
+  }
+
+  .sflow .rphoto img { aspect-ratio: 350 / 155; }
+
+  .scards {
+    order: 3;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px;
+    margin-top: 39px;
+  }
+
+  .sactions {
+    order: 4;
+    justify-content: space-between;
+    gap: 0;
+    margin-top: 32px;
+  }
+
+  .sactions .rbtn { min-height: 63px; padding: 0 16px; font-size: 16px; }
+  .sactions .rbtn:nth-child(1) { width: 403px; }
+  .sactions .rbtn:nth-child(2) { width: 190px; }
+}
+
+/* =========================================================
+   Телефон
+   ========================================================= */
+@media (max-width: 600px) {
+  .srow {
+    order: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 21px;
+    margin-top: 24px;
+  }
+
+  .srow .rnote {
+    order: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 16px 17px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .rbtn--cal {
+    width: 100%;
+    min-height: 57px;
+    font-size: 19px;
+  }
+
+  .sflow .rphoto {
+    order: 2;
+    margin-top: 15px;
+  }
+
+  .sflow .rphoto img { aspect-ratio: 350 / 155; }
+
+  .scards {
+    order: 3;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 30px;
+  }
+
+  .scard { height: 165px; }
+
+  .sactions {
+    order: 4;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    margin-top: 15px;
+  }
+
+  .sactions .rbtn { min-height: 48px; padding: 0 8px; font-size: 15px; }
+  .sactions .rbtn:nth-child(1) { width: 310px; }
+  .sactions .rbtn:nth-child(2) { width: 146px; }
+}
+
+/* наведение и нажатие карточек — как на «Профессиональном развитии» */
+.scard { transition: background-color 0.2s var(--ease); }
+
+.scard:hover { background: #0432AC; }
+.scard:hover .scard__t { color: var(--tint); }
+.scard:hover .scard__ico { opacity: 0; }
+.scard:hover .scard__ico--hover { opacity: 1; }
+
+.scard:active { background: #ACB3FF; }
+.scard:active .scard__t { color: var(--ink); }

@@ -845,3 +845,34 @@ footer.footer { margin-top: clamp(28px, 3.2vw + 12px, 64px); }
 
 /* текст голубой плашки под H1 — medium во всех версиях */
 .anote { font-weight: 500; }
+
+/* =========================================================
+   Градиенты и тени (по макету):
+   плашка под фото — горизонтальный #C8EAFF → #F3FAFF,
+   карточки категорий и приёма документов — #6BACF6 → #2589FA,
+   все кнопки — #C8EAFF → #97D3F9 + тень
+   ========================================================= */
+.anote {
+  background: linear-gradient(90deg, #C8EAFF 0%, #F3FAFF 100%);
+}
+
+.acat,
+.acard {
+  background: linear-gradient(180deg, #6BACF6 0%, #2589FA 100%);
+}
+
+.abtn {
+  background: linear-gradient(180deg, #C8EAFF 0%, #97D3F9 100%);
+  box-shadow: 0 4px 9.3px 0 rgba(85, 92, 170, 0.30);
+}
+
+.abtn:hover,
+.abtn.is-hover {
+  background: linear-gradient(180deg, #3513F6 0%, #170095 100%);
+  color: #C8E9FE;
+}
+
+.abtn:active {
+  background: linear-gradient(180deg, #ACB3FF 0%, #6F7BFE 100%);
+  color: var(--ink);
+}
